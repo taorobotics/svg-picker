@@ -16,8 +16,10 @@
 
 ### 只想用网页挑图？
 
-打开[网页版](https://taorobotics.github.io/svg-picker/)，按 `/` 聚焦搜索框，试试“B站”“微信支付”“Cursor”或“可灵”。搜索覆盖整个图库，还可以按品牌、国内品牌、AI、界面或来源筛选。点名称看大图和出处，点图标即可多选。
+打开[网页版](https://taorobotics.github.io/svg-picker/)，点一个热门搜索，或按 `/` 聚焦搜索框，试试“B站”“微信支付”“Cursor”或“可灵”。搜索覆盖整个图库，还可以按品牌、国内品牌、AI、界面或来源筛选。点名称看大图和出处，点图标即可多选。
 
+- **查看已选**时，点“返回图库”可以回到之前的筛选条件、关键词和页码。
+- **预览透明效果**时，切换浅色、深色或网格底。智能衬底只作用于预览，手动选择的底色会在切换界面主题时保留。
 - **下载一张**得到 SVG，文件注释中附有适用的来源和许可说明。
 - **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。每页最多 48 个图标。顶部的“下载本页”只下载当前页，底部的“下载所选”会保留跨页勾选。预览背景不会写到图标里。
 - **离线使用**时，Skill 生成的 `preview.html` 包含该次选择的图标。直接双击仓库的 `docs/index.html` 只会显示 52 个内嵌样例。完整图库需要通过网页访问。
@@ -244,6 +246,8 @@ export function CameraButton() {
 
 ## 来源及许可
 
+网页中文采用 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)，英文与数字采用 [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)。两款字体均由本站托管，采用 SIL Open Font License 1.1，随附 [Noto Sans SC 许可](docs/fonts/OFL-NotoSansSC.txt) 和 [Manrope 许可](docs/fonts/OFL-Manrope.txt)。
+
 自写代码与说明采用 [MIT](LICENSE)。在[在线图标库](https://taorobotics.github.io/svg-picker/)点击图标名称可查看出处，页尾可下载完整来源清单。Skill 安装包按需从上游取图。每个品牌的标志及素材有各自的授权和使用要求。
 
 网页版的扩展图标来自 [@thesvg/icons 4.1.10](https://www.npmjs.com/package/@thesvg/icons/v/4.1.10)、[@lobehub/icons-static-svg 1.107.0](https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0) 和 [lucide-static 1.96.0](https://www.npmjs.com/package/lucide-static/v/1.96.0)。新增的 theSVG 条目仅选用该版本标为 CC0-1.0 的图标。使用前仍需核对品牌规范。
@@ -252,6 +256,8 @@ export function CameraButton() {
 <summary>维护者如何重建在线图库</summary>
 
 安装 `skills/svg-picker/requirements.txt` 中的依赖，在仓库根目录运行 `python tools/build_catalog.py`。脚本下载固定版本、校验归档并生成 `docs/catalog/`。常用中文别名见 [tools/search.txt](tools/search.txt)，新增国内图标的来源和搜索词见 [tools/domestic.txt](tools/domestic.txt)。运行 `python -m http.server 8000 --directory docs` 后打开 [本地预览](http://localhost:8000/)。
+
+更新界面文字或新增中文品牌后，可按 [字体构建脚本](tools/build_fonts.py) 开头的版本说明准备字体，运行 `python tools/build_fonts.py FONT_DIR` 重新生成网页字体子集。浏览器也会使用系统字体补齐缺字。
 
 </details>
 

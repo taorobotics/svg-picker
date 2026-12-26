@@ -1,20 +1,22 @@
 # SVG Picker · SVG 图标工具箱
 
-[复制提示词](#提示词) · [安装到 Codex](#安装) · [命令行用法](#命令行用法) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT](LICENSE)
+[打开在线图标库](https://taorobotics.github.io/svg-picker/) · [复制提示词](#提示词) · [安装到 Codex](#安装) · [命令行用法](#命令行用法) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT](LICENSE)
 
-在 Codex 里用一句话找国内外品牌 Logo、批量导出文件，或做一张适合浅色和深色网页的 Logo 墙。**拿到 `preview.html` 后，直接用浏览器打开即可，无需安装软件或登录。**
+**[直接搜索和下载 SVG 图标 ↗](https://taorobotics.github.io/svg-picker/)**　网页收录了 52 份图标，支持中英文搜索、复制 SVG 代码和批量下载，无需安装或登录。
+
+想找更多标志、转换 PNG 或生成 Logo 墙，可以安装 Codex Skill，再用一句话取图。
 
 ```text
 用 $svg-picker 找 OpenAI、Claude、Google、GitHub、微信和抖音的 Logo。保留每个品牌的 SVG，再生成一个预览网页，给我可以直接打开的链接。
 ```
 
-![SVG Picker 网页实拍，海外与国内品牌同屏，支持搜索、筛选、单张下载与多选](docs/preview.png)
+[![SVG Picker 网页实拍，点击打开在线图标库](docs/preview.png)](https://taorobotics.github.io/svg-picker/)
 
 ### 只想用网页挑图？
 
-打开你收到的 `preview.html`，在搜索框输入名称，或按 `/` 搜索。点图标可以多选，点名称能查看大图和出处。右下角的复制和下载按钮只作用于当前图标。点底部的“下载所选”可以一次带走勾选的图标。
+打开[网页版](https://taorobotics.github.io/svg-picker/)或本地 `preview.html`，按 `/` 聚焦搜索框，试着输入“微信支付”或“GitHub”。点图标可以多选，点名称能查看大图和出处。卡片右下角的按钮可以复制代码或下载单张图标。点底部的“下载所选”可以一次带走勾选的图标。
 
-- **下载一张**得到 SVG。属于 TDesign、Lobe Icons 或 Lucide 的图标，会把对应许可放在 SVG 注释中。
+- **下载一张**得到 SVG。网页版会把适用的 TDesign、Lobe Icons、Lucide 或 theSVG 许可文本放在 SVG 注释中。
 - **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。预览背景不会写到图标里。
 - **想找本页没有的图标**，让装有 Skill 的 Codex 再取一批。每个网页只包含生成时选定的图标，支持离线打开。
 
@@ -219,7 +221,7 @@ export function CameraButton() {
 
 ## 来源及许可
 
-项目是独立客户端，自写代码与说明采用 [MIT](LICENSE)。源码和安装包均不捆绑品牌图库。每个品牌的标志及素材有各自的授权和使用要求。
+自写代码与说明采用 [MIT](LICENSE)。[在线图标库](https://taorobotics.github.io/svg-picker/)包含一组精选图标，可点击图标名称查看出处，或在页尾下载来源清单。Skill 安装包按需从上游取图。每个品牌的标志及素材有各自的授权和使用要求。
 
 - [腾讯 TDesign](https://github.com/Tencent/tdesign-icons) 和 [Lobe Icons](https://github.com/lobehub/lobe-icons) 提供国内目录中的界面和 AI 品牌图标。下载这些图标时请保留对应的 [TDesign 许可](skills/svg-picker/scripts/LICENSE-tdesign.txt) 和 [Lobe Icons 许可](skills/svg-picker/scripts/LICENSE-lobe.txt)。
 - [抖音横版标志](https://lf3-static.bytednsdoc.com/obj/eden-cn/ulkphgeh7nuvspognuhbo/douyin_web/img/images/logo-horizontal.svg) 按需从品牌站点的静态资源服务读取，品牌标志不适用本项目的 MIT 许可。

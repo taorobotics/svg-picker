@@ -2,7 +2,9 @@
 
 [打开在线图标库](https://taorobotics.github.io/svg-picker/) · [复制提示词](#提示词) · [安装到 Codex](#安装) · [命令行用法](#命令行用法) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT](LICENSE)
 
-**[直接搜索和下载 SVG 图标 ↗](https://taorobotics.github.io/svg-picker/)**　在线图库收录了 **6,470 个 SVG**，包括 4,258 个品牌与产品图标、2,212 个界面图标。无需安装或登录。部分品牌有不同版本，数量按图标文件统计。
+**[直接搜索和下载 SVG 图标 ↗](https://taorobotics.github.io/svg-picker/)**　在线图库收录了 **6,711 个 SVG**，包括 4,499 个品牌与产品图标、2,212 个界面图标。无需安装或登录。部分品牌有不同版本，数量按图标文件统计。
+
+**[浏览 364 个国内品牌图标 ↗](https://taorobotics.github.io/svg-picker/?category=cn)**　试试搜索“京东”“拼多多”“闲鱼”“飞书”“滴滴”“爱奇艺”或“工行”。标注“线框”或“剪影”的图标是社区绘制的版本。
 
 想找更多标志、转换 PNG 或生成 Logo 墙，可以安装 Codex Skill，再用一句话取图。
 
@@ -16,11 +18,13 @@
 
 打开[网页版](https://taorobotics.github.io/svg-picker/)，按 `/` 聚焦搜索框，试试“B站”“微信支付”“Cursor”或“可灵”。搜索覆盖整个图库，还可以按品牌、国内品牌、AI、界面或来源筛选。点名称看大图和出处，点图标即可多选。
 
-- **下载一张**得到 SVG。网页版会把适用的 TDesign、Lobe Icons、Lucide 或 theSVG 许可文本放在 SVG 注释中。
+- **下载一张**得到 SVG，文件注释中附有适用的来源和许可说明。
 - **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。每页最多 48 个图标。顶部的“下载本页”只下载当前页，底部的“下载所选”会保留跨页勾选。预览背景不会写到图标里。
 - **离线使用**时，Skill 生成的 `preview.html` 包含该次选择的图标。直接双击仓库的 `docs/index.html` 只会显示 52 个内嵌样例。完整图库需要通过网页访问。
 
-### LinoRoute 服务推荐（广告）
+### 赞助商 · LinoRoute
+
+以下两项服务均由 SVG Picker 作者运营。
 
 <table>
   <tr>
@@ -50,7 +54,7 @@
 | 云服务 | AWS Lambda、Amazon S3 | theSVG |
 | 自己的素材 | 项目里已有的静态 SVG | 本地处理，无需上传 |
 
-海外品牌示例图由本项目生成，每行五个，最后一个 Vercel 使用 Simple Icons。**27 是国内补充目录的条目数**，其他图库的内容随上游更新。
+海外品牌示例图由本项目生成，每行五个，最后一个 Vercel 使用 Simple Icons。Skill 的 `cn:` 内置目录有 27 项。网页版的「国内品牌」还会聚合多个图库，提供更多常用品牌和产品图标。
 
 ![15 个海外品牌，含 OpenAI、Claude、Gemini、GitHub、Figma、Google、Apple、Microsoft、Notion、Stripe、YouTube、Instagram、Spotify、Discord 和 Vercel](docs/global-logos.png)
 
@@ -247,10 +251,13 @@ export function CameraButton() {
 <details>
 <summary>维护者如何重建在线图库</summary>
 
-安装 `skills/svg-picker/requirements.txt` 中的依赖，在仓库根目录运行 `python tools/build_catalog.py`。脚本下载固定版本、校验归档并生成 `docs/catalog/`。中文别名可以补充到 [tools/search.txt](tools/search.txt)。运行 `python -m http.server 8000 --directory docs` 后打开 [本地预览](http://localhost:8000/)。
+安装 `skills/svg-picker/requirements.txt` 中的依赖，在仓库根目录运行 `python tools/build_catalog.py`。脚本下载固定版本、校验归档并生成 `docs/catalog/`。常用中文别名见 [tools/search.txt](tools/search.txt)，新增国内图标的来源和搜索词见 [tools/domestic.txt](tools/domestic.txt)。运行 `python -m http.server 8000 --directory docs` 后打开 [本地预览](http://localhost:8000/)。
 
 </details>
 
+- 在线国内分类新增的彩色标志来自 [SVGLOGO](https://github.com/HeyHuazi/SVGLOGO#版权声明)，仅供学习与参考。该项目的 MIT 许可不涵盖各品牌的商标权，使用前请核对授权。
+- 线框图标来自 [Arcticons](https://github.com/Arcticons-Team/Arcticons)，采用 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。剪影图标来自 [nullice 的 NViconsLib](https://github.com/nullice/NViconsLib_Silhouette)，采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。请保留署名及适用的许可信息。
+- 银联和财付通图标来自 [Payment Webfont China](https://github.com/orzFly/payment-webfont-cn)，请留意项目的商标声明。
 - [腾讯 TDesign](https://github.com/Tencent/tdesign-icons) 和 [Lobe Icons](https://github.com/lobehub/lobe-icons) 提供国内目录中的界面和 AI 品牌图标。下载这些图标时请保留对应的 [TDesign 许可](skills/svg-picker/scripts/LICENSE-tdesign.txt) 和 [Lobe Icons 许可](skills/svg-picker/scripts/LICENSE-lobe.txt)。
 - [抖音横版标志](https://lf3-static.bytednsdoc.com/obj/eden-cn/ulkphgeh7nuvspognuhbo/douyin_web/img/images/logo-horizontal.svg) 按需从品牌站点的静态资源服务读取，品牌标志不适用本项目的 MIT 许可。
 - [theSVG](https://github.com/glincker/thesvg) 提供品牌及云服务目录，也有自己的 [官方 Skill](https://github.com/glincker/thesvg/tree/main/skills/thesvg)。请核对[各项许可](https://github.com/glincker/thesvg/blob/main/LICENSING.md)。

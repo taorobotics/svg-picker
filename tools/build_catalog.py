@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS = ROOT / "skills/svg-picker/scripts"
 sys.path.insert(0, str(SCRIPTS))
 import contrast
+import domestic
 import pick
 
 DOCS = ROOT / 'docs'
@@ -106,6 +107,16 @@ def write_json(path, rows):
     path.write_bytes((json.dumps(rows, ensure_ascii=False, separators=(',', ':')) + '\n').encode())
 
 
+def chunks(rows, size):
+    """Store only search fields up front. SVG payloads load on first use."""
+    for n in range(0, len(rows), size):
+        chunk = rows[n:n+size]
+        payload = [r[-1] for r in chunk]
+        filename = 'icons-' + hashlib.sha256(json.dumps(payload).encode()).hexdigest()[:12] + '.json'
+        write_json(OUT / filename, payload)
+        yield [filename, [list(r[:-1]) for r in chunk]]
+
+
 def main():
     html = (DOCS / 'index.html').read_text('utf8')
     initial = json.loads(html.split('const {icons,credits,background,auto}=')[1].split(';\n')[0])['icons']
@@ -166,17 +177,19 @@ def main():
         return (1, title.casefold())
     icons.sort(key=order)
     OUT.mkdir(exist_ok=True)
-    manifest = []
-    for n in range(0, len(icons), 144):
-        chunk = icons[n:n+144]
-        # Store only the search fields up front. Each SVG payload is fetched when first needed.
-        payload = [r[-1] for r in chunk]
-        filename = 'icons-' + hashlib.sha256(json.dumps(payload).encode()).hexdigest()[:12] + '.json'
-        write_json(OUT / filename, payload)
-        manifest.append([filename, [list(r[:-1]) for r in chunk]])
+    # Keep new collections in their own chunks so existing content hashes stay stable.
+    catalog, credits = domestic.collect(Path(sys.argv[1]) if len(sys.argv) == 2 else None)
+    for row in catalog:
+        digest = hashlib.sha256(row[-1].encode()).digest()
+        if digest in taken:
+            raise ValueError(f"Duplicate artwork: {row[1]}")
+        taken.add(digest)
+    manifest = [*chunks(icons, 144), *chunks(catalog, 48)]
     write_json(OUT / 'index.json', manifest)
+    write_json(OUT / 'notices.json', credits)
     print('Extra icons:', Counter(r[0] for r in icons))
-    print('With featured icons:', len(initial) + len(icons))
+    print('New Chinese collections:', Counter(r[0] for r in catalog))
+    print('With featured icons:', len(initial) + len(icons) + len(catalog))
 
 
 if __name__ == '__main__':

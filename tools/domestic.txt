@@ -1,0 +1,242 @@
+# Source, upstream path or ID, display name, file checksum (NV only), aliases and keywords
+arc jd-com 京东 - 京东商城 JD Jingdong 电商 购物
+nv tmall 天猫 cf0855d5050f8f3306e86c3643473817c2d748a2352e44f6e1bccf7125a40943 Tmall 购物 电商 天猫商城
+arc pinduoduo 拼多多 - PDD PinDuoDuo 多多 购物 电商
+arc xianyu 闲鱼 - Goofish Xianyu 二手 电商
+arc ele-me 饿了么 - Eleme 饿了麽 外卖 美食
+arc cainiao-wireless 菜鸟 - 菜鸟裹裹 菜鸟驿站 Cainiao 快递 物流
+arc didi-greater-china 滴滴出行 - 滴滴 DiDi 打车 出行
+arc autonavi 高德地图 - 高德 Amap Gaode 地图 导航 出行
+arc baidu-map 百度地图 - BaiduMaps 导航 出行
+arc railway-12306 铁路12306 - 中国铁路 火车票 高铁 出行
+arc ctrip-travel 携程旅行 - 携程 Ctrip 旅行 酒店 出行
+arc sf-express 顺丰速运 - 顺丰 SFExpress 快递 物流
+svg social/dingDing 钉钉 - DingTalk 阿里钉钉 办公
+svg social/feiShu 飞书 - Feishu 办公
+nv kingsoft_wps_office WPS办公 1aefe25ff086406119642eafa873c16b80c2a8262ba506061d752a6d0f81a645 WPSOffice 金山办公 办公
+svg social/gongZhongHao 微信公众号 - 公众号 微信公众平台 WeChatOfficialAccounts 社交
+svg social/shiPingHao 微信视频号 - 视频号 WeChatChannels 社交 短视频
+nv tencent_wechat_moments 微信朋友圈 344a41c5cf8ba2f47e6c9684c5b1ff2f585a0ae7ed135811557f43251877bee6 朋友圈 WeChatMoments 社交
+nv tencent_video_ 腾讯视频 4fc75bb2591f1d54490ab324e535e90b5c2a6549cbdaed6e3376141465b2080e TencentVideo 影视 视频
+svg tools/iqiyi 爱奇艺 - iQIYI 影视 视频
+svg tools/youku 优酷 - Youku 影视 视频
+nv tencent_QQ_music QQ音乐 3c76a98d570a6a91b1c85e21dc25afc2fe0ba47c439aa4bc3cba3d345a607bdd QQMusic 腾讯音乐 音乐
+svg social/douBan 豆瓣 - Douban 社交 电影
+svg social/xiMaLaYa 喜马拉雅 - Ximalaya 播客 音频
+svg tools/baiducould 百度网盘 - 百度云盘 百度云 BaiduNetdisk 网盘 存储
+svg tools/alipan 阿里云盘 - 阿里网盘 AliyunDrive Alipan 网盘 存储
+svg tools/quarkpan 夸克网盘 - QuarkDrive 网盘 存储
+arc quark-browser 夸克 - 夸克浏览器 Quark 浏览器
+arc boss-zhipin BOSS直聘 - BOSS招聘 招聘 求职 BossZhipin
+arc luckin-coffee 瑞幸咖啡 - 瑞幸 LuckinCoffee 咖啡 餐饮
+pay unionpay 中国银联 - 银联 UnionPay 支付 银行
+arc unionpay-app 云闪付 - 银联云闪付 YunShanFu 支付
+pay tenpay 财付通 - 腾讯支付 Tenpay 支付
+svg pay/huabei 花呗 - 蚂蚁花呗 支付宝 金融 支付
+svg pay/yuebao 余额宝 - 天弘余额宝 支付宝 金融
+svg pay/zhimaxinyong 芝麻信用 - 蚂蚁芝麻信用 信用 支付宝
+svg pay/jiebei 借呗 - 蚂蚁借呗 支付宝 金融
+arc jd-finance 京东金融 - JDFinance 金融
+svg tools/AntForest 蚂蚁森林 - AntForest 公益 支付宝
+svg company/chinaMobile 中国移动 - 移动 10086 CMCC ChinaMobile 通信 运营商
+svg company/chinaunicom 中国联通 - 联通 10010 ChinaUnicom 通信 运营商
+svg company/chinatelecom 中国电信 - 电信 10000 ChinaTelecom 通信 运营商
+arc china-broadnet 中国广电 - 广电 ChinaBroadnet 通信 运营商
+svg consumerBrands/Suning 苏宁易购 - 苏宁 Suning 购物 电商
+arc vipshop 唯品会 - Vipshop VIP 电商 购物
+svg consumerBrands/hema 盒马鲜生 - 盒马 Hema Freshippo 生鲜 购物
+svg consumerBrands/dl 胖东来 - PangDongLai 超市 零售
+svg company/NaiXueDeCha 奈雪的茶 - 奈雪 Nayuki 奶茶 饮品
+svg social/xiaoYuZhou 小宇宙 - Xiaoyuzhou 播客 音频
+svg social/xiGuaShiPing 西瓜视频 - Xigua 短视频 视频
+svg social/douYu 斗鱼 - 斗鱼直播 Douyu 直播
+svg social/huYa 虎牙 - 虎牙直播 Huya 直播
+svg social/huPu 虎扑 - Hupu 体育 社交
+svg social/dongqiudi 懂球帝 - Dongqiudi 足球 体育
+svg social/keep Keep - Keep健身 运动 健身
+svg social/maiMai 脉脉 - Maimai 招聘 社交
+svg tools/jike 即刻 - Jike 即刻App 社交
+svg social/lofter LOFTER - 乐乎 网易LOFTER 社交
+svg social/qingTingFM 蜻蜓FM - Qingting 播客 音频
+svg social/zhiShiXingQiu 知识星球 - 知识付费 ZSXQ 社交
+svg social/xiaoBot 小报童 - Xiaobot 知识付费
+arc baidu-tieba 百度贴吧 - 贴吧 Tieba 社交
+arc bilibili-comics 哔哩哔哩漫画 - B站漫画 哔漫 BilibiliComics 漫画
+arc maoyan 猫眼电影 - 猫眼 Maoyan 电影 票务
+arc damaiapp 大麦 - 大麦网 Damai 演出 票务
+arc kuwo-player 酷我音乐 - 酷我 Kuwo 音乐
+arc migu 咪咕 - Migu 中国移动 影音
+arc qidian-reader 起点读书 - 起点中文网 Qidian 小说 阅读
+arc qq-reader QQ阅读 - 腾讯阅读 QQReader 小说 阅读
+arc tencent-app-store 应用宝 - 腾讯应用宝 Yingyongbao
+arc netease-mail 网易邮箱 - 163邮箱 126邮箱 邮件 NetEaseMail
+arc netease-mail-master 网易邮箱大师 - 邮箱大师 MailMaster 邮件
+arc netease-open-class 网易公开课 - 公开课 NetEaseOpenClass 教育
+arc netease-dashen 网易大神 - 大神 游戏
+arc netease-uu-remote 网易UU远程 - UU远程 远程控制
+arc uc-browser UC浏览器 - UCBrowser 优视 浏览器
+arc sogou-ime 搜狗输入法 - Sogou 输入法
+arc baidu-keyboard 百度输入法 - BaiduKeyboard 输入法
+arc meitu 美图秀秀 - Meitu 美图 修图
+arc beike 贝壳找房 - 贝壳 Beike 房产 租房
+arc qunar 去哪儿旅行 - 去哪儿 Qunar 旅行 酒店
+arc tongcheng-travel 同程旅行 - 同程 同程旅游 Tongcheng 旅行 酒店
+arc hangzhou-metro 杭州地铁 - HangzhouMetro 交通 出行
+arc kingsoft-documents 金山文档 - WPS文档 KingsoftDocs 办公
+arc tianyancha 天眼查 - Tianyancha 企业查询
+arc china-university-mooc 中国大学MOOC - 慕课 爱课程 教育 网易
+arc taptap TapTap - 踏踏 游戏
+arc xiaoheihe 小黑盒 - HeyBox 游戏
+arc honor-of-kings 王者荣耀 - HonorOfKings 腾讯游戏 游戏
+arc mi-home 米家 - 小米智能家居 MiHome 智能家居
+arc mi-store 小米商城 - 小米商店 MiStore 购物
+arc mi-fitness 小米运动健康 - 小米穿戴 MiFitness 运动
+arc huawei-wallet 华为钱包 - HuaweiWallet 支付
+arc huawei-appmarket 华为应用市场 - AppGallery 华为商城应用
+arc huawei-music 华为音乐 - HuaweiMusic 音乐
+arc huawei-reader 华为阅读 - HuaweiReader 阅读
+arc honor-health 荣耀运动健康 - HonorHealth 运动
+arc midea-smart-home 美的美居 - 美的智能家居 Midea 智能家居
+nv NetEase_youdao_note 有道云笔记 fe0763e3b41f2e6ac487ef2fe4666e8a08d518ff260369fdec13e697d8da4a0f 网易有道 YoudaoNote 笔记 办公
+nv Tencent_weiyun 腾讯微云 ee24e9e02e57a45365e795d7ab819fc80add3de6e5a302321bb2b7a178a22263 微云 Weiyun 存储 网盘
+nv 115 115网盘 3f761bb525a103c136e195aa6cae30645471670a030eb70c72d2af05c642e903 115云盘 网盘 存储
+nv xunlei 迅雷 b792c19bc62f54f5a29ed8fcb4bc69a6cc407012920b55fc8ed8f4753df9bb33 Xunlei Thunder 下载
+nv acfun.tv AcFun 85d9d581fcdad0d0cb8217e4062be7d997f00764d420ef089cefd9e72e2c1851 A站 弹幕 视频
+nv cnblogs 博客园 24ab66f66bf0bd9756398c0c06424cd293e8a591f6da2204dc7d0fd96bed0cf2 CNBlogs 开发者 编程
+nv coolapk.com_CoolMarket 酷安 0116aa2ca45fc0bcc62d81b66c539845ea0d562c3073973092275b689ecc2c30 Coolapk 应用商店
+nv jianshu 简书 ec675bd798086a73a74dd64bf71ba0791fe1edf524896fda433827b7deefbd89 Jianshu 写作 社交
+nv guokr 果壳 2ae6d78011b5bb503bfabdf38107bd995ec1f7e6f9bede451369eb5d9721cf5e Guokr 科普
+nv huaban 花瓣网 9b15edf9d36f276d87dd7516a8397931402cb3cf5f485513111d4e749d77b932 花瓣 Huaban 设计
+nv hujiang 沪江 11b914c9089d828a1542fe2a677f8290cf9185bb8b6b88e09e621a70fc071d07 Hujiang 教育
+nv momo 陌陌 ba081f86e0094029f413d8c793b09531307df9010ab61e9ce18ca5ba38f4d5fb Momo 社交
+nv tuchong 图虫 c67fcd9bc030faa0474905ce6eb5ea5994c14f84dcf0f4f4c7a23375e4adef51 Tuchong 摄影
+nv duitang 堆糖 12c0e0034da3b444f2b7c74ed158abd20052b140e47d058ba7191e21161cbbd7 Duitang 图片
+nv douban_Read 豆瓣阅读 4e62f7ace3ae753a30dfd418f025e7cf021a9e6c604bb9f1b1e926246a3f0b9e DoubanRead 阅读
+nv douban_movie 豆瓣电影 c93064fc02f05beb76692c0179d8cadf5c86b236822521d62d06b30371c431ab DoubanMovie 电影
+nv douban_FM 豆瓣FM fd02991393d9c00804c85df5f2750d63bcbcc4c813634ef2fecfe25deb399656 DoubanFM 音乐
+nv Wiz_note 为知笔记 95f1054b1ce1db391512a86e2187d918fdfc418da49d7fb00bdac8b406107bc7 WizNote 办公 笔记
+nv ZAKER ZAKER 6724155a480f37679138bd613e75d61d01e90cb01ca9638a7e1ee98cd9670030 扎客 新闻
+nv mtime.com 时光网 4d51a5d39c518842391e29ecc35e0bd568cb50fdfae2473844f79af475d12748 Mtime 电影
+nv taobao_wangwang 阿里旺旺 0e7b2defb695f06855fbf674eb6a0fee91536043a0fdc892fd3b735982d591a4 淘宝旺旺 Wangwang 电商
+nv appinn.com 小众软件 04dc0ac955f2a097d4a00d5a0057efabcc63cf95c5449a0d043b75e6c123691c Appinn 工具
+svg tools/iconfont Iconfont - 阿里巴巴矢量图标库 阿里图标 设计
+svg tools/jsdesign 即时设计 - JSDesign 设计
+svg tools/masterGo MasterGo - 莫高设计 设计
+svg tools/Motiff 妙多 - Motiff 设计
+svg tools/Modao 墨刀 - MockingBot 设计
+svg tools/Moonvy 月维 - Moonvy 设计
+svg tools/Pixso Pixso - 设计 协作
+svg tools/boardmix 博思白板 - Boardmix 白板 办公
+svg tools/XET 小鹅通 - XiaoeTech 知识付费
+svg tools/caiyunapp 彩云小译 - 彩云翻译 Caiyun 翻译
+svg tools/niutrans 小牛翻译 - Niutrans 翻译
+svg tools/Yonyou 用友 - 用友网络 Yonyou 办公 企业
+svg company/Kingdee 金蝶 - Kingdee 财务 办公
+svg tools/QiyueLock 契约锁 - 电子签章 办公
+svg tools/Antchan 蚂蚁链 - AntChain 区块链
+svg company/JDT 京东科技 - JDTechnology 企业
+svg automotive/byd 比亚迪 - BYD 新能源 汽车
+svg automotive/Nio 蔚来 - NIO 蔚来汽车 新能源 汽车
+svg automotive/xpeng 小鹏汽车 - 小鹏 XPeng 新能源 汽车
+svg automotive/zeekr 极氪 - Zeekr 新能源 汽车
+svg automotive/avatr 阿维塔 - AVATR 新能源 汽车
+svg automotive/arcfox 极狐 - ARCFOX 新能源 汽车
+svg automotive/chanan 长安汽车 - Changan 汽车
+svg automotive/chery 奇瑞汽车 - 奇瑞 Chery 汽车
+svg automotive/saicMotor 上汽集团 - 上汽 SAIC 汽车
+svg automotive/Firefly 萤火虫 - Firefly 蔚来 汽车
+svg company/Haier 海尔 - Haier 家电
+svg company/HaierSmartHome 海尔智家 - 家电
+svg company/Midea 美的 - 美的集团 Midea 家电
+svg company/Hisense 海信 - Hisense 家电
+svg company/Skyworth 创维 - Skyworth 家电
+svg company/Changhong 长虹 - 四川长虹 Changhong 家电
+svg company/Galanz 格兰仕 - Galanz 家电
+svg company/Fotile 方太 - Fotile 家电
+svg company/Supor 苏泊尔 - Supor 家电
+svg company/Vatti 华帝 - Vatti 家电
+svg company/LittleSwan 小天鹅 - 洗衣机 家电
+svg company/Konka 康佳 - Konka 家电
+svg company/Ronshen 容声 - 冰箱 家电
+svg company/Meiling 美菱 - 冰箱 家电
+svg company/Hikvision 海康威视 - Hikvision 安防
+svg company/ZhenghaoEcoFlow 正浩创新 - EcoFlow 充电储能
+svg company/inspur 浪潮 - Inspur 服务器
+svg company/Sinopec 中国石化 - 中石化 Sinopec 能源 加油站
+svg company/stateGrid 国家电网 - 国网 StateGrid 电力
+svg company/CSG 南方电网 - 中国南方电网 电力
+svg company/ChinaRailway 中国中铁 - 中铁 CREC 工程
+svg company/Wuliangye 五粮液 - 白酒
+svg company/YunnanBaiyao 云南白药 - 医药
+svg company/Byhealth 汤臣倍健 - 保健
+svg company/wanda 万达 - 万达集团 Wanda 商业
+svg consumerBrands/wandaCinema 万达影城 - 万达电影 WandaCinema 影院
+svg tools/Shein 希音 - SHEIN 跨境电商 购物
+svg consumerBrands/sanfu 三福 - 购物 零售
+svg consumerBrands/JDMall 京东MALL - 京东电器 家电 零售
+svg consumerBrands/TmallYoupin 天猫优品 - 家电 零售
+svg cosmetic/maogeping 毛戈平 - 美妆
+svg cosmetic/marubi 丸美 - 美妆
+svg cosmetic/proya 珀莱雅 - 美妆
+svg goldJewelry/zhoudafu 周大福 - ChowTaiFook 珠宝 黄金
+svg goldJewelry/zhoushengsheng 周生生 - ChowSangSang 珠宝 黄金
+svg goldJewelry/laofengxiang 老凤祥 - 珠宝 黄金
+svg goldJewelry/laomiao 老庙黄金 - 老庙 珠宝 黄金
+svg goldJewelry/liufuzhubao 六福珠宝 - Lukfook 珠宝 黄金
+svg goldJewelry/zhoudasheng 周大生 - 珠宝 黄金
+svg goldJewelry/darryring DR钻戒 - DarryRing 珠宝
+svg company/chinaLife 中国人寿 - ChinaLife 保险
+svg company/PinganHealth 平安健康 - 平安保险 医疗
+svg pay/ICBC 中国工商银行 - 工商银行 工行 ICBC
+svg pay/BOC 中国银行 - 中行 BOC
+svg pay/CCB 中国建设银行 - 建设银行 建行 CCB
+svg pay/ABC 中国农业银行 - 农业银行 农行 ABC
+svg pay/COMM 交通银行 - 交行 BOCOM Bankcomm
+svg pay/PSBC 中国邮政储蓄银行 - 中国邮储 邮政银行 邮储银行 邮储
+svg pay/CMB 招商银行 - 招行 CMB
+svg pay/SPABANK 平安银行 - 平安 PAB
+svg pay/CIB 兴业银行 - 兴业 CIB
+svg pay/CITIC 中信银行 - 中信 CITIC
+svg pay/SPDB 浦发银行 - 上海浦东发展银行 浦发 SPDB
+svg pay/CMBC 中国民生银行 - 民生银行 民生 CMBC
+svg pay/CEB 中国光大银行 - 光大银行 光大 CEB
+svg pay/GDB 广发银行 - 广发 CGB GDB
+svg pay/HXB 华夏银行 - 华夏 HXB
+svg pay/BOHAIB 渤海银行 - 渤海 CBHB
+svg pay/CZBANK 浙商银行 - 浙商 CZBank
+svg pay/EGBANK 恒丰银行 - 恒丰
+svg pay/Mybank 网商银行 - 浙江网商银行 蚂蚁网商
+svg pay/PBOC 中国人民银行 - 央行 人民银行 人行
+svg pay/CDB 国家开发银行 - 国开行
+svg pay/BOB 北京银行 - 北京银行股份
+svg pay/BOSC 上海银行 -
+svg pay/JSBANK 江苏银行 -
+svg pay/HZCB 杭州银行 -
+svg pay/NBCB 宁波银行 -
+svg pay/NJCB 南京银行 -
+svg pay/GZCB 广州银行 -
+svg pay/CDCB 成都银行 -
+svg pay/BSCB 长沙银行 -
+svg pay/CQBANK 重庆银行 -
+svg pay/XABANK 西安银行 -
+svg pay/XMBANK 厦门银行 -
+svg pay/QDCCB 青岛银行 -
+svg pay/Efund 易方达基金 - 易方达 金融 理财
+svg airline/HainanAirlines 海南航空 - 海航 航空 海航控股
+svg airline/SichuanAirlines 四川航空 - 川航 航空
+svg airline/SpringAirlines 春秋航空 - 春秋 机票 航空
+svg airline/ShenzhenAirlines 深圳航空 - 深航 航空
+svg airline/XiamenAir 厦门航空 - 厦航 航空
+svg airline/ShandongAirlines 山东航空 - 山航 航空
+svg airline/ShanghaiAirlines 上海航空 - 上航 航空
+svg airline/JuneyaoAir 吉祥航空 - 吉祥 航空
+svg airline/ChinaUnitedAirlines 中国联合航空 - 中联航 航空
+svg airline/AirMacau 澳门航空 - 澳航 航空
+svg airline/HongKongAirlines 香港航空 - 港航 航空
+svg airline/CapitalAirlines 首都航空 - 首航 航空
+svg airline/SFAirlines 顺丰航空 - 顺丰货运 物流 航空
+svg airline/TibetAirlines 西藏航空 - 藏航 航空
+svg airline/CHENGDUAIRLINES 成都航空 - 航空
+svg airline/ChinaExpress 华夏航空 - 航空
+svg airline/LoongAir 长龙航空 - 浙江长龙航空 航空
+svg airline/TianjinAirlines 天津航空 - 天津航空公司 航空

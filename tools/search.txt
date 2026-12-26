@@ -145,3 +145,34 @@ ui/monitor 电脑 显示器
 ui/smartphone 手机
 ui/ellipsis 更多
 ui/shield 盾牌 防护
+air-china 中国国际航空 国航 中国国航 航空
+china-eastern-airlines 中国东方航空 东方航空 东航
+china-southern-airlines 中国南方航空 南方航空 南航
+china-railway 中国铁路 国铁
+cathay-pacific 国泰航空 国泰
+beijing-subway 北京地铁
+shenzhen-metro 深圳地铁
+guangzhou-metro 广州地铁
+shanghai-metro 上海地铁
+csdn CSDN博客 程序员
+juejin 掘金 稀土掘金
+qzone QQ空间 腾讯空间
+coding 腾讯CODING 腾讯云开发者平台
+deepin 深度操作系统 深度系统
+harmonyos 鸿蒙 华为鸿蒙 鸿蒙系统
+mihoyo 米哈游 原神开发商
+v2ex V站
+foxconn 富士康
+zte 中兴 中兴通讯
+apifox 接口测试
+tidb 分布式数据库
+milvus 向量数据库
+sensenova 商汤日日新 商汤
+skywork 昆仑万维 天工AI
+fastgpt 知识库
+cherrystudio 樱桃工作室
+cogvideo 智谱视频
+cogview 智谱绘图
+higress 阿里云网关
+qoder 阿里编程
+zilliz 向量数据库

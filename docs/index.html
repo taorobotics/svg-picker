@@ -174,6 +174,26 @@ dialog .primary{flex:1}
 #detailArt img,#detailArt .art:hover img{height:110px;transform:none}
 .source{margin:14px 0 18px;font-size:13px;gap:12px;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere;color:var(--muted)}
 .source a{color:var(--active)}
+.promos{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;scroll-margin-top:20vh}
+.offer{position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:start;justify-content:start;gap:0;padding:21px 26px;border-radius:var(--radius);color:#102755;box-shadow:inset 0 0 0 1px #cddfff;background:radial-gradient(ellipse at 95% 0,#badaff,transparent 60%),linear-gradient(110deg,#f3f8ff,#e1eeff)}
+.offer.member{color:white;box-shadow:inset 0 0 0 1px #7da4ff33;background:radial-gradient(ellipse at 95% 0,#4e72ff,transparent 62%),linear-gradient(115deg,#0c1b43,#1649b9)}
+.offer img{position:absolute;z-index:-1;width:34%;max-width:193px;height:auto;right:3%;top:50%;transform:translateY(-50%);transition:transform .2s}
+.offer-brand{display:flex;align-items:center;gap:8px;font:700 14px/18px var(--font);letter-spacing:-.2px}
+.offer-brand small{padding:0 5px;border:1px solid;border-radius:5px;font:500 11px/16px var(--font);opacity:.76;letter-spacing:0}
+.offer h2{font-size:22px;line-height:1.3;margin:10px 0 5px;letter-spacing:-.4px}
+.offer p{width:64%;max-width:23em;font-size:14px;line-height:1.6;color:#324e78;margin-bottom:12px;text-wrap:pretty}
+.member p{color:#edf4ff}
+.offer-cta{display:inline-flex;align-items:center;gap:7px;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:650;background:#2157e6;color:#fff;margin-top:auto;box-shadow:0 4px 12px #103b991a}
+.member .offer-cta{background:#fff;color:#133eaa}
+.offer-cta .ico{order:1;width:15px;height:15px}
+.offer-note{font-size:12px;line-height:18px;margin-top:10px;color:#405a84}
+.member .offer-note,.night .offer-note{color:#dae7ff}
+.night .offer:not(.member){color:#f0f6ff;box-shadow:inset 0 0 0 1px #395381;background:radial-gradient(ellipse at 95% 0,#224875,transparent 70%),#172746}
+.night .offer:not(.member) p{color:#d6e7ff}
+@media(hover:hover){.offer:hover{box-shadow:0 6px 18px #1d53ad24}.offer:hover img{transform:translateY(-52%) scale(1.04)}}
+@media(max-width:1040px){.offer{padding:18px}.offer img{right:2%;width:33%}.offer p{width:66%;font-size:13px}.offer h2{font-size:20px}}
+@media(max-width:780px){.promos{grid-template-columns:minmax(0,1fr)}.offer img{max-width:146px}}
+@media(max-width:420px){.offer{padding:16px}.offer img{top:45%}.offer h2{font-size:19px}.offer p{width:68%}}
 @media(max-width:1240px){.grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.wrap{width:92%}.modes{gap:10px}#filters button{padding-inline:11px}}
 @media(max-width:1040px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.intro{min-height:236px}nav{gap:22px}.actions{gap:12px}.navtabs{gap:18px;margin-left:5px}.bar{min-height:78px}.navtabs button{gap:5px}}
 @media(max-width:820px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}nav{height:62px;gap:16px}.brand{font-size:21px}.brand svg{width:30px;height:30px}.navtabs{gap:14px}.navtabs .ico,.actions>.sep,.actions .ghost span{display:none}.actions{gap:7px}.actions .primary{padding-inline:13px}.intro{min-height:215px;padding:27px 0}h1{font-size:34px}.intro p{font-size:14px}.search{width:60%;min-height:50px}.search input{font-size:14px}#artwork{right:-7%}.bar{flex-direction:column;align-items:stretch;gap:15px}.modes .tools{margin-left:auto}#filters button{padding-inline:12px}#filters{margin-right:-4vw;padding-right:4vw}}
@@ -286,6 +306,24 @@ SVG Picker</a>
 </div>
 </div>
 <section class="grid" id="grid" aria-label="图标列表"></section>
+<aside id="linoroute" class="promos" aria-label="LinoRoute 广告">
+ <a class="offer member" href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
+  <img src="./linoroute-membership.svg" width="180" height="158" alt="">
+  <span class="offer-brand">LinoRoute <small>广告</small></span>
+  <h2>AI 会员代充</h2>
+  <p>开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。</p>
+  <span class="offer-cta" data-icon="external">查看会员套餐</span>
+  <span class="offer-note">暂不支持在中国大陆购买或使用。</span>
+ </a>
+ <a class="offer" href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
+  <img src="./linoroute-gateway.svg" width="180" height="158" alt="">
+  <span class="offer-brand">LinoRoute <small>广告</small></span>
+  <h2>AI API 中转站</h2>
+  <p>用一个接口调用 GPT、Claude、Gemini 等模型，按实际用量付费。</p>
+  <span class="offer-cta" data-icon="external">查看接入方式</span>
+  <span class="offer-note">调用 API 无需订阅 AI 会员。</span>
+ </a>
+</aside>
 <section id="empty" hidden><span data-icon="search"></span><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button class="btn" id="showAll">返回全部图标</button></section>
 <footer class="foot flex"><span>仅搜索本页收录的图标。使用前请核对来源与许可。</span>
 <div class="flex"><button id="sources" data-icon="file">来源清单</button><button id="help" data-icon="help">使用说明</button><button id="theme" data-icon="moon">切换主题</button></div></footer>
@@ -347,6 +385,15 @@ function tool(id,title,action){
  btn.append(icon(id));btn.onclick=action;return btn;
 }
 let current="all",selectedOnly=false,visible=[],timer,isList=false,opened=-1;
+const promos=$("linoroute");
+function placePromos(){
+ const grid=$("grid");
+ if(!grid.contains(promos))return;
+ const count=isList?6:2*getComputedStyle(grid).gridTemplateColumns.split(" ").length;
+ const last=grid.querySelectorAll(".card")[count-1];
+ if(last&&last.nextElementSibling!==promos)last.after(promos);
+}
+window.addEventListener("resize",placePromos);
 const allIds=icons.map((_,i)=>i);
 const raw=item=>Uint8Array.from(atob(item.uri.split(",")[1]),s=>s.charCodeAt(0));
 const metadata=ids=>JSON.stringify(ids.map(i=>{const {uri,keywords,backing,exports:formats,...m}=icons[i];return {...m,exports:{svg:m.file}}}),null,2);
@@ -390,7 +437,7 @@ function adapt(){
  $("grid").className="grid "+bg+(isList?" list":"");$("smart").disabled=bg==="checker";
  $("dot").className=bg==="checker"?"checkerboard":"";
  $("dot").style.backgroundColor=bg==="target"?background:bg==="dark"?"#192338":bg==="checker"?"":"#f8faff";
- for(const card of $("grid").children)adaptArt(card.querySelector(".art"),+card.dataset.id);
+ for(const card of $("grid").querySelectorAll(".card"))adaptArt(card.querySelector(".art"),+card.dataset.id);
 }
 function detail(i){
  const r=icons[i],art=node("div","","art flex");
@@ -413,7 +460,7 @@ function sync(){
  $("thumbs").replaceChildren(...[...pick].slice(0,4).map(i=>{
   const img=artImage(i);img.style.backgroundColor=icons[i].backing?.[""]||"white";return img;
  }));
- for(const el of $("grid").children){
+ for(const el of $("grid").querySelectorAll(".card")){
   const yes=pick.has(+el.dataset.id);
   el.classList.toggle("chosen",yes);el.querySelector(".art").setAttribute("aria-pressed",String(yes));
  }
@@ -450,7 +497,8 @@ function render(){
   const inspect=tool("expand","放大 "+r.title,()=>detail(i));inspect.classList.add("inspect");
   meta.append(name,links);article.append(art,meta,inspect);fragment.append(article);
  }
- $("grid").append(fragment);adapt();sync();
+ if(!query&&!selectedOnly&&current==="all")fragment.append(promos);
+ $("grid").append(fragment);adapt();sync();placePromos();
 }
 
 // Small, uncompressed ZIP archives. Names are encoded in UTF-8.

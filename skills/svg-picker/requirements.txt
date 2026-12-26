@@ -1,0 +1,3 @@
+# Optional raster rendering and pixel-based contrast checks. Python 3.10+
+resvg-py==0.6.0
+Pillow>=11.3,<13

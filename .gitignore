@@ -1,0 +1,11 @@
+__pycache__/
+.runtime/
+.venv/
+node_modules/
+*.py[cod]
+svg-icons/
+*.zip
+.env
+.env.*
+.DS_Store
+Thumbs.db

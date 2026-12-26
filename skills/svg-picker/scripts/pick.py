@@ -1,4 +1,4 @@
-"""SVG Picker 2.1. Download public icons or process files locally."""
+"""SVG Picker 2.2. Download public icons or process files locally."""
 import argparse
 import concurrent.futures
 from http.client import HTTPException
@@ -47,7 +47,7 @@ class DirectOnly(HTTPRedirectHandler):
 
 
 def fetch(url, limit):
-    request = Request(url, headers={"User-Agent": "SVG-Picker/2.1"})
+    request = Request(url, headers={"User-Agent": "SVG-Picker/2.2"})
     with build_opener(DirectOnly()).open(request, timeout=15) as response:
         payload = response.read(limit + 1)
     if not payload or len(payload) > limit:

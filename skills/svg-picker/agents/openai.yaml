@@ -1,4 +1,4 @@
 interface:
   display_name: "SVG 工具箱 · SVG Picker"
   short_description: "查找国内外品牌图标，自动适配深浅底色，批量导出 PNG、ICO、React 组件和 Logo 墙"
-  default_prompt: "用 $svg-picker 获取抖音、微信支付、微信小程序和通义千问的图标，导出深色 Logo 墙、透明 PNG 和预览页，打包给我。"
+  default_prompt: "用 $svg-picker 获取 OpenAI、Claude、Google、GitHub、微信和抖音的 SVG，生成一个可以直接用浏览器打开的预览页。"

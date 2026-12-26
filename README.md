@@ -1,28 +1,128 @@
-# SVG Picker 2.1 · SVG 工具箱
+# SVG Picker · SVG 图标工具箱
 
-[下载安装包](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT 许可](LICENSE)
+[复制提示词](#提示词) · [安装到 Codex](#安装) · [命令行用法](#命令行用法) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT](LICENSE)
 
-在 Codex 里找图标、改尺寸、导出文件。可查国内品牌目录、theSVG、Simple Icons 和 Lucide，也可以完全离线处理自己的静态 SVG。
+在 Codex 里用一句话找国内外品牌 Logo、批量导出文件，或做一张适合浅色和深色网页的 Logo 墙。**拿到 `preview.html` 后，直接用浏览器打开即可，无需安装软件或登录。**
 
-> 用 `$svg-picker` 找抖音、微信支付、微信小程序、企业微信和通义千问，做一张深色背景的 Logo 墙，再给我一份离线预览。
+```text
+用 $svg-picker 找 OpenAI、Claude、Google、GitHub、微信和抖音的 Logo。保留每个品牌的 SVG，再生成一个预览网页，给我可以直接打开的链接。
+```
 
-> 把项目里 assets/logos 的 SVG 统一成 128×128，导出透明 PNG 和 React 组件，另存到 exports，附来源清单和 ZIP。
+![SVG Picker 网页实拍，海外与国内品牌同屏，支持搜索、筛选、单张下载与多选](docs/preview.png)
 
-![SVG Picker 离线选择器，可搜索、筛选、切换背景并打包所选图标](docs/preview.png)
+### 只想用网页挑图？
+
+打开你收到的 `preview.html`，在搜索框输入名称，或按 `/` 搜索。点图标可以多选，点名称能查看大图和出处。右下角的复制和下载按钮只作用于当前图标。点底部的“下载所选”可以一次带走勾选的图标。
+
+- **下载一张**得到 SVG。属于 TDesign、Lobe Icons 或 Lucide 的图标，会把对应许可放在 SVG 注释中。
+- **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。预览背景不会写到图标里。
+- **想找本页没有的图标**，让装有 Skill 的 Codex 再取一批。每个网页只包含生成时选定的图标，支持离线打开。
+
+### 可以找哪些图标？
+
+| 需求 | 例子 | 默认或可选来源 |
+| --- | --- | --- |
+| 海外品牌和 AI 产品 | OpenAI、Claude、Gemini、Google、Apple、Microsoft、Stripe、Instagram | [theSVG](https://github.com/glincker/thesvg) |
+| 国内品牌、支付和 AI 产品 | 抖音、微信支付、微信小程序、企业微信、腾讯会议、即梦、腾讯混元 | 国内目录 `cn:`，也可在 theSVG 找微信、小红书等 |
+| 单色品牌标志 | GitHub、Notion、Vercel、Figma | [Simple Icons](https://github.com/simple-icons/simple-icons) |
+| 界面图标 | 搜索、设置、下载、相机 | [Lucide](https://lucide.dev/icons/) |
+| 云服务 | AWS Lambda、Amazon S3 | theSVG |
+| 自己的素材 | 项目里已有的静态 SVG | 本地处理，无需上传 |
+
+海外品牌示例图由本项目生成，每行五个，最后一个 Vercel 使用 Simple Icons。**27 是国内补充目录的条目数**，其他图库的内容随上游更新。
+
+![15 个海外品牌，含 OpenAI、Claude、Gemini、GitHub、Figma、Google、Apple、Microsoft、Notion、Stripe、YouTube、Instagram、Spotify、Discord 和 Vercel](docs/global-logos.png)
+
+## 提示词
+
+安装后任选一段复制到 Codex。可以替换品牌名、尺寸、底色或文件路径。碰到相似名称时，加一句“找不到就列出缺失项，不要用别的品牌替代”。
+
+### 01 · 写文章，找一组海外 Logo
+
+```text
+用 $svg-picker 找 OpenAI、Claude、Gemini、Google、Apple 和 Microsoft 的 SVG。按品牌分别保存到 article-logos，带上来源清单，最后给我一个 ZIP。
+```
+
+### 02 · 做支付页，区分国内外品牌
+
+```text
+用 $svg-picker 找微信支付、微信小程序、抖音、TikTok 和 Stripe。微信支付要带勾的支付图标，抖音要带中文的横版标志。每个保留 SVG，再导出 128×128 的 PNG，给我预览页。
+```
+
+### 03 · 对比多个图库，先选样式
+
+```text
+用 $svg-picker 同时搜索 GitHub 和 Notion，每个图库每个词最多取一个候选，放进同一个可以离线打开的预览网页。保留来源，我想先挑选再下载。
+```
+
+### 04 · 获取透明 PNG 和原始 SVG
+
+```text
+用 $svg-picker 给我微信的原始 SVG 和一张 512×512 的 PNG。保持比例和透明区域，直接给我两个文件链接。
+```
+
+### 05 · 给自己的网站做 favicon
+
+```text
+用 $svg-picker 把项目里的 public/logo.svg 做成一个包含 16、24、32、48、64、128、256 七档尺寸的 favicon.ico。另存到 exports/favicon，保留原图。
+```
+
+### 06 · 批量统一尺寸
+
+```text
+用 $svg-picker 处理 assets/logos 和子目录里的 SVG，统一到 128×128 的透明画布上，等比缩放并居中。每个导出 SVG 和 PNG，存到 exports/logos，不覆盖原文件。
+```
+
+### 07 · 压缩项目里的 SVG
+
+```text
+用 $svg-picker 递归压缩 assets/icons 里的 SVG，放进 exports/min。保留原文件，告诉我处理了多少个、总共省下多少字节，哪些文件没有处理成功。
+```
+
+### 08 · 生成 React 组件
+
+```text
+用 $svg-picker 从 Lucide 获取搜索、设置和下载图标，统一成 24×24，每个导出一个可传入 props 的 React JSX 组件。放到 exports/ui，再给我一个导入和使用的例子。
+```
+
+### 09 · 给产品主页做 Logo 墙
+
+```text
+用 $svg-picker 把 OpenAI、Claude、Gemini、GitHub、Figma、Google、Apple、Microsoft、Notion 和 Stripe 按这个顺序排成两行，每行五个。用白底，格子 180×100，间距 24 像素。给我整张 SVG 和 PNG，再附上单图。
+```
+
+### 10 · 同一组标志适配白天和夜间模式
+
+```text
+用 $svg-picker 为 GitHub、Apple、通义千问做两套 Logo 墙。背景分别是 #FFFFFF 和 #111827，每行三个，按背景自动选合适版本。两套分别保存到 light 和 dark，每套都给我预览页和 PNG。
+```
+
+### 11 · 找带文字的品牌标志
+
+```text
+用 $svg-picker 查 GitHub 有哪些版本，下载 theSVG 的 wordmark 字标和默认图形版，分开保存并告诉我文件名。没有指定版本时请列出可选项。
+```
+
+### 12 · 做一张云服务架构图的素材包
+
+```text
+用 $svg-picker 找 AWS Lambda 和 Amazon S3 的服务图标，再从 Lucide 找一个向右箭头。分别保留 SVG，打包并附上来源清单。不要用亚马逊购物网站的 Logo 代替云服务图标。
+```
 
 ## 安装
 
-可以把这句话发给 Codex 安装。
+如果你要在自己的 Codex 里按对话取新图或转换文件，可以把这句话发给 Codex。
 
 ```text
 请从 https://github.com/taorobotics/svg-picker 的 skills/svg-picker 目录安装 SVG Picker，并为它安装 requirements.txt 中的可选依赖。
 ```
 
-也可以手动安装。
+<details>
+<summary>手动安装与运行环境</summary>
 
 1. 下载 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) 并解压。若从源码安装，取出 [skills/svg-picker](skills/svg-picker) 文件夹。
 2. 将整个 `svg-picker` 文件夹放入 `~/.agents/skills/`，确认路径为 `~/.agents/skills/svg-picker/SKILL.md`。Windows 路径是 `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`。旧用户在原位置更新同名技能，保留自己的别名设置，避免安装两份。
-3. 在 Codex 新对话中输入上面的请求。如果暂未发现技能，重启客户端。其他安装位置见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
+3. 在 Codex 新对话中复制一段上面的提示词。如果暂未发现技能，重启客户端。其他安装位置见 [Codex 技能文档](https://developers.openai.com/codex/skills/)。
 
 **环境**　查询、下载、改尺寸、压缩、生成 JSX、SVG 墙和离线预览需要 Python 3.9+。PNG、ICO 和 PNG 墙使用 Python 3.10+ 与 [resvg-py](https://pypi.org/project/resvg-py/0.6.0/)。无需图标 API Key、自建服务、Node.js 或浏览器扩展。
 
@@ -32,9 +132,13 @@
 python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 ```
 
-命令中的 `python` 可按环境换成 `python3` 或 `py -3`。下方示例从源码仓库根目录运行。若在安装目录执行，脚本路径改为 `scripts/pick.py`。
+命令中的 `python` 可按环境换成 `python3` 或 `py -3`。
 
-## 八个常用任务
+</details>
+
+## 命令行用法
+
+以下示例从源码仓库根目录运行。若在安装目录执行，脚本路径改为 `scripts/pick.py`。
 
 | 任务 | 参数 | 结果 |
 | --- | --- | --- |

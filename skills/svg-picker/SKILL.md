@@ -1,7 +1,7 @@
 ---
 name: svg-picker
 license: MIT
-description: "SVG 工具箱。通过对话在国内品牌目录、theSVG、Simple Icons、Lucide 查找抖音、微信支付、微信小程序等标志、云服务或界面图标，或批量处理已有 SVG 文件。用于 SVG 转透明 PNG、多尺寸 ICO 网站图标、统一画布、压缩、React JSX 组件、自动适配深浅背景的 Logo 墙、可筛选的离线预览页和 ZIP。Use for SVG icon search and conversion, favicon export, React components and logo grids. 不适用于从零设计新品牌或位图矢量化。"
+description: "SVG 工具箱。通过对话在国内品牌目录、theSVG、Simple Icons、Lucide 查找 OpenAI、Claude、Google、GitHub、抖音、微信支付等国内外品牌标志、云服务或界面图标，或批量处理已有 SVG 文件。用于 SVG 转透明 PNG、多尺寸 ICO 网站图标、统一画布、压缩、React JSX 组件、自动适配深浅背景的 Logo 墙、可筛选的离线预览页和 ZIP。Use for SVG icon search and conversion, favicon export, React components and logo grids. 不适用于从零设计新品牌或位图矢量化。"
 ---
 
 # SVG Picker · SVG 工具箱
@@ -22,6 +22,12 @@ description: "SVG 工具箱。通过对话在国内品牌目录、theSVG、Simpl
 - 默认的 `--theme auto` 会为 Logo 墙按底色挑选已有版本，透明墙按浅色页面处理。单独取图且未指定底色时保留默认版本。TDesign、Lucide 的可变色线条在暗底使用白色。若源图仍看不清，墙和预览可加衬底。检查 `display.backplate`，告知用户单图需要合适的底色。
 - 明确指定版本用 `--variant`。要求保留原配色、取消衬底用 `--theme original`。通义千问默认走 theSVG，彩色版用 `cn:通义千问`。TDesign 可选 `outline`，国内 AI 图标可选 `mono`。保持用户的图库选择，检查 `warning` 与 `error`。
 
+## 用户说法与交付
+
+- “给我 OpenAI、Claude、Google 的 Logo” → 按名称下载三个独立 SVG，返回文件链接。不要把 ChatGPT、OpenAI 等不同请求合并。
+- “我想先挑一挑 GitHub、Notion 的样式” → 跨库搜候选，交付可直接打开的预览页。
+- “这几个图标在白底和深底都要用” → 分别按两种背景导出，给出两套文件和对比预览。
+
 ## 常用调用
 
 ```sh
@@ -39,7 +45,7 @@ python "<skill>/scripts/pick.py" "微信" "GitHub" "Figma" "React" --wall --colu
 - `--list` 查看准确匹配的版本。theSVG 支持的版本由清单决定。深色背景通常选 `--variant dark`，单色选 `mono`，字标选 `wordmark`。Simple Icons 和 Lucide 只提供 default。指定版本不存在时列出可选项。
 - `--size 128` 或 `--size 320x180` 等比居中，改变 SVG 画布及 PNG 像素尺寸。不指定尺寸时保留原 SVG，PNG 默认 512 方形。ICO 自带 16 到 256 的七档分辨率。源文件的实色背景会保留。
 - 要原 SVG 和 512 PNG 时只用 `--png`，不加 `--size`。要求原件和其他尺寸时先取原件，再用 `--input` 在另一目录导出新尺寸。
-- `--wall` 生成自包含 SVG 墙，搭配 `--png` 导出 PNG 墙和单图。墙默认透明，可指定 `--background "#ffffff"`。预览用 `--preview`，仅展示这批图，可离线勾选下载。需要二次转换时直接使用原始单图。
+- `--wall` 生成自包含 SVG 墙，搭配 `--png` 导出 PNG 墙和单图。墙默认透明，可指定 `--background "#ffffff"`。预览用 `--preview`，返回本地 `preview.html` 链接，浏览器免安装，仅展示这批图。点名称查看来源，单张下载 SVG，多张下载 ZIP。需要二次转换时直接使用原始单图。
 - `--compress` 仅做保守的文本精简，输出 JSON 有前后字节数，可能为零节省。React 输出默认导出函数的 JSX，含 ID 的图标使用 React 18+ 的 useId。不要自动改写嵌入样式表、脚本、引用外部图片或其他不支持的输入。
 - 退出码 1 可能部分成功，检查每项的 error、errors 和顶层 errors。先交付可用文件，说明哪些未完成。退出码 2 检查参数和文件。索引缓存六小时，目录更新可加 `--refresh`。外部图库失效时仍可处理本地文件。
 

@@ -98,7 +98,7 @@ def export(args, result, loaded, writer):
             public["compression"] = item["compression"]
         manifest.append(public)
         if args.preview:
-            surfaces = {"": "#f7f9f8", "dark": "#25302f", "target": background}
+            surfaces = {"": "#f8faff", "dark": "#192338", "target": background}
             backing = {k: contrast.backing(fills, v) for k, v in surfaces.items()}
             cards.append(dict(public, uri=artwork.data_uri(raw), keywords=item.get("keywords", []), backing=backing))
         if args.wall:

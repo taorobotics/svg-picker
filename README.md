@@ -20,6 +20,25 @@
 - **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。预览背景不会写到图标里。
 - **想找本页没有的图标**，让装有 Skill 的 Codex 再取一批。每个网页只包含生成时选定的图标，支持离线打开。
 
+### LinoRoute 服务推荐（广告）
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="top">
+      <a href="https://shop.linoroute.com/"><img src="docs/linoroute-membership.svg" width="112" alt="LinoRoute 会员卡"><br><strong>AI 会员代充</strong></a>
+      <p>开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。</p>
+      <p>暂不支持在中国大陆购买或使用。</p>
+      <a href="https://shop.linoroute.com/"><strong>查看会员套餐 ↗</strong></a>
+    </td>
+    <td width="50%" align="center" valign="top">
+      <a href="https://linoroute.com/"><img src="docs/linoroute-gateway.svg" width="112" alt="LinoRoute API 网关"><br><strong>AI API 中转站</strong></a>
+      <p>用一个接口调用 GPT、Claude、Gemini 等模型，按实际用量付费。</p>
+      <p>调用 API 无需订阅 AI 会员。</p>
+      <a href="https://linoroute.com/"><strong>查看接入方式 ↗</strong></a>
+    </td>
+  </tr>
+</table>
+
 ### 可以找哪些图标？
 
 | 需求 | 例子 | 默认或可选来源 |

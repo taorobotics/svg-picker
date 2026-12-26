@@ -1,0 +1,147 @@
+# Public gallery aliases, one slug followed by its additional searches.
+openai ChatGPT GPT
+claudecode ClaudeCode
+codex OpenAI编程
+gemini 双子座
+kimi 月之暗面
+bytedance 字节
+alibabadotcom 阿里巴巴 阿里
+alibaba 阿里
+alibaba-cloud 阿里云
+ant-design 蚂蚁设计
+huawei 华为
+lenovo 联想
+honor 荣耀
+tencent 腾讯
+tencentcloud 腾讯云
+huaweicloud 华为云
+baiducloud 百度云
+iflytekcloud 讯飞 科大讯飞
+ai360 360智脑
+baai 智源
+xiaomimimo 小米 小米MiMo
+baichuan 百川大模型
+aliexpress 速卖通
+kuaishou 快手
+lark 飞书
+dji 大疆
+oneplus 一加
+insta360 影石
+ticktick 滴答清单
+capcut 剪映国际版
+hailuo 海螺 海螺AI
+chatglm 智谱清言
+chatgpt GPT
+zai 智谱
+internlm 书生 浦语
+tiangong 天工
+qiniu 七牛云
+bocha 博查
+aliyun 阿里云
+cherrystudio 樱桃工作室
+openclaw 龙虾 小龙虾
+mcp ModelContextProtocol
+model-context-protocol MCP
+google-maps 谷歌地图
+gmail 谷歌邮箱
+google-play 谷歌商店
+google-chrome Chrome
+bing 必应
+githubcopilot Copilot
+hugging-face 抱抱脸
+x 推特 Twitter
+amazon-web-services AWS 亚马逊云
+aws 亚马逊云
+twitter 推特
+telegram TG 纸飞机
+youtube YouTube
+facebook FB
+instagram ins
+spotify 声田
+tiktok 国际版抖音
+discord 语音聊天
+netflix 奈飞 网飞
+paypal 贝宝
+visa 维萨
+mastercard 万事达
+uber 优步
+tesla 特斯拉
+nvidia 英伟达
+intel 英特尔
+dell 戴尔
+samsung 三星
+sony 索尼
+nintendo 任天堂
+airbnb 爱彼迎
+nike 耐克
+adidas 阿迪达斯
+starbucks 星巴克
+playstation 索尼游戏机
+linux Linux
+python 蟒蛇
+edge 微软浏览器
+apple 苹果公司
+nextdotjs Next.js
+vuedotjs Vue.js
+ui/search 搜索 查找 放大镜
+ui/heart 爱心 心形 喜欢
+ui/star 星星 收藏
+ui/house 主页 首页 房子
+ui/mail 邮件 邮箱 信封
+ui/bell 通知 铃铛
+ui/user 用户 个人中心
+ui/users 团队 群组
+ui/shopping-cart 购物车
+ui/settings 设置 齿轮
+ui/download 下载
+ui/upload 上传
+ui/copy 复制
+ui/plus 加号 新增 添加
+ui/minus 减号
+ui/check 对勾 确认
+ui/x 关闭 叉号
+ui/arrow-right 右箭头 向右箭头
+ui/arrow-left 左箭头 向左箭头
+ui/arrow-up 上箭头
+ui/arrow-down 下箭头
+ui/image 图片 照片
+ui/menu 菜单
+ui/pencil 编辑 铅笔
+ui/trash-2 删除 垃圾桶
+ui/map-pin 定位 位置
+ui/wifi 无线网络
+ui/message-circle 消息 聊天
+ui/lock 锁 安全
+ui/calendar 日历 日期
+ui/share-2 分享
+ui/phone 电话
+ui/clock 时钟 时间
+ui/moon 月亮 夜间
+ui/sun 太阳 白天
+ui/eye 眼睛 查看
+ui/link 链接
+ui/credit-card 信用卡 银行卡
+ui/qr-code 二维码
+ui/file 文件
+ui/folder 文件夹
+ui/rocket 火箭
+ui/sparkles 闪光 星光
+ui/globe 地球 网站
+ui/bookmark 书签
+ui/music 音乐
+ui/video 视频
+ui/mic 麦克风
+ui/play 播放
+ui/pause 暂停
+ui/maximize 放大 全屏
+ui/external-link 外链
+ui/code 代码
+ui/languages 翻译 语言
+ui/send 发送
+ui/refresh-cw 刷新
+ui/circle-question-mark 帮助
+ui/bot 机器人
+ui/monitor 电脑 显示器
+ui/smartphone 手机
+ui/ellipsis 更多
+ui/shield 盾牌 防护

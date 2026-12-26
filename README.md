@@ -2,7 +2,7 @@
 
 [打开在线图标库](https://taorobotics.github.io/svg-picker/) · [复制提示词](#提示词) · [安装到 Codex](#安装) · [命令行用法](#命令行用法) · [版本说明](https://github.com/taorobotics/svg-picker/releases) · [MIT](LICENSE)
 
-**[直接搜索和下载 SVG 图标 ↗](https://taorobotics.github.io/svg-picker/)**　网页收录了 52 份图标，支持中英文搜索、复制 SVG 代码和批量下载，无需安装或登录。
+**[直接搜索和下载 SVG 图标 ↗](https://taorobotics.github.io/svg-picker/)**　在线图库收录了 **6,470 个 SVG**，包括 4,258 个品牌与产品图标、2,212 个界面图标。无需安装或登录。部分品牌有不同版本，数量按图标文件统计。
 
 想找更多标志、转换 PNG 或生成 Logo 墙，可以安装 Codex Skill，再用一句话取图。
 
@@ -14,11 +14,11 @@
 
 ### 只想用网页挑图？
 
-打开[网页版](https://taorobotics.github.io/svg-picker/)或本地 `preview.html`，按 `/` 聚焦搜索框，试着输入“微信支付”或“GitHub”。点图标可以多选，点名称能查看大图和出处。卡片右下角的按钮可以复制代码或下载单张图标。点底部的“下载所选”可以一次带走勾选的图标。
+打开[网页版](https://taorobotics.github.io/svg-picker/)，按 `/` 聚焦搜索框，试试“B站”“微信支付”“Cursor”或“可灵”。搜索覆盖整个图库，还可以按品牌、国内品牌、AI、界面或来源筛选。点名称看大图和出处，点图标即可多选。
 
 - **下载一张**得到 SVG。网页版会把适用的 TDesign、Lobe Icons、Lucide 或 theSVG 许可文本放在 SVG 注释中。
-- **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。预览背景不会写到图标里。
-- **想找本页没有的图标**，让装有 Skill 的 Codex 再取一批。每个网页只包含生成时选定的图标，支持离线打开。
+- **下载多张**得到 ZIP，里面有 SVG、来源清单和适用的许可文件。每页最多 48 个图标。顶部的“下载本页”只下载当前页，底部的“下载所选”会保留跨页勾选。预览背景不会写到图标里。
+- **离线使用**时，Skill 生成的 `preview.html` 包含该次选择的图标。直接双击仓库的 `docs/index.html` 只会显示 52 个内嵌样例。完整图库需要通过网页访问。
 
 ### LinoRoute 服务推荐（广告）
 
@@ -240,7 +240,16 @@ export function CameraButton() {
 
 ## 来源及许可
 
-自写代码与说明采用 [MIT](LICENSE)。[在线图标库](https://taorobotics.github.io/svg-picker/)包含一组精选图标，可点击图标名称查看出处，或在页尾下载来源清单。Skill 安装包按需从上游取图。每个品牌的标志及素材有各自的授权和使用要求。
+自写代码与说明采用 [MIT](LICENSE)。在[在线图标库](https://taorobotics.github.io/svg-picker/)点击图标名称可查看出处，页尾可下载完整来源清单。Skill 安装包按需从上游取图。每个品牌的标志及素材有各自的授权和使用要求。
+
+网页版的扩展图标来自 [@thesvg/icons 4.1.10](https://www.npmjs.com/package/@thesvg/icons/v/4.1.10)、[@lobehub/icons-static-svg 1.107.0](https://www.npmjs.com/package/@lobehub/icons-static-svg/v/1.107.0) 和 [lucide-static 1.96.0](https://www.npmjs.com/package/lucide-static/v/1.96.0)。新增的 theSVG 条目仅选用该版本标为 CC0-1.0 的图标。使用前仍需核对品牌规范。
+
+<details>
+<summary>维护者如何重建在线图库</summary>
+
+安装 `skills/svg-picker/requirements.txt` 中的依赖，在仓库根目录运行 `python tools/build_catalog.py`。脚本下载固定版本、校验归档并生成 `docs/catalog/`。中文别名可以补充到 [tools/search.txt](tools/search.txt)。运行 `python -m http.server 8000 --directory docs` 后打开 [本地预览](http://localhost:8000/)。
+
+</details>
 
 - [腾讯 TDesign](https://github.com/Tencent/tdesign-icons) 和 [Lobe Icons](https://github.com/lobehub/lobe-icons) 提供国内目录中的界面和 AI 品牌图标。下载这些图标时请保留对应的 [TDesign 许可](skills/svg-picker/scripts/LICENSE-tdesign.txt) 和 [Lobe Icons 许可](skills/svg-picker/scripts/LICENSE-lobe.txt)。
 - [抖音横版标志](https://lf3-static.bytednsdoc.com/obj/eden-cn/ulkphgeh7nuvspognuhbo/douyin_web/img/images/logo-horizontal.svg) 按需从品牌站点的静态资源服务读取，品牌标志不适用本项目的 MIT 许可。

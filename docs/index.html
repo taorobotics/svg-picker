@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; img-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>SVG Picker · 国内外品牌 Logo 与 SVG 图标下载</title>
 <meta name="description" content="搜索国内外品牌 Logo 和界面图标，浏览 SVG 大图和来源，直接复制代码、单张下载或批量打包。支持中英文搜索，免安装、无需登录。">
 <meta name="theme-color" content="#245bfa">
@@ -174,7 +174,7 @@ dialog .primary{flex:1}
 #detailArt img,#detailArt .art:hover img{height:110px;transform:none}
 .source{margin:14px 0 18px;font-size:13px;gap:12px;flex-wrap:wrap;justify-content:space-between;overflow-wrap:anywhere;color:var(--muted)}
 .source a{color:var(--active)}
-.promos{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;scroll-margin-top:20vh}
+.promos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px;scroll-margin-top:20vh}
 .offer{position:relative;isolation:isolate;overflow:hidden;flex-direction:column;align-items:start;justify-content:start;gap:0;padding:21px 26px;border-radius:var(--radius);color:#102755;box-shadow:inset 0 0 0 1px #cddfff;background:radial-gradient(ellipse at 95% 0,#badaff,transparent 60%),linear-gradient(110deg,#f3f8ff,#e1eeff)}
 .offer.member{color:white;box-shadow:inset 0 0 0 1px #7da4ff33;background:radial-gradient(ellipse at 95% 0,#4e72ff,transparent 62%),linear-gradient(115deg,#0c1b43,#1649b9)}
 .offer img{position:absolute;z-index:-1;width:34%;max-width:193px;height:auto;right:3%;top:50%;transform:translateY(-50%);transition:transform .2s}
@@ -226,6 +226,39 @@ dialog .primary{flex:1}
  .tools button{width:29px}
 }
 @media(max-width:385px){.actions .primary .ico,.modes .tools{display:none}.modes{justify-content:space-between}.brand{font-size:18px}.navtabs .count{padding-inline:4px}.links .tool{width:25px}.name strong{font-size:13px}.dock{gap:10px}.intro p{font-size:11px}.intro h1{font-size:26px}.navtabs button{font-size:12px;gap:3px}.actions .primary{padding-inline:7px}}
+.services{display:flex;align-items:center;gap:10px;margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.services a{gap:7px;border-radius:999px;padding:7px 13px;color:var(--active);border:1px solid #719aff66;background:var(--hero);font-weight:600;font-size:13px}
+.services a:last-child{color:#6544bf;background:#f7f5ff;border-color:#a085eb66}
+.night .services a:last-child{color:#cbb9ff;background:#2a2347}
+.services a:hover,.services a:focus-visible{transform:translateY(-1px);border-color:currentColor}
+.services .ico{width:16px;height:16px}
+.services a>span .ico{width:13px;height:13px}
+.filters-wrap{display:flex;align-items:center;gap:10px;min-width:0}
+#filters button,#filters button:first-child{padding-inline:10px;gap:5px}
+#provider{font:500 13px var(--font);color:var(--body);background:var(--paper);border:1px solid var(--line);padding:7px 5px;border-radius:9px;cursor:pointer}
+#provider.active{color:var(--active);border-color:var(--active)}
+.pager{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;margin:17px 0 26px;color:var(--body);font-size:14px}
+.pager button{min-width:36px;height:36px;padding-inline:8px;font-weight:600;border-radius:9px}
+.pager button:hover:enabled{background:var(--tint);color:var(--active)}
+.pager [aria-current=page],.pager [aria-current=page]:hover:enabled{background:var(--blue);color:white}
+.pager span{color:var(--muted)}
+#status{font-size:14px;text-align:center;margin-bottom:14px;color:var(--body)}
+#status button{color:var(--active);margin-left:10px;text-decoration:underline}
+@media(max-width:1150px){.bar{flex-direction:column;align-items:stretch}.modes .tools{margin-left:auto}.filters-wrap{justify-content:space-between}.navtabs{margin:0;gap:16px}nav{gap:18px}.actions{gap:8px}.services{gap:6px}.services a{padding-inline:10px}}
+@media(max-width:1000px){.actions .ghost span,.services a>span,.actions>.sep,.navtabs .ico{display:none}.services a{padding:6px 9px}.brand{font-size:21px}.actions .primary{padding-inline:11px}}
+@media(max-width:880px){nav{height:auto;min-height:60px;flex-wrap:wrap;gap:0 16px}.navtabs{margin-left:auto;height:58px}.actions{margin-left:0}.services{order:1;flex-basis:100%;justify-content:center;gap:12px;padding:8px 0 11px;border-top:1px solid var(--line)}.services a{padding:6px 14px}.services a>span{display:inline}}
+@media(max-width:655px){
+ nav{gap:0 8px}.modes{gap:8px}.services{gap:8px}.services a{padding:6px 10px;font-size:12px}
+ .pager{gap:3px;font-size:13px}.pager button{min-width:30px;height:34px;padding-inline:4px}.promos{gap:12px}
+ .filters-wrap{flex-wrap:nowrap;gap:6px}
+ #filters{flex:1;gap:0}
+ #filters button,#filters button:first-child{padding-inline:4px}
+ #provider{width:82px;padding-inline:2px;font-size:12px}
+ .intro p{max-width:65%;text-wrap:balance}
+ .intro p .break{display:block}
+ .intro p .separator{display:none}
+}
+@media(max-width:385px){.services a>span{display:none}.pager button{min-width:27px}#filters button,#filters button:first-child{padding-inline:2px;font-size:11px}#provider{width:75px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -236,10 +269,15 @@ dialog .primary{flex:1}
 <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path fill="#1042e6" d="M1 26q0-1.4 1.6-2.2l15.2-8.6a4.6 4.6 0 0 1 4.4 0l15.2 8.6q3.2 1.9 0 4L22 37a4 4 0 0 1-4 0L2.6 28Q1 27.1 1 26Z"/><path fill="#779fff" stroke="var(--paper)" stroke-width="2" d="M1 19q0-1.4 1.6-2.2l15.2-8.6a4.6 4.6 0 0 1 4.4 0l15.2 8.6q3.2 1.9 0 4L22 30a4 4 0 0 1-4 0L2.6 21Q1 20.1 1 19Z"/><path d="M3 13 19 4a2 2 0 0 1 2 0l16 9-16 9a2 2 0 0 1-2 0L3 13Z" fill="#245bff" stroke="#245bff" stroke-width="3" stroke-linejoin="round"/><path d="m11 13 8-4.5 8 4.5-8 4.5Z" fill="#fff"/></svg>
 SVG Picker</a>
 <div class="navtabs"><button id="all" class="on" data-icon="grid">图标库</button><button id="picked" data-icon="stack">已选 <span class="count" id="count">0</span></button></div>
+<div class="services" role="group" aria-label="LinoRoute 广告">
+ <span>广告</span>
+ <a href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="credit" title="LinoRoute · 暂不支持在中国大陆购买或使用">AI 会员代充<span data-icon="out"></span></a>
+ <a href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="code" title="LinoRoute · 按用量计费">API 中转站<span data-icon="out"></span></a>
+</div>
 <div class="actions">
 <button id="guide" class="ghost" data-icon="help" aria-label="使用说明"><span>使用说明</span></button>
 <button id="night" class="tool" aria-label="切换深色界面" title="切换深色界面" data-icon="moon"></button>
-<span class="sep"></span><button class="primary" id="export" data-icon="download">下载全部</button>
+<span class="sep"></span><button class="primary" id="export" data-icon="download">下载本页</button>
 </div>
 </nav></header>
 <main id="library">
@@ -290,22 +328,27 @@ SVG Picker</a>
 <g transform="translate(519 180) rotate(-8)"><path d="M0 0 11 43l7-13 14 15 7-7-15-14 14-8Z" fill="#2143b1" opacity=".23" transform="translate(2 6)"/><path d="M0 0 11 43l7-13 14 15 7-7-15-14 14-8Z" fill="#275dff" stroke="#fff" stroke-width="3.6" stroke-linejoin="round"/></g>
 </svg>
 <h1><em>SVG</em>图标库</h1>
-<p id="summary" aria-live="polite"></p>
-<label class="search"><span data-icon="search"></span><input id="find" type="search" placeholder="搜索品牌、图标或文件名" aria-label="搜索品牌、图标或文件名" autocomplete="off"><kbd aria-hidden="true" id="key">/</kbd><button type="button" id="reset" class="tool" aria-label="清除搜索" data-icon="x" hidden></button></label>
+<p id="summary" aria-live="polite">6,470 个图标 · 4,258 个品牌图标 · 2,212 个界面图标</p>
+<label class="search"><span data-icon="search"></span><input id="find" type="search" placeholder="搜索品牌或图标，如微信、Cursor" aria-label="搜索品牌、图标或文件名" autocomplete="off"><kbd aria-hidden="true" id="key">/</kbd><button type="button" id="reset" class="tool" aria-label="清除搜索" data-icon="x" hidden></button></label>
 </div>
 </section>
 <div class="wrap">
 <noscript>请启用浏览器的 JavaScript 以搜索和下载 SVG 图标。</noscript>
 <div class="bar">
-<div id="filters" aria-label="按来源筛选"></div>
+<div class="filters-wrap">
+<div id="filters" aria-label="按类别筛选"></div>
+<select id="provider" aria-label="按来源筛选"><option value="all">全部来源</option></select>
+</div>
 <div class="modes">
-<button id="select" class="ghost">全选当前</button><span class="sep"></span>
+<button id="select" class="ghost">全选本页</button><span class="sep"></span>
 <label class="switch" title="仅调整预览底色，下载文件不加底"><input type="checkbox" id="smart">智能衬底</label>
 <label class="swatch"><i id="dot"></i><select id="bg" aria-label="预览背景"><option value="">浅色</option><option value="dark">深色</option><option value="checker">网格</option></select><span data-icon="down"></span></label>
 <div class="tools"><button class="on" id="tiles" aria-label="网格视图" title="网格视图" data-icon="grid"></button><button id="rows" aria-label="列表视图" title="列表视图" data-icon="list"></button></div>
 </div>
 </div>
+<div id="status" role="status" hidden></div>
 <section class="grid" id="grid" aria-label="图标列表"></section>
+<div class="pager" id="pager" role="navigation" aria-label="图标分页" hidden></div>
 <aside id="linoroute" class="promos" aria-label="LinoRoute 广告">
  <a class="offer member" href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
   <img src="./linoroute-membership.svg" width="180" height="158" alt="">
@@ -325,7 +368,7 @@ SVG Picker</a>
  </a>
 </aside>
 <section id="empty" hidden><span data-icon="search"></span><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button class="btn" id="showAll">返回全部图标</button></section>
-<footer class="foot flex"><span>仅搜索本页收录的图标。使用前请核对来源与许可。</span>
+<footer class="foot flex"><span>搜索覆盖整个图库。使用前请核对图标来源、许可和品牌规范。</span>
 <div class="flex"><button id="sources" data-icon="file">来源清单</button><button id="help" data-icon="help">使用说明</button><button id="theme" data-icon="moon">切换主题</button></div></footer>
 </div>
 </main>
@@ -340,7 +383,8 @@ SVG Picker</a>
 <dialog id="guideDialog" aria-labelledby="guideTitle">
 <button class="tool close" aria-label="关闭" data-icon="x"></button>
 <h2 id="guideTitle">使用说明</h2>
-<ul><li>输入品牌、中文别名或文件名搜索本页图标。按 / 聚焦搜索，按 Esc 退出。</li>
+<ul><li>输入名称、常用中文别名或文件名搜索整个图库。按 / 聚焦搜索，按 Esc 退出。</li>
+<li>每页最多显示 48 个图标。翻页后保留选择，顶部下载按钮只下载当前页。</li>
 <li>点击图标即可多选。点名称放大预览、查看来源，也可以直接复制代码或下载 SVG。</li>
 <li>智能衬底只改变预览。选择网格底色即可检查透明边缘。</li>
 <li>单张下载得到 SVG 文件。批量下载得到 ZIP，内含图标、来源清单和适用的许可文件。</li></ul>
@@ -357,9 +401,12 @@ const {icons,credits,background,auto}={"icons":[{"title":"OpenAI","slug":"openai
 
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(),dec=new TextDecoder(),pick=new Set(),ns="http://www.w3.org/2000/svg";
-const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",cn:"国内品牌",local:"本地文件",all:"全部"};
+const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",lobe:"Lobe Icons",cn:"国内精选",local:"本地文件",all:"全部"};
 const variants={default:"",mono:"单色",light:"浅色版",dark:"深色版",wordmark:"字标",outline:"线框",original:"原图",color:"彩色"};
 const shapes={
+ credit:"M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
+ code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
+ out:"M6 18 18 6M7 6h11v11",
  search:"M19.5 10.5a8 8 0 1 1-16 0 8 8 0 1 1 16 0ZM17.3 16.3 22 21",
  grid:"M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
  list:"M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5",
@@ -385,20 +432,145 @@ function tool(id,title,action){
  btn.append(icon(id));btn.onclick=action;return btn;
 }
 let current="all",selectedOnly=false,visible=[],timer,isList=false,opened=-1;
-const promos=$("linoroute");
-function placePromos(){
- const grid=$("grid");
- if(!grid.contains(promos))return;
- const count=isList?6:2*getComputedStyle(grid).gridTemplateColumns.split(" ").length;
- const last=grid.querySelectorAll(".card")[count-1];
- if(last&&last.nextElementSibling!==promos)last.after(promos);
-}
-window.addEventListener("resize",placePromos);
-const allIds=icons.map((_,i)=>i);
-const raw=item=>Uint8Array.from(atob(item.uri.split(",")[1]),s=>s.charCodeAt(0));
-const metadata=ids=>JSON.stringify(ids.map(i=>{const {uri,keywords,backing,exports:formats,...m}=icons[i];return {...m,exports:{svg:m.file}}}),null,2);
+const PAGE_SIZE=48;
+let page=1,provider="all",matches=[],revision=0,loading=false;
+const chunks=new Map();
 const norm=s=>s.normalize("NFKC").toLowerCase().replace(/[\s_.-]+/g,"");
-const index=icons.map(r=>[r.title,r.file,r.slug,r.variant,...(r.keywords||[])].map(norm));
+const featuredCount=icons.length;
+const allIds=icons.map((_,i)=>i),index=[];
+const localBrands=new Set("wechat xiaohongshu doubao jinritoutiao deepseek qwen bilibili baidu taobao huawei xiaomi zhihu sina-weibo kuaishou meituan netease-cloud-music tencent alibaba kimi kling coze alibaba-cloud alibabadotcom aliexpress ant-design antgroup afdian ai360 baai baichuan baiducloud bilibiliindex bocha bytedance chatglm dazhong-dianping dji gitee giteeai hailuo honor huaweicloud iflytekcloud insta360 internlm lenovo meizu minimax mixue moonshot oneplus oppo qiniu siyuan sogou tencentcloud tiangong vivo volcengine xiaomimimo zai zhipu codegeex zeroone wegame".split(" "));
+const aiBrands=new Set(("openai claude gemini deepseek doubao yuanbao qwen jimeng hunyuan wenxin bailian spark stepfun modelscope siliconcloud qingyan codebuddy trae vidu longcat coze cursor windsurf openrouter n8n hugging-face model-context-protocol").split(" "));
+const filters={
+ all:["全部",()=>true],
+ brands:["品牌",r=>r.library!=="lucide"],
+ cn:["国内品牌",r=>r.library==="cn"||localBrands.has(r.slug)],
+ ai:["AI",r=>aiBrands.has(r.slug)||r.keywords?.includes("AI")],
+ lucide:["界面",r=>r.library==="lucide"]
+};
+function indexItem(r){
+ const keys=[r.title,r.slug,...(r.keywords||[])];
+ if(r.slug==="openai")keys.push("ChatGPT","GPT");
+ if(r.slug==="tiktok")keys.push("国际版抖音");
+ if(filters.ai[1](r))keys.push("AI");
+ return [...new Set([...keys,r.file].map(norm).filter(Boolean))];
+}
+for(const r of icons)index.push(indexItem(r));
+const bySource={
+ thesvg:["CC0-1.0","https://github.com/glincker/thesvg/blob/main/LICENSING.md"],
+ lobe:["MIT (Lobe Icons)","https://github.com/lobehub/lobe-icons/blob/master/LICENSE"],
+ lucide:["ISC / MIT","https://lucide.dev/license"]
+};
+async function jsonFile(file){
+ const res=await fetch("./catalog/"+file);
+ if(!res.ok)throw Error("HTTP "+res.status);
+ return res.json();
+}
+function expandManifest(data){
+ const extra=[];
+ for(const [file,rows] of data){
+  if(!/^icons-[a-f0-9]{12}\.json$/.test(file))throw Error("Unexpected catalog file");
+  rows.forEach(([library,slug,title,keywords,[light,dark],path,page],offset)=>{
+   const [license,guidelines]=bySource[library];
+   extra.push({library,slug,title,keywords,license,guidelines,page,attribution:library,
+    file:library+"-"+slug+"-default.svg",variant:"default",source:"https://cdn.jsdelivr.net/npm/"+path,
+    backing:{"":light,dark},display:{background:"#ffffff",backplate:light},chunk:file,offset});
+  });
+ }
+ for(const r of extra){
+  index.push(indexItem(r));allIds.push(icons.length);icons.push(r);
+ }
+ // Mix popular Chinese and AI brands into the first page after the original favorites.
+ const featured=allIds.splice(featuredCount,24);
+ allIds.splice(24,0,...featured);
+}
+function loadChunk(file){
+ if(!chunks.has(file)){
+  const job=jsonFile(file).catch(e=>{chunks.delete(file);throw e});
+  chunks.set(file,job);
+ }
+ return chunks.get(file);
+}
+async function hydrate(r){
+ if(r.uri)return;
+ const svg=(await loadChunk(r.chunk))[r.offset];
+ if(typeof svg!=="string"||!svg.includes("<svg"))throw Error("Missing icon");
+ const bytes=enc.encode(svg);
+ let binary="";
+ for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));
+ r.uri="data:image/svg+xml;base64,"+btoa(binary);
+}
+function message(label="",retry){
+ const el=$("status");el.hidden=!label;el.textContent=label;
+ if(retry){
+  const button=node("button","重新加载");
+  button.onclick=retry;el.append(button);
+ }
+}
+let catalogState="initial";
+async function loadCatalog(){
+ catalogState="loading";
+ message("正在加载完整图库…");
+ try{
+  const data=await jsonFile("index.json");
+  expandManifest(data);
+  catalogState="ready";
+ }catch{
+  catalogState="error";
+ }
+ render();
+}
+function paginate(){
+ const el=$("pager"),total=Math.ceil(matches.length/PAGE_SIZE);
+ el.hidden=total<2;el.replaceChildren();
+ if(total<2)return;
+ function add(n,text){
+  const btn=node("button",text);
+  btn.disabled=n<1||n>total;
+  btn.setAttribute("aria-label",text===String(n)?"第 "+n+" 页":text);
+  if(n===page)btn.setAttribute("aria-current","page");
+  btn.onclick=()=>{
+   if(n===page)return;
+   page=n;render();document.querySelector(".bar").scrollIntoView({block:"start"});
+  };
+  el.append(btn);
+ }
+ add(page-1,"上一页");
+ const start=Math.min(Math.max(2,page-1),Math.max(2,total-3));
+ add(1,"1");
+ if(start>2)el.append(node("span","…"));
+ for(let n=start;n<=Math.min(total-1,start+2);n++)add(n,String(n));
+ if(total>start+3)el.append(node("span","…"));
+ add(total,String(total));
+ add(page+1,"下一页");
+}
+function resetPage(){page=1;render()}
+function filterResults(query){
+ const byTerm=allIds.filter(i=>(!selectedOnly||pick.has(i))&&(!query||index[i].some(k=>k.includes(query))));
+ const list=provider==="all"?byTerm:byTerm.filter(i=>icons[i].library===provider);
+ for(const btn of $("filters").children){
+  const k=btn.dataset.lib;
+  tab(btn,k===current);
+  btn.querySelector("b").textContent=list.filter(i=>filters[k][1](icons[i])).length;
+ }
+ const match=filters[current][1];
+ matches=list.filter(i=>match(icons[i]));
+ if(query){
+  const rank=i=>index[i].includes(query)?0:index[i].some(k=>k.startsWith(query))?1:2;
+  matches.sort((a,b)=>rank(a)-rank(b));
+ }
+ page=Math.min(page,Math.ceil(matches.length/PAGE_SIZE))||1;
+ visible=matches.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+ $("provider").classList.toggle("active",provider!=="all");
+ const brands=icons.filter(filters.brands[1]).length;
+ const total=icons.length.toLocaleString("en-US");
+ if(selectedOnly)$("summary").textContent="已选 "+pick.size+" 个 · 匹配 "+matches.length+" 个";
+ else if(query||current!=="all"||provider!=="all")$("summary").textContent="找到 "+matches.length+" 个图标 · 全库 "+total+" 个";
+ else $("summary").replaceChildren(total+" 个图标",node("span"," · ","separator"),
+  node("span",brands.toLocaleString("en-US")+" 个品牌图标 · "+(icons.length-brands).toLocaleString("en-US")+" 个界面图标","break"));
+ paginate();
+}
+const raw=item=>Uint8Array.from(atob(item.uri.split(",")[1]),s=>s.charCodeAt(0));
+const metadata=ids=>JSON.stringify(ids.map(i=>{const {uri,keywords,backing,chunk,offset,exports:formats,...m}=icons[i];return {...m,exports:{svg:m.file}}}),null,2);
 const caption=r=>[names[r.library],variants[r.variant]??r.variant].filter(Boolean).join(" · ");
 function toast(msg){
  $("toast").textContent=msg;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2300);
@@ -450,10 +622,10 @@ function detail(i){
 }
 function sync(){
  $("count").textContent=pick.size;$("count").classList.toggle("filled",!!pick.size);
- $("select").disabled=!visible.length;
- $("select").textContent=visible.length&&visible.every(i=>pick.has(i))?"取消全选":"全选当前";
- $("export").disabled=!visible.length;
- $("export").lastChild.textContent=visible.length===icons.length?"下载全部":"下载当前";
+ $("select").disabled=loading||!visible.length;
+ $("select").textContent=visible.length&&visible.every(i=>pick.has(i))?"取消全选":"全选本页";
+ $("export").disabled=loading||!visible.length;
+ $("export").lastChild.textContent="下载本页";
  $("export").title="下载当前显示的 "+visible.length+" 个 SVG";
  $("dock").hidden=!pick.size;
  $("chosen").textContent="已选 "+pick.size+" 个";
@@ -470,23 +642,41 @@ function toggle(i){
  selectedOnly?render():sync();
 }
 function tab(el,yes){el.classList.toggle("on",yes);el.setAttribute("aria-pressed",String(yes))}
-function render(){
+async function render(){
+ const version=++revision;
  const query=norm($("find").value);
  $("reset").hidden=!$("find").value;
  $("key").hidden=!$("reset").hidden;
- const list=allIds.filter(i=>(!selectedOnly||pick.has(i))&&(!query||index[i].some(k=>k.includes(query))));
- visible=list.filter(i=>current==="all"||current===icons[i].library);
+ filterResults(query);
  tab($("picked"),selectedOnly);tab($("all"),!selectedOnly);
  tab($("tiles"),!isList);tab($("rows"),isList);
- for(const btn of $("filters").children){
-  const k=btn.dataset.lib;tab(btn,k===current);btn.querySelector("b").textContent=k==="all"?list.length:list.filter(i=>icons[i].library===k).length;
- }
- $("summary").textContent=selectedOnly?"已选图标 · 当前显示 "+visible.length+" 个":query||current!=="all"?"找到 "+visible.length+" 个图标，共 "+icons.length+" 个":icons.length+" 个图标 · "+libs.length+" 个来源 · 免安装下载";
- $("grid").replaceChildren();$("empty").hidden=!!visible.length;
+ $("linoroute").hidden=!!query||selectedOnly||current!=="all"||provider!=="all";
+ $("grid").replaceChildren();$("empty").hidden=!!visible.length||catalogState==="loading";
  $("emptyTitle").textContent=selectedOnly&&!pick.size?"还没有选中图标":"没有匹配的图标";
  $("emptyHint").textContent=selectedOnly&&!pick.size?"点击图标就能加入所选。":"试试其他关键词，或切换到全部来源。";
+ if(catalogState==="error")message("暂时无法加载完整图库，当前仅提供精选图标。",loadCatalog);
+ else if(catalogState==="ready")message();
+ loading=visible.some(i=>!icons[i].uri);
+ if(loading){
+  sync();message("正在载入图标…");
+  // Keep the first rows usable even on a slow connection to the catalog.
+  if(page===1&&!query&&!selectedOnly&&current==="all"&&provider==="all"){
+   drawCards(visible.filter(i=>icons[i].uri));
+  }
+  try{
+   await Promise.all(visible.map(i=>hydrate(icons[i])));
+  }catch{
+   if(version===revision)message("这页的图标加载失败，请检查网络。",render);
+   return;
+  }
+  if(version!==revision)return;
+  loading=false;message();
+ }
+ drawCards(visible);
+}
+function drawCards(ids){
  const fragment=document.createDocumentFragment();
- for(const i of visible){
+ for(const i of ids){
   const r=icons[i],article=node("article","","card"),art=node("button","","art"),tick=node("span","","tick");
   const meta=node("div","","meta"),name=node("button","","name"),links=node("div","","links");
   article.dataset.id=i;art.setAttribute("aria-label","选择 "+r.title+" · "+names[r.library]);art.onclick=()=>toggle(i);
@@ -497,8 +687,7 @@ function render(){
   const inspect=tool("expand","放大 "+r.title,()=>detail(i));inspect.classList.add("inspect");
   meta.append(name,links);article.append(art,meta,inspect);fragment.append(article);
  }
- if(!query&&!selectedOnly&&current==="all")fragment.append(promos);
- $("grid").append(fragment);adapt();sync();placePromos();
+ $("grid").replaceChildren(fragment);adapt();sync();
 }
 
 // Small, uncompressed ZIP archives. Names are encoded in UTF-8.
@@ -524,13 +713,14 @@ function bundle(ids){
 }
 
 
-const libs=[...new Set(icons.map(x=>x.library))];
-for(const k of ["all",...libs]){
- const btn=node("button",names[k]);btn.dataset.lib=k;btn.append(node("b","0"));
- btn.onclick=()=>{current=k;render()};$("filters").append(btn);
+for(const [k,[label]] of Object.entries(filters)){
+ const btn=node("button",label);btn.dataset.lib=k;btn.append(node("b","0"));
+ btn.onclick=()=>{current=k;resetPage()};$("filters").append(btn);
 }
+for(const k of ["thesvg","lobe","cn","simple","lucide"])$("provider").add(new Option(names[k],k));
+$("provider").onchange=()=>{provider=$("provider").value;resetPage()};
 function show(picked){
- selectedOnly=picked;current="all";$("find").value="";render();
+ selectedOnly=picked;current="all";provider=$("provider").value="all";$("find").value="";resetPage();
  window.scrollTo(0,0);
 }
 $("smart").checked=auto;
@@ -538,7 +728,7 @@ if(background!=="#ffffff"){
  $("bg").add(new Option(background,"target",true,true));
  document.documentElement.style.setProperty("--target",background);
 }
-$("find").oninput=render;$("reset").onclick=()=>{$("find").value="";$("find").focus();render()};
+$("find").oninput=resetPage;$("reset").onclick=()=>{$("find").value="";$("find").focus();resetPage()};
 $("close").onclick=()=>$("manual").close();
 $("bg").onchange=$("smart").onchange=adapt;
 $("select").onclick=()=>{
@@ -570,9 +760,11 @@ $("night").onclick=$("theme").onclick=()=>{
 document.addEventListener("keydown",e=>{
  if(document.querySelector("dialog[open]")||e.ctrlKey||e.metaKey||e.altKey)return;
  if(e.key==="/"&&document.activeElement!==$("find")){e.preventDefault();$("find").focus()}
- if(e.key==="Escape"&&document.activeElement===$("find")){$("find").value="";$("find").blur();render()}
+ if(e.key==="Escape"&&document.activeElement===$("find")){$("find").value="";$("find").blur();resetPage()}
 });
 render();
+if(location.protocol!=="file:")loadCatalog();
+else message("离线模式仅显示精选图标。打开在线图标库可搜索全部图标。");
 </script>
 </body>
 </html>

@@ -83,7 +83,7 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 </details>
 
-## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install.svg" alt="Install SVG Picker Skill"></a>
+## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install-skill.svg" alt="Install SVG Picker Skill"></a>
 
 **Install through chat (recommended).** If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
 

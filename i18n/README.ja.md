@@ -83,7 +83,7 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install.svg" alt="SVG Picker Skill の導入"></a>
+## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install-skill.svg" alt="SVG Picker Skill の導入"></a>
 
 **チャットでの導入がおすすめです。** GitHub への接続、コマンド実行、スキル用フォルダへの書き込みができる AI エージェントに、[冒頭のインストール用プロンプト](#install-prompt)を送ってください。
 

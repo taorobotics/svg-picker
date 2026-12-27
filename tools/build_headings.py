@@ -29,7 +29,7 @@ FONTS = {
 ICONS = {
     "sponsors": "M12 21 4 13C-2 6 6-1 12 6C18-1 26 6 20 13Z",
     "library": "M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z",
-    "install": "M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
+    "install-skill": "M12 2v13m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4",
     "prompts": "M3 12Q11 11 12 3Q13 11 21 12Q13 13 12 21Q11 13 3 12ZM19 2v4m-2-2h4M5 17v4m-2-2h4",
     "cli": "m4 5 7 7-7 7m10-1h7",
     "help": "M21 11a9 9 0 1 0-18 0v6h4v-7H3m18 0h-4v7h4zm0 7q0 4-6 4h-3",
@@ -78,7 +78,7 @@ def build(directory):
         faces[locale] = font_data(TTFont(path), locale == "en")
     for locale, local in faces.items():
         readme = ROOT / ("README.md" if locale == "zh" else f"i18n/README.{locale}.md")
-        pattern = rf'^## .*?/headings/{locale}/([a-z]+)\.svg" alt="([^"]+)"'
+        pattern = rf'^## .*?/headings/{locale}/([a-z-]+)\.svg" alt="([^"]+)"'
         headings = re.findall(pattern, readme.read_text("utf-8"), re.M)
         if [key for key, _ in headings] != list(ICONS):
             raise ValueError(f"Check the section images in {readme}")

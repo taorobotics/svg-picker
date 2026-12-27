@@ -83,7 +83,7 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install.svg" alt="安裝 SVG Picker Skill"></a>
+## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install-skill.svg" alt="安裝 SVG Picker Skill"></a>
 
 **建議透過對話安裝。** 如果 AI 助手能存取 GitHub、執行指令並寫入技能資料夾，直接傳送[頁首的安裝提示詞](#install-prompt)即可。
 

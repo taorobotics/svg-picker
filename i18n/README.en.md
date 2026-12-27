@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>Live demo</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=en"><samp>https://taorobotics.github.io/svg-picker/?lang=en</samp></a><br>
-  <a href="#prompts">Prompts</a> &nbsp;·&nbsp; <a href="#command-line">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -35,7 +35,7 @@ https://github.com/taorobotics/svg-picker
 
 Start a new chat and try the [recommended prompts](#prompts) · [Other installation options](#installation)
 
-## Sponsors
+## <a name="sponsors" href="#sponsors"><img src="../.github/readme/headings/en/sponsors.svg" alt="Sponsors"></a>
 
 <table>
   <tr>
@@ -60,7 +60,7 @@ Start a new chat and try the [recommended prompts](#prompts) · [Other installat
 
 <p align="center"><sub>The author of SVG Picker operates both LinoRoute services.</sub></p>
 
-## Online library
+## <a name="online-library" href="#online-library"><img src="../.github/readme/headings/en/library.svg" alt="Online library"></a>
 
 Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd>/</kbd> to search, select multiple icons, or click a name for a larger preview and its source.
 
@@ -81,7 +81,7 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 </details>
 
-## Installation
+## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install.svg" alt="Installation"></a>
 
 If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
 
@@ -125,7 +125,7 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 
 </details>
 
-## Prompts
+## <a name="prompts" href="#prompts"><img src="../.github/readme/headings/en/prompts.svg" alt="Prompts"></a>
 
 Pick a task and send its prompt to your agent. For local files, attach the SVG or include its path.
 
@@ -314,7 +314,7 @@ a preview and PNG.
 
 </details>
 
-## Command line
+## <a name="command-line" href="#command-line"><img src="../.github/readme/headings/en/cli.svg" alt="Command line"></a>
 
 Run the examples from the repository root. From the installed skill folder, use `scripts/pick.py` instead.
 
@@ -404,14 +404,14 @@ Icons with IDs use [React 18+ useId](https://react.dev/reference/react/useId) to
 
 </details>
 
-## Output and troubleshooting
+## <a name="output-and-troubleshooting" href="#output-and-troubleshooting"><img src="../.github/readme/headings/en/help.svg" alt="Output and troubleshooting"></a>
 
 - The CLI writes JSON to standard output. Successful entries include `file` and `exports`. Exit code 0 means success, 1 means missing items or failed conversions, and 2 indicates invalid arguments or an overall failure. Successful files remain available even if a variant is missing. If the renderer is missing, install the dependencies above and retry.
 - PNGs default to 512×512. Previews, conversions, and ZIPs include a `sources.json` manifest with source URLs, filenames, license notes, and available brand guidelines. The Chinese catalog also writes a separate manifest. Compression may save zero bytes because the tool preserves path coordinate precision.
 - Online catalogs are cached for six hours. Use `--refresh` to update immediately. The script requests only public icons and catalogs. Providers can see requested icon paths. Local-only inputs make no network requests.
 - Run `python -B -m unittest discover -s tests -v` from the repository root for offline tests. Binary export tests are skipped without the optional renderer.
 
-## Sources and licenses
+## <a name="sources-and-licenses" href="#sources-and-licenses"><img src="../.github/readme/headings/en/licenses.svg" alt="Sources and licenses"></a>
 
 The project's own code and documentation use the [MIT license](../LICENSE). Brand assets have separate terms. Click an icon name to check its source or download the full source manifest from the [library footer](https://taorobotics.github.io/svg-picker/?lang=en).
 
@@ -431,6 +431,8 @@ The web catalog includes [@thesvg/icons 4.1.10](https://www.npmjs.com/package/@t
 
 The website hosts [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc) for Chinese and [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) for English and numerals. Both use the SIL Open Font License 1.1. See the [Noto Sans SC license](../docs/fonts/OFL-NotoSansSC.txt) and [Manrope license](../docs/fonts/OFL-Manrope.txt).
 
+The [heading generator](../tools/build_headings.py) converts Manrope ExtraBold and [Source Han Sans](https://github.com/adobe-fonts/source-han-sans) Heavy to SVG outlines for the four READMEs.
+
 </details>
 
 <details>
@@ -445,5 +447,5 @@ After changing interface text or adding Chinese brand names, obtain the font ver
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

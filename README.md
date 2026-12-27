@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>在线体验地址</strong> <a href="https://taorobotics.github.io/svg-picker/"><samp>https://taorobotics.github.io/svg-picker/</samp></a><br>
-  <a href="#提示词">提示词</a> &nbsp;·&nbsp; <a href="#命令行用法">命令行</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -35,7 +35,7 @@ https://github.com/taorobotics/svg-picker
 
 安装后，新开对话试试[推荐提示词](#提示词) · [其他安装方式](#安装)
 
-## 赞助商
+## <a name="赞助商" href="#赞助商"><img src=".github/readme/headings/zh/sponsors.svg" alt="赞助商"></a>
 
 <table>
   <tr>
@@ -60,7 +60,7 @@ https://github.com/taorobotics/svg-picker
 
 <p align="center"><sub>两项 LinoRoute 服务均由 SVG Picker 作者运营。</sub></p>
 
-## 在线图标库
+## <a name="在线图标库" href="#在线图标库"><img src=".github/readme/headings/zh/library.svg" alt="在线图标库"></a>
 
 支持简体中文、繁体中文、英语和日语。按 <kbd>/</kbd> 搜索，点图标多选，点名称查看大图和来源。
 
@@ -81,7 +81,7 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## 安装
+## <a name="安装" href="#安装"><img src=".github/readme/headings/zh/install.svg" alt="安装"></a>
 
 如果 AI 助手能联网、运行命令并写入技能目录，把[顶部的安装提示词](#install-prompt)发给它即可。
 
@@ -125,7 +125,7 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 
 </details>
 
-## 提示词
+## <a name="提示词" href="#提示词"><img src=".github/readme/headings/zh/prompts.svg" alt="提示词"></a>
 
 先挑一个任务，把对应的提示词发给 AI。处理本地文件时，一起上传原图或写明文件路径。
 
@@ -274,7 +274,7 @@ Google、Apple 和 Microsoft 的 SVG。
 
 </details>
 
-## 命令行用法
+## <a name="命令行用法" href="#命令行用法"><img src=".github/readme/headings/zh/cli.svg" alt="命令行用法"></a>
 
 在仓库根目录运行。若已进入安装目录，改用 `scripts/pick.py`。
 
@@ -364,14 +364,14 @@ export function CameraButton() {
 
 </details>
 
-## 结果和排错
+## <a name="结果和排错" href="#结果和排错"><img src=".github/readme/headings/zh/help.svg" alt="结果和排错"></a>
 
 - **运行状态**　标准输出为 JSON。成功项有 `file` 和 `exports`。退出码 0 表示成功，1 表示有缺失或转换失败，2 表示参数或整体错误。即使某个版本缺失，也会交付其他成功项。缺少渲染库时先按上面步骤安装，再重新导出需要的格式。
 - **导出**　PNG 默认为 512×512。预览、转换或打包会保留 `sources.json`，包含来源、文件名、许可提示和可用的品牌规范。ZIP 内含清单，国内目录的图标还会单独保存清单。精简压缩可能节省 0 字节，工具不对路径坐标做有损舍入。
 - **缓存**　在线目录缓存六小时，可用 `--refresh` 立即刷新。脚本只请求公开图标和目录，网络服务方可见图标路径。只有本地输入时不发起网络请求。
 - **测试**　在仓库根目录执行 `python -B -m unittest discover -s tests -v` 运行离线测试。未安装可选渲染库时二进制格式测试会跳过。
 
-## 来源及许可
+## <a name="来源及许可" href="#来源及许可"><img src=".github/readme/headings/zh/licenses.svg" alt="来源及许可"></a>
 
 本项目的原创代码与说明采用 [MIT](LICENSE)。每个品牌的标志和素材有各自的使用要求。点图标名称查看出处，或在[图标库](https://taorobotics.github.io/svg-picker/)页尾下载来源清单。
 
@@ -391,6 +391,8 @@ export function CameraButton() {
 
 网页中文采用 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)，英文与数字采用 [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)。两款字体均由本站托管，采用 SIL Open Font License 1.1，随附 [Noto Sans SC 许可](docs/fonts/OFL-NotoSansSC.txt) 和 [Manrope 许可](docs/fonts/OFL-Manrope.txt)。
 
+本页的章节标题采用[思源黑体](https://github.com/adobe-fonts/source-han-sans) Heavy 和 Manrope ExtraBold，由[标题生成脚本](tools/build_headings.py)将字形转为 SVG 路径。
+
 </details>
 
 <details>
@@ -405,5 +407,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a>
+  <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
 </p>

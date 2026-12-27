@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>オンライン体験</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><samp>https://taorobotics.github.io/svg-picker/?lang=ja</samp></a><br>
-  <a href="#プロンプト集">プロンプト集</a> &nbsp;·&nbsp; <a href="#コマンドライン">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="#スポンサー">ス&#8288;ポ&#8288;ン&#8288;サ&#8288;ー</a> &emsp; <a href="#オンラインライブラリ">ラ&#8288;イ&#8288;ブ&#8288;ラ&#8288;リ</a> &emsp; <a href="#インストール">導&#8288;入</a> &emsp; <a href="#プロンプト集">プ&#8288;ロ&#8288;ン&#8288;プ&#8288;ト</a> &emsp; <a href="#コマンドライン">CLI</a> &emsp; <a href="#出力とトラブルシューティング">ヘ&#8288;ル&#8288;プ</a> &emsp; <a href="#出典とライセンス">ラ&#8288;イ&#8288;セ&#8288;ン&#8288;ス</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -35,7 +35,7 @@ https://github.com/taorobotics/svg-picker
 
 インストール後は新しいチャットで[おすすめのプロンプト](#プロンプト集)をお試しください。 · [その他のインストール方法](#インストール)
 
-## スポンサー
+## <a name="スポンサー" href="#スポンサー"><img src="../.github/readme/headings/ja/sponsors.svg" alt="スポンサー"></a>
 
 <table>
   <tr>
@@ -60,7 +60,7 @@ https://github.com/taorobotics/svg-picker
 
 <p align="center"><sub>両サービスとも SVG Picker の作者が運営しています。</sub></p>
 
-## オンラインライブラリ
+## <a name="オンラインライブラリ" href="#オンラインライブラリ"><img src="../.github/readme/headings/ja/library.svg" alt="オンラインライブラリ"></a>
 
 ログインは不要です。日本語、英語、中国語（簡体字・繁体字）に対応しています。<kbd>/</kbd> で検索を開始し、アイコンをクリックして複数選択できます。名前をクリックすると拡大表示と出典を確認できます。
 
@@ -81,7 +81,7 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## インストール
+## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install.svg" alt="インストール"></a>
 
 GitHub への接続、コマンド実行、スキル用フォルダへの書き込みができる AI エージェントには、[冒頭のインストール用プロンプト](#install-prompt)をコピーして送ってください。
 
@@ -125,7 +125,7 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 
 </details>
 
-## プロンプト集
+## <a name="プロンプト集" href="#プロンプト集"><img src="../.github/readme/headings/ja/prompts.svg" alt="プロンプト集"></a>
 
 まずは次の 3 つから、目的に合うプロンプトをコピーしてお試しください。
 
@@ -276,7 +276,7 @@ light と dark に分けて保存し、それぞれにプレビューと PNG を
 
 </details>
 
-## コマンドライン
+## <a name="コマンドライン" href="#コマンドライン"><img src="../.github/readme/headings/ja/cli.svg" alt="コマンドライン"></a>
 
 リポジトリのルートで実行します。Skill のインストール先に移動した場合は、スクリプトのパスを `scripts/pick.py` に変更してください。
 
@@ -366,14 +366,14 @@ ID を含むアイコンには [React 18 以降の useId](https://react.dev/refe
 
 </details>
 
-## 出力とトラブルシューティング
+## <a name="出力とトラブルシューティング" href="#出力とトラブルシューティング"><img src="../.github/readme/headings/ja/help.svg" alt="出力とトラブルシューティング"></a>
 
 - 標準出力は JSON です。成功した項目には `file` と `exports` が含まれます。終了コードは 0 が成功、1 が一部の未取得または変換失敗、2 が引数または処理全体のエラーです。指定した版がなくても、成功した項目は出力します。レンダリングライブラリがない場合は、上の手順で導入してから再度書き出してください。
 - PNG は既定で 512×512 です。プレビュー、変換、ZIP 作成時には `sources.json` に出典、ファイル名、ライセンス情報、入手可能なブランドガイドラインが記録されます。ZIP にはこの一覧が含まれ、中国ブランドカタログのアイコンでは個別ファイルとしても保存されます。圧縮でパス座標の精度を落とさないため、削減量が 0 バイトの場合もあります。
 - オンラインカタログのキャッシュは 6 時間有効です。`--refresh` で直ちに更新できます。スクリプトがリクエストするのは公開アイコンとカタログのみです。提供元には取得先のパスが伝わります。ローカル入力だけの場合は通信しません。
 - リポジトリのルートで `python -B -m unittest discover -s tests -v` を実行すると、オフラインテストが走ります。オプションのレンダリングライブラリがない場合は、バイナリ形式のテストをスキップします。
 
-## 出典とライセンス
+## <a name="出典とライセンス" href="#出典とライセンス"><img src="../.github/readme/headings/ja/licenses.svg" alt="出典とライセンス"></a>
 
 本プロジェクト独自のコードとドキュメントは [MIT](../LICENSE) ライセンスで公開しています。各ブランドのロゴや素材には個別の利用条件があります。アイコン名をクリックして出典を確認するか、[ライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)のページ下部から出典一覧をダウンロードしてください。
 
@@ -393,6 +393,8 @@ Web 版の追加アイコンには [@thesvg/icons 4.1.10](https://www.npmjs.com/
 
 Web 版では中国語に [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)、英数字に [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope) を使用しています。両フォントとも本サイトでホストし、SIL Open Font License 1.1 に基づき [Noto Sans SC のライセンス](../docs/fonts/OFL-NotoSansSC.txt)と [Manrope のライセンス](../docs/fonts/OFL-Manrope.txt)を同梱しています。
 
+各言語版の見出しには[源ノ角ゴシック](https://github.com/adobe-fonts/source-han-sans) Heavy と Manrope ExtraBold を使い、[生成スクリプト](../tools/build_headings.py)で文字を SVG のパスに変換しています。
+
 </details>
 
 <details>
@@ -407,5 +409,5 @@ UI の文言を変更したり、中国ブランドを追加したりした場�
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

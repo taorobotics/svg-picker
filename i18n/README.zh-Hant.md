@@ -21,7 +21,7 @@
 
 <p align="center">
   <strong>線上體驗網址</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><samp>https://taorobotics.github.io/svg-picker/?lang=zh-TW</samp></a><br>
-  <a href="#提示詞">提示詞</a> &nbsp;·&nbsp; <a href="#命令列用法">命令列</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本紀錄</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -35,7 +35,7 @@ https://github.com/taorobotics/svg-picker
 
 安裝後，開啟新對話試試[推薦提示詞](#提示詞) · [其他安裝方式](#安裝)
 
-## 贊助商
+## <a name="贊助商" href="#贊助商"><img src="../.github/readme/headings/zh-Hant/sponsors.svg" alt="贊助商"></a>
 
 <table>
   <tr>
@@ -60,7 +60,7 @@ https://github.com/taorobotics/svg-picker
 
 <p align="center"><sub>兩項 LinoRoute 服務均由 SVG Picker 作者經營。</sub></p>
 
-## 線上圖示庫
+## <a name="線上圖示庫" href="#線上圖示庫"><img src="../.github/readme/headings/zh-Hant/library.svg" alt="線上圖示庫"></a>
 
 支援繁體中文、簡體中文、英文和日文。按 <kbd>/</kbd> 開始搜尋，點圖示即可複選，點名稱可查看大圖和來源。
 
@@ -81,7 +81,7 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## 安裝
+## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install.svg" alt="安裝"></a>
 
 如果你的 AI 助手能連網、執行指令並寫入技能資料夾，請複製[頁首的安裝提示詞](#install-prompt)傳給它。
 
@@ -125,7 +125,7 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 
 </details>
 
-## 提示詞
+## <a name="提示詞" href="#提示詞"><img src="../.github/readme/headings/zh-Hant/prompts.svg" alt="提示詞"></a>
 
 推薦先從以下三個常用範例開始，複製符合需求的提示詞即可。
 
@@ -275,7 +275,7 @@ Google、Apple 和 Microsoft 的 SVG。
 
 </details>
 
-## 命令列用法
+## <a name="命令列用法" href="#命令列用法"><img src="../.github/readme/headings/zh-Hant/cli.svg" alt="命令列用法"></a>
 
 以下指令請在儲存庫根目錄執行。若已切換至安裝目錄，請將腳本路徑改為 `scripts/pick.py`。
 
@@ -365,14 +365,14 @@ export function CameraButton() {
 
 </details>
 
-## 輸出結果與疑難排解
+## <a name="輸出結果與疑難排解" href="#輸出結果與疑難排解"><img src="../.github/readme/headings/zh-Hant/help.svg" alt="輸出結果與疑難排解"></a>
 
 - 標準輸出採 JSON 格式。成功的項目會有 `file` 和 `exports` 欄位。結束代碼 0 代表成功，1 代表部分項目缺漏或轉換失敗，2 代表參數錯誤或整體執行失敗。即使缺少某個版本，其他成功的項目仍會輸出。若缺少算繪套件，請依前述步驟安裝後重新匯出。
 - PNG 預設為 512×512 像素。預覽、轉換或打包時會保留 `sources.json`，記錄來源、檔名、授權提示及可查閱的品牌規範。ZIP 內含清單，使用 `cn:` 目錄的圖示時也會另存一份。壓縮不會捨去路徑座標的精度，有時檔案大小會維持不變。
 - 線上目錄會快取六小時，可用 `--refresh` 立即更新。腳本只會請求公開圖示和目錄，網路服務提供者能看見圖示路徑。僅處理本機檔案時不會連網。
 - 在儲存庫根目錄執行 `python -B -m unittest discover -s tests -v` 即可進行離線測試。若未安裝選用的算繪套件，會略過二進位格式測試。
 
-## 來源與授權
+## <a name="來源與授權" href="#來源與授權"><img src="../.github/readme/headings/zh-Hant/licenses.svg" alt="來源與授權"></a>
 
 本專案的原創程式碼與說明文件採用 [MIT 授權](../LICENSE)。各品牌的標誌與素材另有使用規範。點圖示名稱可查看出處，也可以到[圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)頁尾下載來源清單。
 
@@ -392,6 +392,8 @@ export function CameraButton() {
 
 網頁中文使用 [Noto Sans SC](https://github.com/google/fonts/tree/main/ofl/notosanssc)，英文和數字使用 [Manrope](https://github.com/google/fonts/tree/main/ofl/manrope)。兩款字型均由本站託管，採用 SIL Open Font License 1.1，隨附 [Noto Sans SC 授權文件](../docs/fonts/OFL-NotoSansSC.txt) 和 [Manrope 授權文件](../docs/fonts/OFL-Manrope.txt)。
 
+本頁的章節標題採用[思源黑體](https://github.com/adobe-fonts/source-han-sans) Heavy 和 Manrope ExtraBold，由[標題產生腳本](../tools/build_headings.py)將字形轉為 SVG 路徑。
+
 </details>
 
 <details>
@@ -406,5 +408,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本紀錄</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

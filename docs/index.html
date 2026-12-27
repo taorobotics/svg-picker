@@ -35,10 +35,10 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=2">
-<script src="./languages.js" defer></script>
+<link rel="stylesheet" href="./picker.css?v=3">
+<script src="./languages.js?v=3" defer></script>
 <script src="./brand-names.js" defer></script>
-<script src="./picker.js?v=2" defer></script>
+<script src="./picker.js?v=3" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -48,8 +48,8 @@ SVG Picker</a>
 <div class="navtabs"><button id="all" class="on" data-text="library">图标库</button><button id="picked" data-text="selected">已选 <span class="count" id="count">0</span></button></div>
 <div class="services" role="group" aria-label="赞助商 LinoRoute（作者自营）" data-label="sponsorGroup">
  <span data-text="sponsor">赞助商</span>
- <a href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="credit" title="LinoRoute · 作者自营 · 暂不支持在中国大陆购买或使用" data-hint="memberTitle" data-text="member">AI 会员代充<span data-icon="out"></span></a>
- <a href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="code" title="LinoRoute · 作者自营 · 按用量计费" data-hint="gatewayTitle" data-text="gateway">API 中转站<span data-icon="out"></span></a>
+ <a href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="credit" title="LinoRoute · 作者自营 · 暂不支持在中国大陆购买或使用" data-hint="memberTitle" data-text="member">AI 会员代充</a>
+ <a href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer" data-icon="code" title="LinoRoute · 作者自营 · 按用量计费" data-hint="gatewayTitle" data-text="gateway">API 中转站</a>
 </div>
 <div class="actions">
 <div class="language">
@@ -105,26 +105,28 @@ SVG Picker</a>
 <section class="grid" id="grid" aria-label="图标列表" data-label="icons"></section>
 <div class="pager" id="pager" role="navigation" aria-label="图标分页" data-label="pages" hidden></div>
 <aside id="linoroute" class="promos" aria-label="赞助商 LinoRoute（作者自营）" data-label="sponsorGroup">
- <a class="offer member" href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
-  <img src="./linoroute-membership.svg" width="180" height="158" alt="">
-  <span class="offer-brand">LinoRoute <small data-text="sponsor">赞助商</small> <span class="owner" data-text="owner">作者自营</span></span>
-  <h2 data-text="member">AI 会员代充</h2>
-  <p data-text="memberText">开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。</p>
-  <span class="offer-cta" data-icon="external" data-text="memberAction">查看会员套餐</span>
-  <span class="offer-note" data-text="memberNote">暂不支持在中国大陆购买或使用。</span>
- </a>
- <a class="offer" href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
-  <img src="./linoroute-gateway.svg" width="180" height="158" alt="">
-  <span class="offer-brand">LinoRoute <small data-text="sponsor">赞助商</small> <span class="owner" data-text="owner">作者自营</span></span>
-  <h2 data-text="apiHeading">AI API 中转站</h2>
-  <p data-text="apiText">用一个接口调用 GPT、Claude、Gemini 等模型，按实际用量付费。</p>
-  <span class="offer-cta" data-icon="external" data-text="apiAction">查看接入方式</span>
-  <span class="offer-note" data-text="apiNote">调用 API 无需订阅 AI 会员。</span>
- </a>
+ <h2 data-text="sponsor">赞助商</h2>
+ <div class="offers">
+  <a class="offer member" href="https://shop.linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
+   <img src="./linoroute-membership.svg?v=3" width="880" height="384" alt="LinoRoute" loading="lazy">
+   <h3 data-text="member">AI 会员代充</h3>
+   <p><span data-text="memberText">开通或续费 ChatGPT、Claude、Gemini 会员</span> <span data-text="memberUse">在官网或 App 使用</span></p>
+   <span class="offer-note" data-text="memberNote">暂不支持在中国大陆购买或使用。</span>
+   <span class="offer-action"><span class="offer-cta" data-icon="next" data-text="memberAction">查看会员套餐</span></span>
+  </a>
+  <a class="offer" href="https://linoroute.com/" target="_blank" rel="sponsored noopener noreferrer">
+   <img src="./linoroute-gateway.svg?v=3" width="880" height="384" alt="LinoRoute" loading="lazy">
+   <h3 data-text="apiHeading">AI API 中转站</h3>
+   <p><span data-text="apiText">一个接口调用 GPT、Claude、Gemini 等模型</span> <span data-text="apiBilling">按实际用量计费</span></p>
+   <span class="offer-note" data-text="apiNote">调用 API 无需订阅 AI 会员。</span>
+   <span class="offer-action"><span class="offer-cta" data-icon="next" data-text="apiAction">查看接入方式</span></span>
+  </a>
+ </div>
+ <p class="owner" data-text="owner">LinoRoute 服务由 SVG Picker 作者运营。</p>
 </aside>
 <section id="empty" hidden><span data-icon="search"></span><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button class="btn" id="showAll">返回全部图标</button></section>
 <footer class="foot flex"><span data-text="terms">使用前请核对图标来源、许可和品牌规范。</span>
-<div class="flex"><a href="https://github.com/taorobotics/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="external">GitHub</a><button id="sources" data-icon="file" data-text="sources">来源清单</button><button id="help" data-icon="help" data-text="help">使用说明</button><button id="theme" data-icon="moon" data-text="theme">切换主题</button></div></footer>
+<div class="flex"><a href="https://github.com/taorobotics/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="branch">GitHub</a><button id="sources" data-icon="file" data-text="sources">来源清单</button><button id="help" data-icon="help" data-text="help">使用说明</button><button id="theme" data-icon="moon" data-text="theme">切换主题</button></div></footer>
 </div>
 </main>
 <aside class="dock" hidden id="dock" aria-label="批量下载" data-label="batch"><div id="thumbs"></div><button id="chosen"></button><span class="sep"></span><button id="clear" data-text="clear">清空</button><button id="save" class="primary" data-icon="download" data-text="save">下载所选</button></aside>
@@ -132,7 +134,7 @@ SVG Picker</a>
 <dialog id="detail" aria-labelledby="detailName">
 <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>
 <h2 id="detailName"></h2><div id="detailArt"></div>
-<div class="source"><span id="origin"></span><a target="_blank" rel="noopener noreferrer" id="link" data-icon="external" data-text="source">查看来源</a></div>
+<div class="source"><span id="origin"></span><a target="_blank" rel="noopener noreferrer" id="link" data-icon="link" data-text="source">查看来源</a></div>
 <div class="flex modal-actions"><button class="btn" id="copy" data-icon="copy" data-text="copy">复制代码</button><button class="primary" id="download" data-icon="download" data-text="download">下载 SVG</button></div>
 </dialog>
 <dialog id="guideDialog" aria-labelledby="guideTitle">
@@ -145,7 +147,7 @@ SVG Picker</a>
 <li data-text="guideBackground">智能衬底只改变预览。选择网格底色即可检查透明边缘。</li>
 <li data-text="guideZip">单张下载得到 SVG 文件。批量下载得到 ZIP，内含图标、来源清单和适用的许可文件。</li></ul>
 <p data-text="guideSkill">网页可直接下载 SVG。需要 PNG、ICO 或 React 组件时，可在能运行 Python 的 AI 助手中使用 SVG Picker 技能。在线取图需要联网权限。</p>
-<a class="btn" href="https://github.com/taorobotics/svg-picker" rel="noopener noreferrer" target="_blank" data-icon="external" id="guideLink" data-text="guideLink">查看安装方式与提示词</a>
+<a class="btn" href="https://github.com/taorobotics/svg-picker" rel="noopener noreferrer" target="_blank" data-icon="book" id="guideLink" data-text="guideLink">查看安装方式与提示词</a>
 </dialog>
 <dialog id="manual" aria-labelledby="manualTitle">
 <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>

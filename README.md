@@ -33,21 +33,21 @@
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://shop.linoroute.com/"><img src=".github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
+      <a href="https://shop.linoroute.com/"><img src="docs/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
       <h3>AI 会员代充</h3>
       开通或续费 ChatGPT、Claude、Gemini 会员<br>在官网或 App 使用<br>
       <sub>暂不支持在中国大陆购买或使用。</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://linoroute.com/"><img src=".github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 中转站"></a>
+      <a href="https://linoroute.com/"><img src="docs/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 中转站"></a>
       <h3>AI API 中转站</h3>
       一个接口调用 GPT、Claude、Gemini 等模型<br>按实际用量计费<br>
       <sub>调用 API 无需订阅 AI 会员。</sub>
     </td>
   </tr>
   <tr>
-    <td align="center"><a href="https://shop.linoroute.com/"><img src=".github/readme/plans-zh.svg" width="132" alt="查看会员套餐 ↗"></a></td>
-    <td align="center"><a href="https://linoroute.com/"><img src=".github/readme/api-zh.svg" width="132" alt="查看接入方式 ↗"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src=".github/readme/plans-zh.svg" width="132" alt="查看会员套餐"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src=".github/readme/api-zh.svg" width="132" alt="查看接入方式"></a></td>
   </tr>
 </table>
 
@@ -377,5 +377,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库 ↗</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a>
+  <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a>
 </p>

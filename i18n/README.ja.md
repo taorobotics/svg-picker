@@ -33,21 +33,21 @@
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://shop.linoroute.com/"><img src="../.github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI プラン決済"></a>
+      <a href="https://shop.linoroute.com/"><img src="../docs/linoroute-membership.svg" width="520" alt="LinoRoute · AI プラン決済"></a>
       <h3>AI プラン決済</h3>
       ChatGPT、Claude、Gemini の契約・更新を代行。公式サイトやアプリで使えます。<br>
       <sub>現在、中国本土では購入・利用できません。</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://linoroute.com/"><img src="../.github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 連携"></a>
+      <a href="https://linoroute.com/"><img src="../docs/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 連携"></a>
       <h3>AI API 連携</h3>
       1 つの API で GPT、Claude、Gemini などを利用できます。料金は使った分だけです。<br>
       <sub>各サービスの有料プランへの加入は不要です。</sub>
     </td>
   </tr>
   <tr>
-    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-ja.svg" width="132" alt="プランを見る ↗"></a></td>
-    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-ja.svg" width="132" alt="接続方法を見る ↗"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-ja.svg" width="132" alt="プランを見る"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-ja.svg" width="132" alt="接続方法を見る"></a></td>
   </tr>
 </table>
 
@@ -379,5 +379,5 @@ UI の文言を変更したり、中国ブランドを追加したりした場�
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ ↗</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a>
 </p>

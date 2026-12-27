@@ -33,21 +33,21 @@
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://shop.linoroute.com/"><img src="../.github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI subscriptions"></a>
+      <a href="https://shop.linoroute.com/"><img src="../docs/linoroute-membership.svg" width="520" alt="LinoRoute · AI subscriptions"></a>
       <h3>AI subscriptions</h3>
       Start or renew ChatGPT, Claude, or Gemini plans for use on the official site or app.<br>
       <sub>Unavailable for purchase or use in mainland China.</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://linoroute.com/"><img src="../.github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API gateway"></a>
+      <a href="https://linoroute.com/"><img src="../docs/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API gateway"></a>
       <h3>AI API gateway</h3>
       Call GPT, Claude, Gemini, and other models through one API. Pay for what you use.<br>
       <sub>No separate AI subscription required.</sub>
     </td>
   </tr>
   <tr>
-    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-en.svg" width="132" alt="View plans ↗"></a></td>
-    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-en.svg" width="132" alt="Explore the API ↗"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-en.svg" width="132" alt="View plans"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-en.svg" width="132" alt="Explore the API"></a></td>
   </tr>
 </table>
 
@@ -418,5 +418,5 @@ After changing interface text or adding Chinese brand names, obtain the font ver
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library ↗</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>
 </p>

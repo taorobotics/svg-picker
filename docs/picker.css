@@ -133,7 +133,6 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
   border-radius: 30px;
 }
 .services a > .ico { width: 16px; height: 16px; stroke-width: 2 }
-.services a span .ico { width: 14px; height: 14px; color: var(--muted) }
 .actions { gap: 5px }
 .actions .tool .ico { width: 20px; height: 20px }
 .actions .sep { margin-right: 13px }
@@ -357,30 +356,76 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 #empty .ico { margin: 0 auto 18px; width: 38px; height: 38px; color: var(--muted) }
 #empty p { margin: 10px 0 20px; color: var(--muted) }
 
-/* Sponsors, credits and selection dock */
-.promos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 32px }
+/* The website and the READMEs share these two banners. */
+.promos { max-width: 1080px; margin: 48px auto 0; scroll-margin-top: 24px }
+.promos h2 {
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 24px;
+  font-weight: 780;
+  letter-spacing: -.03em;
+}
+.offers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  background: var(--paper);
+  box-shadow: var(--card-shadow);
+}
 .offer {
   display: flex;
   flex-direction: column;
-  position: relative;
-  align-items: flex-start;
-  overflow: hidden;
-  padding: 26px 37% 26px 28px;
-  border: 1px solid var(--line);
-  border-radius: 20px;
-  background: linear-gradient(110deg,var(--paper) 10%,#dce7ff);
+  gap: 0;
+  min-width: 0;
+  --inset: 16px;
+  padding: var(--inset) var(--inset) 0;
+  border-radius: 19px 0 0 19px;
+  text-align: center;
 }
-.night .offer { background: linear-gradient(110deg,#23232b 25%,#304769) }
-.offer.member { background: linear-gradient(115deg,#151519 24%,#2c3551); color: white }
-.offer img { position: absolute; top: 50%; right: 4%; transform: translateY(-50%); width: 31%; height: auto; transition: transform .28s var(--ease) }
-.offer-brand { display: flex; align-items: center; gap: 9px; font-weight: 770 }
-.offer-brand small { font-weight: 500; font-size: 11px; padding: 0 5px; border: 1px solid currentColor; border-radius: 5px }
-.owner, .offer-note { font-size: 12px; font-weight: 450; opacity: .78 }
-.offer h2 { font-size: 23px; font-weight: 740 }
-.offer p { font-weight: 450; line-height: 1.75; margin-bottom: 8px }
-.offer-cta { display: flex; gap: 8px; align-items: center; border-radius: 9px; background: var(--ink); color: var(--paper); padding: 9px 14px; font-size: 13px; margin-top: auto; font-weight: 600 }
-.offer-cta .ico { width: 15px; height: 15px }
+.offer + .offer { border-left: 1px solid var(--stroke); border-radius: 0 19px 19px 0 }
+.offer img { width: 100%; height: auto }
+.offer h3 { font-size: 22px; font-weight: 760; margin: 22px 0 10px; letter-spacing: -.025em }
+.offer p { font-size: 15px; line-height: 1.75; font-weight: 500; color: var(--sub); text-wrap: balance }
+.offer p span { display: block }
+.owner, .offer-note { color: var(--sub); font-size: 13px; line-height: 1.65; text-wrap: balance }
+.offer-note { margin: 6px 0 20px }
+.offer-action {
+  display: flex;
+  justify-content: center;
+  margin-top: auto;
+  align-self: stretch;
+  margin-inline: calc(-1 * var(--inset));
+  padding: 14px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 18px 0;
+  background: var(--page);
+}
+.member .offer-action { border-radius: 0 0 0 18px }
+.offer-cta {
+  display: inline-flex;
+  flex-direction: row-reverse;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 18px;
+  min-width: 152px;
+  min-height: 44px;
+  font-weight: 680;
+  border-radius: 11px;
+  background: #2058da;
+  color: #fff;
+  transition: background-color .18s, transform .18s var(--ease);
+}
+.offer-cta .ico { width: 16px; height: 16px; stroke-width: 2.4 }
 .member .offer-cta { background: var(--accent); color: var(--accent-ink) }
+.owner { text-align: center; margin-top: 16px }
+.offer:active { transform: none }
+.offer:active .offer-cta { transform: scale(.97) }
+.offer:focus-visible { z-index: 1 }
+
+/* Credits and selection dock */
 .foot { display: flex; flex-wrap: wrap; padding: 22px 0 30px; margin-top: 32px; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px }
 .foot .flex { gap: 22px; color: var(--sub); flex-wrap: wrap }
 .foot button, .foot a { min-height: 36px; gap: 6px }
@@ -458,8 +503,8 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .card .tool:hover { color: var(--accent-ink); background: var(--accent) }
   .art:hover img { transform: scale(1.08) }
   .art:hover .tick { border-color: #eeb800 }
-  .offer:hover { box-shadow: var(--shadow) }
-  .offer:hover img { transform: translateY(-51%) scale(1.045) }
+  .offer:hover .offer-cta { background: #1649c1; transform: translateY(-2px) }
+  .member:hover .offer-cta { background: #ffda56 }
   #chosen:hover, #clear:hover { color: var(--accent) }
 }
 
@@ -490,7 +535,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
 @media (max-width: 1090px) {
   nav { gap: 18px }
   .navtabs { gap: 16px }
-  .services a span { display: none }
   .actions { gap: 2px }
   .actions .sep { margin: 0 6px }
   .actions .primary { padding: 0 12px; height: 39px }
@@ -502,8 +546,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .bar { padding-block: 20px 17px }
   #filters button:not(.on) b { display: none }
   #filters button { padding-inline: 11px; font-size: 14px }
-  .offer { padding: 22px 34% 22px 20px }
-  .offer img { width: 29% }
 }
 @media (max-width: 966px) {
   .wrap { width: 94% }
@@ -534,7 +576,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .services { width: 100%; order: 4; justify-content: center; gap: 10px }
   .services .ico { display: block }
   .services > span { font-size: 12px }
-  .services a span { display: inline }
   .bar { padding-block: 14px; gap: 11px }
   .filters-wrap, .modes { width: 100%; gap: 12px }
   .provider, .swatch { margin-left: auto }
@@ -547,11 +588,16 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .pen { right: 73% }
   .cursor { left: 73% }
   .popular { margin-top: 10px; font-size: 12px }
-  .promos { grid-template-columns: 1fr }
-  .offer { padding: 20px 38% 20px 24px }
-  .offer img { width: 27%; right: 6%; max-width: 192px }
 }
 @media (max-width: 760px) {
+  .promos { margin-top: 32px }
+  .promos h2 { font-size: 21px; padding-bottom: 10px; margin-bottom: 14px }
+  .offer { --inset: 12px }
+  .offer h3 { font-size: 20px; margin: 18px 0 8px }
+  .offer p { font-size: 14px; text-wrap: pretty }
+  .offer-note { margin-bottom: 16px }
+  .offer-action { padding: 12px }
+  .owner, .offer-note { font-size: 12px }
   .wrap { width: calc(100% - 36px) }
   .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
   .pen, .cursor { top: 25%; width: 27% }
@@ -568,6 +614,10 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .list .name strong { width: auto }
 }
 @media (max-width: 600px) {
+  .offers { grid-template-columns: 1fr; gap: 16px; background: none; border: none; box-shadow: none }
+  .offers .offer { background: var(--paper); border: 1px solid var(--stroke); border-radius: 16px }
+  .offers .offer-action { border-radius: 0 0 15px 15px }
+  html:is(:lang(en),:lang(ja)) .offer p span { display: inline }
   :root { --radius: 14px }
   .wrap { width: calc(100% - 30px) }
   nav { column-gap: 10px; padding: 12px 0 10px }
@@ -635,13 +685,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .pager button { font-size: 12px; padding-inline: 4px; min-width: 30px; height: 35px }
   .pager .page-step { min-width: 43px }
   .pager [aria-current] { min-width: 33px }
-  .promos { gap: 12px; margin-top: 24px }
-  .offer { padding: 18px; gap: 6px; border-radius: 16px }
-  .offer p { font-size: 13px; margin-bottom: 4px; max-width: 67% }
-  .offer img { width: 32%; right: 2% }
-  .offer h2 { font-size: 20px }
-  .offer-cta { padding: 8px 12px; font-size: 12px }
-  .owner, .offer-note { font-size: 11px }
   .foot { text-align: center; font-size: 12px; gap: 10px; padding-block: 16px 25px }
   .foot .flex { gap: 12px }
   .foot a, .foot button { gap: 4px }
@@ -673,7 +716,7 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .brand { font-size: 16px; gap: 5px }
   .actions .tool { width: 26px }
   .actions .primary { padding-inline: 7px; margin-left: 1px }
-  .services a span, .modes .sep { display: none }
+  .modes .sep { display: none }
   .services a { padding-inline: 9px }
   .filters-wrap, .modes, nav { column-gap: 6px }
   .stage h1 { font-size: 29px }
@@ -692,7 +735,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; transform-origin: center }
   button:not(:disabled):active, a:active, .art:hover img { transform: none }
-  .offer:hover img { transform: translateY(-50%) }
 }
 
 /* Language switcher */
@@ -736,8 +778,6 @@ h1 b { font-weight: inherit }
 html:lang(en) h1 { font-size: 56px; line-height: 1.2; font-weight: 800 }
 html:lang(en) h1 span { font-size: 1em; margin-right: .055em }
 html:lang(ja) h1 { font-size: 42px }
-html:is(:lang(en),:lang(ja)) .offer { padding-right: 35% }
-html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
 #find { text-overflow: ellipsis }
 @media (max-width: 1420px) {
   nav { gap: 20px }
@@ -750,7 +790,6 @@ html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
   html:is(:lang(en),:lang(ja)) .modes { gap: 10px }
 }
 @media (max-width: 1260px) {
-  .services a span { display: none }
   .language { margin-right: 0 }
   #languageName, #language span[data-icon] { display: none }
   #language { width: 36px; padding: 0; border: 0; color: var(--sub) }
@@ -787,14 +826,13 @@ html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
 }
 @media (max-width: 880px) {
   nav { column-gap: 22px; row-gap: 10px }
-  .services a span, html:is(:lang(en),:lang(ja)) .services a > .ico { display: block }
+  html:is(:lang(en),:lang(ja)) .services a > .ico { display: block }
   #language { width: 33px }
   #language > .ico { width: 18px; height: 18px }
   html:lang(en) h1 { font-size: 44px }
   html:lang(ja) h1 { font-size: 35px }
   html:is(:lang(en),:lang(ja)) #filters button:not(.on) b { display: block }
   html:is(:lang(en),:lang(ja)) .popular { gap: 10px }
-  html:is(:lang(en),:lang(ja)) .offer { padding-right: 36% }
 }
 @media (max-width: 760px) {
   html:is(:lang(en),:lang(ja)) #filters button:not(.on) b { display: none }
@@ -824,14 +862,10 @@ html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
   html:is(:lang(en),:lang(ja)) .modes { gap: 7px }
   html:is(:lang(en),:lang(ja)) #provider { width: 101px }
   html:is(:lang(en),:lang(ja)) .modes .sep { display: none }
-  html:is(:lang(en),:lang(ja)) .offer { padding: 18px }
-  html:is(:lang(en),:lang(ja)) .offer h2 { font-size: 18px }
-  html:is(:lang(en),:lang(ja)) .offer img { top: 52%; width: 29% }
   .source { flex-wrap: wrap }
   .foot .flex { column-gap: 12px }
   html:is(:lang(en),:lang(ja)) .foot .ico { display: none }
   html:is(:lang(en),:lang(ja)) .services { gap: 6px }
-  html:is(:lang(en),:lang(ja)) .services a span { display: none }
   html:is(:lang(en),:lang(ja)) .services a { padding: 0 9px; font-size: 11.5px }
   html:is(:lang(en),:lang(ja)) .services > span { font-size: 11px }
   html:is(:lang(en),:lang(ja)) #thumbs { display: none }
@@ -905,10 +939,6 @@ html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
   html:is(:lang(en),:lang(ja)) .modal-actions button .ico { display: none }
   html:is(:lang(en),:lang(ja)) .dock { gap: 6px; padding-inline: 9px 6px }
   html:is(:lang(en),:lang(ja)) .services > span { font-size: 10px }
-  html:is(:lang(en),:lang(ja)) .offer-brand { gap: 5px; font-size: 12px }
-  html:is(:lang(en),:lang(ja)) .offer img { width: 25% }
-  html:is(:lang(en),:lang(ja)) .offer p { max-width: 74% }
-  html:is(:lang(en),:lang(ja)) .offer h2 { font-size: 17px }
 }
 @media (prefers-reduced-motion: reduce) {
  #languages { animation: none }

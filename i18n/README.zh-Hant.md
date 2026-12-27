@@ -33,21 +33,21 @@
 <table>
   <tr>
     <td align="center" valign="top" width="50%">
-      <a href="https://shop.linoroute.com/"><img src="../.github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI 會員代儲"></a>
+      <a href="https://shop.linoroute.com/"><img src="../docs/linoroute-membership.svg" width="520" alt="LinoRoute · AI 會員代儲"></a>
       <h3>AI 會員代儲</h3>
       開通或續訂 ChatGPT、Claude、Gemini 會員<br>在官網或 App 使用<br>
       <sub>目前不支援在中國大陸購買或使用。</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <a href="https://linoroute.com/"><img src="../.github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 中繼站"></a>
+      <a href="https://linoroute.com/"><img src="../docs/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 中繼站"></a>
       <h3>AI API 中繼站</h3>
       用單一 API 呼叫 GPT、Claude、Gemini 等模型<br>依實際用量計費<br>
       <sub>不必另訂各平台的會員方案。</sub>
     </td>
   </tr>
   <tr>
-    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-zh-Hant.svg" width="132" alt="查看會員方案 ↗"></a></td>
-    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-zh-Hant.svg" width="132" alt="查看串接方式 ↗"></a></td>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-zh-Hant.svg" width="132" alt="查看會員方案"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-zh-Hant.svg" width="132" alt="查看串接方式"></a></td>
   </tr>
 </table>
 
@@ -378,5 +378,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫 ↗</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a>
 </p>

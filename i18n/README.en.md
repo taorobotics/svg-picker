@@ -20,7 +20,10 @@
 </p>
 
 <p align="center">
-  <strong>Live demo</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=en"><samp>https://taorobotics.github.io/svg-picker/?lang=en</samp></a><br>
+  <strong>Live demo</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en"><code>https://taorobotics.github.io/svg-picker/</code></a>
+</p>
+
+<p align="center">
   <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install&nbsp;Skill</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a>
 </p>
 

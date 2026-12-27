@@ -20,7 +20,10 @@
 </p>
 
 <p align="center">
-  <strong>オンライン体験</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><samp>https://taorobotics.github.io/svg-picker/?lang=ja</samp></a><br>
+  <strong>オンライン体験</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><code>https://taorobotics.github.io/svg-picker/</code></a>
+</p>
+
+<p align="center">
   <a href="#スポンサー">ス&#8288;ポ&#8288;ン&#8288;サ&#8288;ー</a> &emsp; <a href="#オンラインライブラリ">ラ&#8288;イ&#8288;ブ&#8288;ラ&#8288;リ</a> &emsp; <a href="#インストール">Skill&nbsp;の&#8288;導&#8288;入</a> &emsp; <a href="#プロンプト集">プ&#8288;ロ&#8288;ン&#8288;プ&#8288;ト</a> &emsp; <a href="#コマンドライン">CLI</a> &emsp; <a href="#出力とトラブルシューティング">ヘ&#8288;ル&#8288;プ</a> &emsp; <a href="#出典とライセンス">ラ&#8288;イ&#8288;セ&#8288;ン&#8288;ス</a>
 </p>
 

@@ -20,7 +20,10 @@
 </p>
 
 <p align="center">
-  <strong>在线体验地址</strong> <a href="https://taorobotics.github.io/svg-picker/"><samp>https://taorobotics.github.io/svg-picker/</samp></a><br>
+  <strong>在线体验地址</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/"><code>https://taorobotics.github.io/svg-picker/</code></a>
+</p>
+
+<p align="center">
   <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装&nbsp;Skill</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a>
 </p>
 

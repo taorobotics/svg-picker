@@ -20,7 +20,10 @@
 </p>
 
 <p align="center">
-  <strong>線上體驗網址</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><samp>https://taorobotics.github.io/svg-picker/?lang=zh-TW</samp></a><br>
+  <strong>線上體驗網址</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><code>https://taorobotics.github.io/svg-picker/</code></a>
+</p>
+
+<p align="center">
   <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝&nbsp;Skill</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a>
 </p>
 

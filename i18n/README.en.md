@@ -76,7 +76,25 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 ## Installation
 
-To find, copy or download an SVG, open the [online library](https://taorobotics.github.io/svg-picker/?lang=en). To process files in batches with your AI assistant, download the **v2.2.0** package for your platform below.
+**Recommended · Install through chat**
+
+Send this prompt to an AI agent such as Codex or Claude Code that can access GitHub, write to its skills folder, and run commands.
+
+```text
+Install skills/svg-picker from this repo,
+set up its dependencies, and verify it
+with an offline search for 微信支付.
+https://github.com/taorobotics/svg-picker
+```
+
+**Check the result**　Look for 微信支付 (`wechatpay`) in the results, then start a new chat to use SVG Picker.
+
+Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
+
+<details>
+<summary><strong>Manual setup · ZIP downloads and instructions for 7 platforms</strong></summary>
+
+If your client requires a file upload, choose its **v2.2.0** package below.
 
 | Platform and download | Installation steps |
 | --- | --- |
@@ -90,19 +108,7 @@ To find, copy or download an SVG, open the [online library](https://taorobotics.
 
 Both ZIPs contain the same files. The standard package wraps them in a `svg-picker/` folder. The Doubao package places `SKILL.md` and `scripts/` at the [archive root](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide).
 
-**Try it out.** Select the skill and ask “Use SVG Picker to look up 微信支付 in the local Chinese brand catalog. Return only the slug and skip the download.” Expect `wechatpay`.
-
-These instructions follow the official guides. We haven’t tested every client. Scripts need Python, online downloads need network access, and PNG and ICO exports require the optional dependency below. The examples use `$svg-picker` in Codex. In other clients, select the skill and describe the task.
-
-<details>
-<summary><strong>Ask Codex to install SVG Picker</strong></summary>
-
-```text
-Install skills/svg-picker from
-https://github.com/taorobotics/svg-picker
-Include the optional dependencies
-listed in requirements.txt.
-```
+These instructions follow the official guides. We haven’t tested every client. Scripts need Python, online downloads need network access, and PNG and ICO exports require the optional dependency below.
 
 </details>
 
@@ -124,6 +130,8 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## Prompts
+
+The examples use `$svg-picker` in Codex. In other clients, select the skill and describe the task.
 
 **Make a partner logo grid.** Copy this prompt into Codex and swap in your own list of brands to reuse the layout.
 

@@ -76,7 +76,26 @@
 
 ## インストール
 
-SVG の検索・コピー・ダウンロードは[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)ですぐにできます。AI アシスタントでファイルを一括処理する場合は、下の表からお使いの環境に合う **v2.2.0** のパッケージを選んでください。
+**おすすめの方法 · AI にチャットで依頼する**
+
+GitHub に接続でき、スキル用フォルダへの書き込みとコマンドの実行ができる AI エージェント（Codex、Claude Code など）に、以下の一文を送ってください。
+
+```text
+次のリポジトリから skills/svg-picker と
+依存パッケージをインストールし、
+「微信支付」をオフラインで検索して
+動作を確認してください。
+https://github.com/taorobotics/svg-picker
+```
+
+**動作確認**　検索結果に「微信支付」（`wechatpay`）が表示されたら、新しいチャットで SVG Picker をお試しください。
+
+SVG の検索とダウンロードだけなら[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)をインストールなしで使えます。
+
+<details>
+<summary><strong>手動でインストール · 7 つの環境別の ZIP と手順</strong></summary>
+
+アップロードが必要な場合は、下の表からお使いの環境に合う **v2.2.0** のパッケージを選んでください。
 
 | 環境とダウンロード | インストール手順 |
 | --- | --- |
@@ -90,19 +109,7 @@ SVG の検索・コピー・ダウンロードは[オンラインライブラリ
 
 どちらの ZIP にも同じファイルが入っています。標準版は `svg-picker/` フォルダにまとめてあり、豆包版は `SKILL.md` と `scripts/` を [ZIP のルート](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)に配置しています。
 
-**動作確認**　スキルを選び、「SVG Picker で中国ブランドのローカルカタログから『微信支付』を検索し、画像はダウンロードせず、スラッグだけを返してください」と依頼します。`wechatpay` と返ってくれば成功です。
-
-手順は各社の公式ドキュメントに基づいています。各クライアントでの実機検証は完了していません。スクリプトの実行には Python、オンラインでの取得にはネットワーク接続、PNG・ICO の出力には下記の追加パッケージが必要です。以下の例の `$svg-picker` は Codex 用です。他の環境ではスキルを選んで依頼内容を入力してください。
-
-<details>
-<summary><strong>Codex にインストールを依頼する</strong></summary>
-
-```text
-以下の skills/svg-picker を導入して。
-https://github.com/taorobotics/svg-picker
-requirements.txt のオプション依存関係も
-インストールしてください。
-```
+手順は各社の公式ドキュメントに基づいています。各クライアントでの実機検証は完了していません。スクリプトの実行には Python、オンラインでの取得にはネットワーク接続、PNG・ICO の出力には下記の追加パッケージが必要です。
 
 </details>
 
@@ -124,6 +131,8 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## プロンプト集
+
+以下の例の `$svg-picker` は Codex 用です。他の環境ではスキルを選んで依頼内容を入力してください。
 
 **パートナー企業のロゴ一覧を作る**　次の文を Codex に貼り付けてください。ブランド名を入れ替えれば、同じレイアウトを再利用できます。
 

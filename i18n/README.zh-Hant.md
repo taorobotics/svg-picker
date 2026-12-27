@@ -76,7 +76,24 @@
 
 ## 安裝
 
-搜尋和下載 SVG 可直接使用[網頁版](https://taorobotics.github.io/svg-picker/?lang=zh-TW)。若要批次處理檔案，請依平台下載對應的 **v2.2.0** 安裝包。
+**建議透過 AI 對話安裝**
+
+把下面這句話傳給 Codex、Claude Code 等 AI Agent。它需要能連網、執行指令並寫入技能資料夾。
+
+```text
+請從這個專案安裝 skills/svg-picker，
+裝好相依套件並離線搜尋「微信支付」驗證安裝。
+https://github.com/taorobotics/svg-picker
+```
+
+**驗證安裝**　找到「微信支付」（`wechatpay`）後，開啟新對話就能使用 SVG Picker。
+
+只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)，無須安裝。
+
+<details>
+<summary><strong>手動安裝 · 7 個平台的 ZIP 下載與步驟</strong></summary>
+
+如果用戶端僅支援上傳技能套件，請從下表選擇對應的 **v2.2.0** 安裝包。
 
 | 平台與下載 | 安裝步驟 |
 | --- | --- |
@@ -90,18 +107,7 @@
 
 兩種 ZIP 的內容相同。標準版包含一層 `svg-picker/` 資料夾，豆包版則將 `SKILL.md` 與 `scripts/` 直接放在 [ZIP 根目錄](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。
 
-**試用看看**　選取技能後送出「用 SVG Picker 在中國品牌目錄離線搜尋『微信支付』，只傳回識別碼，無須下載圖片。」預期結果為 `wechatpay`。
-
-步驟依各平台官方文件整理，尚未逐一實測。執行指令碼需要 Python，線上取圖需要網路權限。匯出 PNG、ICO 另需安裝下方的選用套件。下方範例中的 `$svg-picker` 適用於 Codex，其他平台可選取技能後直接描述任務。
-
-<details>
-<summary><strong>讓 Codex 自動安裝</strong></summary>
-
-```text
-請從以下專案安裝 skills/svg-picker
-https://github.com/taorobotics/svg-picker
-一併安裝 requirements.txt 的選用套件。
-```
+步驟依各平台官方文件整理，尚未逐一實測。執行指令碼需要 Python，線上取圖需要網路權限。匯出 PNG、ICO 另需安裝下方的選用套件。
 
 </details>
 
@@ -123,6 +129,8 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## 提示詞
+
+下方範例中的 `$svg-picker` 適用於 Codex。其他平台可選取技能後直接描述任務。
 
 **試做一張合作夥伴 Logo 牆**　將以下內容貼到 Codex。只要替換品牌名稱，就能沿用同一套版面。
 

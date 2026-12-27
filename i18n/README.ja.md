@@ -20,6 +20,11 @@
 </p>
 
 <p align="center">
+  <strong>オンライン体験</strong><br>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><samp>https://taorobotics.github.io/svg-picker/?lang=ja</samp></a>
+</p>
+
+<p align="center">
   <a href="#プロンプト集">プロンプト集</a> &nbsp;·&nbsp; <a href="#コマンドライン">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>
 
@@ -44,7 +49,26 @@
 
 ## インストール
 
-SVG をダウンロードするだけなら、[Web 版](https://taorobotics.github.io/svg-picker/?lang=ja)ですぐに使えます。形式を変換したり、ファイルを一括処理したりする場合は、次の文を Codex に送ってインストールしてください。他の環境で使う場合は、下のガイドを開いてください。
+SVG の検索・コピー・ダウンロードは[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)ですぐにできます。AI アシスタントでファイルを一括処理する場合は、下の表からお使いの環境に合う **v2.2.0** のパッケージを選んでください。
+
+| 環境とダウンロード | インストール手順 |
+| --- | --- |
+| **[豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh)**<br>[↓ 豆包版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill-root-v2.2.0.zip) | 豆包工作のデスクトップ版で「插件·技能 → 添加 → 上传技能」を開き、豆包版 ZIP を展開せずにアップロードします。スキル管理画面に `svg-picker` が表示されることを確認します。 |
+| **[Tencent WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | ZIP を展開し、「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」で `SKILL.md` を含む `svg-picker/` フォルダを選びます。「已安装」で有効になっていることを確認します。 |
+| **[Codex](https://developers.openai.com/codex/skills/)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | ZIP を展開し、`svg-picker/` フォルダを `~/.agents/skills/` にコピーします。新しいチャットで `$svg-picker` に続けて依頼内容を入力します。 |
+| **[Claude Code](https://code.claude.com/docs/en/skills)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | ZIP を展開し、`svg-picker/` フォルダを `~/.claude/skills/` にコピーします。`/svg-picker` に続けて依頼内容を入力します。 |
+| **[Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | コード実行とファイル作成を有効にし、**Plugins → Add → Upload plugin** から標準版 ZIP をそのままアップロードします。**Your plugins** で有効になっていることを確認します。 |
+| **[Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | ZIP を展開し、`LICENSE` を `LICENSE.txt` に変更します。**Skills → Create → Upload** で `SKILL.md` を含む `svg-picker/` フォルダを選びます。アップロード後に **Create** を押します。スクリプトはオンラインでアイコンを取得できません。 |
+| **[Google Antigravity](https://antigravity.google/docs/skills/)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | ZIP を展開し、`svg-picker/` フォルダをプロジェクト内の `.agents/skills/` にコピーします。そのプロジェクトで `/svg-picker` に続けて依頼内容を入力します。 |
+
+どちらの ZIP にも同じファイルが入っています。標準版は `svg-picker/` フォルダにまとめてあり、豆包版は `SKILL.md` と `scripts/` を [ZIP のルート](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)に配置しています。
+
+**動作確認**　スキルを選び、「SVG Picker で中国ブランドのローカルカタログから『微信支付』を検索し、画像はダウンロードせず、スラッグだけを返してください」と依頼します。`wechatpay` と返ってくれば成功です。
+
+手順は各社の公式ドキュメントに基づいています。各クライアントでの実機検証は完了していません。スクリプトの実行には Python、オンラインでの取得にはネットワーク接続、PNG・ICO の出力には下記の追加パッケージが必要です。以下の例の `$svg-picker` は Codex 用です。他の環境ではスキルを選んで依頼内容を入力してください。
+
+<details>
+<summary><strong>Codex にインストールを依頼する</strong></summary>
 
 ```text
 以下の skills/svg-picker を導入して。
@@ -53,28 +77,12 @@ requirements.txt のオプション依存関係も
 インストールしてください。
 ```
 
-<details>
-<summary><strong>Claude、Gemini、Antigravity、WorkBuddy、豆包工作で使う</strong></summary>
-
-[svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) をダウンロードします。`SKILL.md`、`scripts/`、`requirements.txt` は一緒に保管してください。リポジトリ全体のアップロードは避けてください。
-
-| プラットフォーム | 設定と使い方 |
-| --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | フォルダ一式を `~/.claude/skills/svg-picker/` に配置し、`/svg-picker` に続けて依頼内容を入力します。 |
-| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | コード実行とファイル作成を有効にします。**Plugins → Add → Upload plugin** から、最上位に `svg-picker/` フォルダがある元の ZIP をアップロードします。ネットワークや `pip` の利用にはサンドボックスの制限が適用されます。 |
-| [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en) | ZIP を展開し、**Skills → Create → Upload** で `SKILL.md` を含む内側の `svg-picker/` フォルダを選びます。スクリプトはインターネットに接続できないため、オンラインで新しいアイコンを検索・取得できません。 |
-| [Google Antigravity](https://antigravity.google/docs/skills/) | ローカルで実行するには、プロジェクト内の `.agents/skills/svg-picker/` にフォルダ一式を配置します。 |
-| [Tencent WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」でローカルのスキルパッケージを選び、「已安装」で有効になっていることを確認します。 |
-| [豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh) | デスクトップ版で「插件·技能 → 添加 → 上传技能」を開きます。元の ZIP を展開し、`svg-picker/` の中身をサブフォルダごと圧縮し直します。`SKILL.md` が [ZIP のルート](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide) にあることを確認してください。 |
-
-各社の公式ドキュメントに基づく手順です。すべての環境で実機検証したわけではありません。導入後は Python の実行と必要なパッケージのインストールが可能かを確認してください。オンラインでの取得にはネットワークアクセスも必要です。`$svg-picker` は Codex 用の呼び出し方です。他の環境ではスキルを選んでから依頼内容を入力してください。
-
 </details>
 
 <details>
 <summary><strong>Codex への手動インストールと動作環境</strong></summary>
 
-1. [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) をダウンロードして展開するか、ソースから [skills/svg-picker](../skills/svg-picker) を取り出します。
+1. [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) をダウンロードして展開するか、ソースから [skills/svg-picker](../skills/svg-picker) を取り出します。
 2. `svg-picker` フォルダごと `~/.agents/skills/` に配置します。`~/.agents/skills/svg-picker/SKILL.md`、Windows では `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md` があることを確認してください。旧版がある場合は、独自の別名設定を残し、同じ場所で更新すると重複を防げます。
 3. Codex の新しいチャットで試します。Skill が見つからない場合はクライアントを再起動してください。その他の配置先は [Codex の Skill ドキュメント](https://developers.openai.com/codex/skills/)をご覧ください。
 

@@ -20,6 +20,11 @@
 </p>
 
 <p align="center">
+  <strong>線上體驗網址</strong><br>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><samp>https://taorobotics.github.io/svg-picker/?lang=zh-TW</samp></a>
+</p>
+
+<p align="center">
   <a href="#提示詞">提示詞</a> &nbsp;·&nbsp; <a href="#命令列用法">命令列</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本紀錄</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>
 
@@ -44,7 +49,26 @@
 
 ## 安裝
 
-只需下載 SVG 時，直接使用[網頁版](https://taorobotics.github.io/svg-picker/?lang=zh-TW)即可。若要轉換格式或批次處理檔案，可將以下提示詞貼到 Codex 安裝。其他平台請展開下方指南。
+搜尋和下載 SVG 可直接使用[網頁版](https://taorobotics.github.io/svg-picker/?lang=zh-TW)。若要批次處理檔案，請依平台下載對應的 **v2.2.0** 安裝包。
+
+| 平台與下載 | 安裝步驟 |
+| --- | --- |
+| **[豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh)**<br>[↓ 豆包版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill-root-v2.2.0.zip) | 在豆包工作電腦版開啟「插件·技能 → 添加 → 上传技能」，直接上傳豆包版 ZIP，無須解壓縮。上傳後在技能管理頁確認已出現 `svg-picker`。 |
+| **[騰訊 WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 解壓縮後，在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」選取含 `SKILL.md` 的 `svg-picker/` 資料夾。在「已安装」確認已啟用。 |
+| **[Codex](https://developers.openai.com/codex/skills/)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 解壓縮後，將 `svg-picker/` 資料夾放入 `~/.agents/skills/`。開啟新對話，輸入 `$svg-picker` 後接任務描述。 |
+| **[Claude Code](https://code.claude.com/docs/en/skills)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 解壓縮後，將 `svg-picker/` 資料夾放入 `~/.claude/skills/`。輸入 `/svg-picker` 後接任務描述。 |
+| **[Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 啟用程式碼執行和檔案建立功能，在 **Plugins → Add → Upload plugin** 直接上傳標準版 ZIP。在 **Your plugins** 確認已啟用。 |
+| **[Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 解壓縮後，將 `LICENSE` 重新命名為 `LICENSE.txt`，在 **Skills → Create → Upload** 選取含 `SKILL.md` 的 `svg-picker/` 資料夾，上傳後按 **Create**。指令碼無法連網取圖。 |
+| **[Google Antigravity](https://antigravity.google/docs/skills/)**<br>[↓ 標準版 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | 解壓縮後，將 `svg-picker/` 資料夾放入專案的 `.agents/skills/`，在該專案輸入 `/svg-picker` 後接任務描述。 |
+
+兩種 ZIP 的內容相同。標準版包含一層 `svg-picker/` 資料夾，豆包版則將 `SKILL.md` 與 `scripts/` 直接放在 [ZIP 根目錄](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。
+
+**試用看看**　選取技能後送出「用 SVG Picker 在中國品牌目錄離線搜尋『微信支付』，只傳回識別碼，無須下載圖片。」預期結果為 `wechatpay`。
+
+步驟依各平台官方文件整理，尚未逐一實測。執行指令碼需要 Python，線上取圖需要網路權限。匯出 PNG、ICO 另需安裝下方的選用套件。下方範例中的 `$svg-picker` 適用於 Codex，其他平台可選取技能後直接描述任務。
+
+<details>
+<summary><strong>讓 Codex 自動安裝</strong></summary>
 
 ```text
 請從以下專案安裝 skills/svg-picker
@@ -52,28 +76,12 @@ https://github.com/taorobotics/svg-picker
 一併安裝 requirements.txt 的選用套件。
 ```
 
-<details>
-<summary><strong>在 Claude、Gemini、Antigravity、WorkBuddy 和豆包工作中使用</strong></summary>
-
-下載 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip)。請保留 `SKILL.md`、`scripts/` 和 `requirements.txt`，不要上傳整個儲存庫。
-
-| 平台 | 安裝與使用 |
-| --- | --- |
-| [Claude Code](https://code.claude.com/docs/en/skills) | 將整個資料夾放入 `~/.claude/skills/svg-picker/`，輸入 `/svg-picker` 後接任務描述。 |
-| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | 啟用程式碼執行與檔案建立功能。在 **Plugins → Add → Upload plugin** 上傳原始 ZIP，保留最外層的 `svg-picker/` 資料夾。連網與 `pip` 受沙箱限制。 |
-| [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en) | 解壓縮後，在 **Skills → Create → Upload** 選取內含 `SKILL.md` 的 `svg-picker/` 資料夾。腳本無法連網，因此無法搜尋或下載新的線上圖示。 |
-| [Google Antigravity](https://antigravity.google/docs/skills/) | 如需在本機執行，將完整資料夾放到專案的 `.agents/skills/svg-picker/`。 |
-| [騰訊 WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 開啟「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，選取本機技能套件，再到「已安装」確認已啟用。 |
-| [豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh) | 在電腦版開啟「插件·技能 → 添加 → 上传技能」。先解壓縮，再將 `svg-picker/` 內的檔案和子目錄一起壓成 ZIP，讓 `SKILL.md` 位於[壓縮檔根目錄](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。 |
-
-以上依各平台官方文件整理，尚未逐一實測。匯入後仍須確認執行環境能使用 Python 並安裝所需套件，線上取圖另需網路權限。`$svg-picker` 是 Codex 的呼叫方式，在其他平台可選取技能後直接描述任務。
-
 </details>
 
 <details>
 <summary><strong>手動安裝至 Codex 與執行環境</strong></summary>
 
-1. 下載並解壓縮 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip)，或從原始碼取出 [skills/svg-picker](../skills/svg-picker) 資料夾。
+1. 下載並解壓縮 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)，或從原始碼取出 [skills/svg-picker](../skills/svg-picker) 資料夾。
 2. 將整個 `svg-picker` 資料夾放入 `~/.agents/skills/`。確認檔案路徑為 `~/.agents/skills/svg-picker/SKILL.md`，Windows 則為 `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`。若已安裝舊版，請在原位置更新，保留自訂別名，避免重複安裝。
 3. 在 Codex 開啟新對話試用。若找不到 Skill，請重新啟動 Codex。其他安裝位置請參閱 [Codex Skill 文件](https://developers.openai.com/codex/skills/)。
 

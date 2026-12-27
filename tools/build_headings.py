@@ -41,13 +41,19 @@ def number(value):
     return f"{value:.2f}".rstrip("0").rstrip(".") or "0"
 
 
-def heading(font, key, title, latin):
+def font_data(font, latin):
     glyphs = font.getGlyphSet(location={"wght": 800} if latin else None)
     cmap = font.getBestCmap()
     scale = (25 if latin else 23) / font["head"].unitsPerEm
-    pen = SVGPathPen(glyphs, ntos=number)
+    return glyphs, cmap, scale
+
+
+def heading(local, english, key, title):
+    pen = SVGPathPen(None, ntos=number)
     x = 47
     for char in title:
+        latin = char.isascii()
+        glyphs, cmap, scale = english if latin else local
         glyph = glyphs[cmap[ord(char)]]
         glyph.draw(TransformPen(pen, (scale, 0, 0, -scale, x, 31 if latin else 30)))
         x += glyph.width * scale - (0.68 if latin else 0.35)
@@ -63,10 +69,14 @@ def heading(font, key, title, latin):
 
 
 def build(directory):
+    # Latin words such as "SVG Picker Skill" use Manrope in every locale.
+    faces = {}
     for locale, (filename, checksum) in FONTS.items():
         path = directory / filename
         if sha256(path.read_bytes()).hexdigest() != checksum:
             raise ValueError(f"Unexpected {filename}, check the pinned font revision")
+        faces[locale] = font_data(TTFont(path), locale == "en")
+    for locale, local in faces.items():
         readme = ROOT / ("README.md" if locale == "zh" else f"i18n/README.{locale}.md")
         pattern = rf'^## .*?/headings/{locale}/([a-z]+)\.svg" alt="([^"]+)"'
         headings = re.findall(pattern, readme.read_text("utf-8"), re.M)
@@ -74,10 +84,9 @@ def build(directory):
             raise ValueError(f"Check the section images in {readme}")
         dest = ASSETS / locale
         dest.mkdir(parents=True, exist_ok=True)
-        with TTFont(path) as font:
-            for key, title in headings:
-                svg = heading(font, key, unescape(title), locale == "en")
-                (dest / f"{key}.svg").write_bytes(svg.encode("utf-8"))
+        for key, title in headings:
+            svg = heading(local, faces["en"], key, unescape(title))
+            (dest / f"{key}.svg").write_bytes(svg.encode("utf-8"))
 
 
 if __name__ == "__main__":

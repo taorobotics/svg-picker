@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <strong>6,711 个 SVG 图标 &nbsp;·&nbsp; 免登录 &nbsp;·&nbsp; 免安装</strong><br>
-  在线搜索、复制和下载图标，也可以让 AI 助手批量生成 PNG、ICO、React 组件和 Logo 墙。
+  <strong>在线图标库</strong>　6,711 个 SVG 图标，免登录、免安装。<br>
+  <strong>SVG Picker Skill</strong>　让 AI 助手批量生成 PNG、ICO、React 组件和 Logo 墙。
 </p>
 
 <p align="center">
@@ -21,15 +21,17 @@
 
 <p align="center">
   <strong>在线体验地址</strong> <a href="https://taorobotics.github.io/svg-picker/"><samp>https://taorobotics.github.io/svg-picker/</samp></a><br>
-  <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a>
+  <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装&nbsp;Skill</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a>
 </p>
 
 <a name="install-prompt"></a>
 
-**一键复制安装提示词**　点击下方文本框右上角的复制图标，发送给 Codex 或 Claude Code。
+### 给 AI 助手安装 SVG Picker Skill
+
+点击下方提示词右上角的复制图标，粘贴到 Codex 或 Claude Code，发送即可。
 
 ```text
-请帮我安装并配置好 SVG Picker 技能。
+请帮我安装并配置好 SVG Picker Skill。
 https://github.com/taorobotics/svg-picker
 ```
 
@@ -81,14 +83,14 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## <a name="安装" href="#安装"><img src=".github/readme/headings/zh/install.svg" alt="安装"></a>
+## <a name="安装" href="#安装"><img src=".github/readme/headings/zh/install.svg" alt="安装 SVG Picker Skill"></a>
 
-如果 AI 助手能联网、运行命令并写入技能目录，把[顶部的安装提示词](#install-prompt)发给它即可。
+**推荐通过对话安装。** 如果 AI 助手能访问 GitHub、运行命令并写入技能目录，直接发送[顶部的安装提示词](#install-prompt)即可。
 
 只想搜索或下载 SVG？直接打开[在线图标库](https://taorobotics.github.io/svg-picker/)，无需安装。
 
 <details>
-<summary><strong>手动安装 · 7 个平台的 ZIP 下载与步骤</strong></summary>
+<summary><strong>手动安装 Skill · 7 个平台的 ZIP 下载与步骤</strong></summary>
 
 如果客户端只支持上传技能包，请从下表选择对应的 **v2.2.0** 安装包。
 

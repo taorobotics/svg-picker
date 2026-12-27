@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <strong>6,711 SVG icons &nbsp;·&nbsp; No sign-in &nbsp;·&nbsp; No installation</strong><br>
-  Copy SVGs in your browser or ask an AI assistant to create PNGs, favicons, React components and logo grids in batches.
+  <strong>Online library</strong> · 6,711 SVG icons. No sign-in or installation required.<br>
+  <strong>SVG Picker Skill</strong> · Ask your AI agent to create PNGs, favicons, React components and logo grids in batches.
 </p>
 
 <p align="center">
@@ -21,15 +21,17 @@
 
 <p align="center">
   <strong>Live demo</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=en"><samp>https://taorobotics.github.io/svg-picker/?lang=en</samp></a><br>
-  <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a>
+  <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install&nbsp;Skill</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a>
 </p>
 
 <a name="install-prompt"></a>
 
-**Copy the install prompt**　Click the copy icon in the top right of the box, then send the text to Codex or Claude Code.
+### Add SVG Picker Skill to your AI agent
+
+Click the copy icon in the top right of the box below. Paste the prompt into Codex or Claude Code and send it.
 
 ```text
-Install and set up the SVG Picker skill.
+Install and set up SVG Picker Skill.
 https://github.com/taorobotics/svg-picker
 ```
 
@@ -81,14 +83,14 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 </details>
 
-## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install.svg" alt="Installation"></a>
+## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install.svg" alt="Install SVG Picker Skill"></a>
 
-If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
+**Install through chat (recommended).** If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
 
 Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
 
 <details>
-<summary><strong>Manual setup · ZIP downloads and instructions for 7 platforms</strong></summary>
+<summary><strong>Manual skill installation · ZIP downloads and instructions for 7 platforms</strong></summary>
 
 If your client requires a file upload, choose its **v2.2.0** package below.
 

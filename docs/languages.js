@@ -29,7 +29,7 @@ const messages = {
   reset: ["清除搜索","清除搜尋","Clear search","検索をクリア"],
   copyInstall: ["复制安装提示词","複製安裝提示詞","Copy install prompt","導入プロンプトをコピー"],
   installHint: ["复制后在 Codex 或 Claude Code 中发送","複製後在 Codex 或 Claude Code 中傳送","Paste the prompt into Codex or Claude Code and send it","Codex や Claude Code に貼り付けて送信してください"],
-  installPrompt: ["请帮我安装并配置好 SVG Picker 技能。","請幫我安裝並設定好 SVG Picker 技能。","Install and set up the SVG Picker skill.","SVG Picker をインストールして設定してください。"],
+  installPrompt: ["请帮我安装并配置好 SVG Picker Skill。","請幫我安裝並設定好 SVG Picker Skill。","Install and set up SVG Picker Skill.","SVG Picker Skill をインストールして設定してください。"],
   installCopied: ["已复制，请在 Codex 或 Claude Code 中发送。","已複製，請在 Codex 或 Claude Code 中傳送。","Prompt copied. Paste it into Codex or Claude Code and send it.","コピーしました。Codex や Claude Code に貼り付けて送信してください。"],
   manualInstall: ["请手动复制下方已选中的提示词，再到 AI 助手中发送。","請手動複製下方已選取的提示詞，再到 AI 助手中傳送。","Copy the selected prompt below and send it to your AI agent.","下の選択されたプロンプトをコピーして、AI アシスタントに送信してください。"],
   collectionsTitle: ["精选合集","精選合集","Collections","コレクション"],

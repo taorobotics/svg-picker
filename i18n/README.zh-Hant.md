@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <strong>6,711 個 SVG 圖示 &nbsp;·&nbsp; 免登入 &nbsp;·&nbsp; 免安裝</strong><br>
-  線上搜尋、複製和下載圖示，也可以讓 AI 助手批次產生 PNG、ICO、React 元件和 Logo 牆。
+  <strong>線上圖示庫</strong>　6,711 個 SVG 圖示，免登入、免安裝。<br>
+  <strong>SVG Picker Skill</strong>　讓 AI 助手批次產生 PNG、ICO、React 元件和 Logo 牆。
 </p>
 
 <p align="center">
@@ -21,15 +21,17 @@
 
 <p align="center">
   <strong>線上體驗網址</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><samp>https://taorobotics.github.io/svg-picker/?lang=zh-TW</samp></a><br>
-  <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a>
+  <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝&nbsp;Skill</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a>
 </p>
 
 <a name="install-prompt"></a>
 
-**一鍵複製安裝提示詞**　點右上角的複製圖示，將以下內容傳給 Codex 或 Claude Code。
+### 為 AI 助手安裝 SVG Picker Skill
+
+點選下方提示詞右上角的複製圖示，貼到 Codex 或 Claude Code 後送出。
 
 ```text
-請幫我安裝並設定好 SVG Picker 技能。
+請幫我安裝並設定好 SVG Picker Skill。
 https://github.com/taorobotics/svg-picker
 ```
 
@@ -81,14 +83,14 @@ https://github.com/taorobotics/svg-picker
 
 </details>
 
-## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install.svg" alt="安裝"></a>
+## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install.svg" alt="安裝 SVG Picker Skill"></a>
 
-如果你的 AI 助手能連網、執行指令並寫入技能資料夾，請複製[頁首的安裝提示詞](#install-prompt)傳給它。
+**建議透過對話安裝。** 如果 AI 助手能存取 GitHub、執行指令並寫入技能資料夾，直接傳送[頁首的安裝提示詞](#install-prompt)即可。
 
 只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)，無須安裝。
 
 <details>
-<summary><strong>手動安裝 · 7 個平台的 ZIP 下載與步驟</strong></summary>
+<summary><strong>手動安裝 Skill · 7 個平台的 ZIP 下載與步驟</strong></summary>
 
 如果用戶端僅支援上傳技能套件，請從下表選擇對應的 **v2.2.0** 安裝包。
 

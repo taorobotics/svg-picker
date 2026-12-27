@@ -1,11 +1,11 @@
 <p align="center">
-  <strong>简体中文</strong> &nbsp;·&nbsp; <a href="i18n/README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <a href="i18n/README.en.md" lang="en">English</a> &nbsp;·&nbsp; <a href="i18n/README.ja.md" lang="ja">日本語</a>
-</p>
-
-<p align="center">
   <a href="https://taorobotics.github.io/svg-picker/">
     <img src=".github/readme/cover.svg" width="1200" alt="SVG Picker · 在线图标库与 Agent Skill">
   </a>
+</p>
+
+<p align="center">
+  <strong>简体中文</strong> &nbsp;·&nbsp; <a href="i18n/README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <a href="i18n/README.en.md" lang="en">English</a> &nbsp;·&nbsp; <a href="i18n/README.ja.md" lang="ja">日本語</a>
 </p>
 
 <p align="center">
@@ -16,17 +16,24 @@
 <p align="center">
   <a href="https://taorobotics.github.io/svg-picker/"><img src=".github/readme/library-zh.svg" width="132" alt="打开图标库"></a>
   &nbsp;
-  <a href="#安装"><img src=".github/readme/install-zh.svg" width="132" alt="安装 Skill"></a>
+  <a href="#install-prompt"><img src=".github/readme/install-zh.svg" width="132" alt="安装 Skill"></a>
 </p>
 
 <p align="center">
-  <strong>在线体验地址</strong><br>
-  <a href="https://taorobotics.github.io/svg-picker/"><samp>https://taorobotics.github.io/svg-picker/</samp></a>
-</p>
-
-<p align="center">
+  <strong>在线体验地址</strong> <a href="https://taorobotics.github.io/svg-picker/"><samp>https://taorobotics.github.io/svg-picker/</samp></a><br>
   <a href="#提示词">提示词</a> &nbsp;·&nbsp; <a href="#命令行用法">命令行</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
 </p>
+
+<a name="install-prompt"></a>
+
+**一键复制安装提示词**　点击下方文本框右上角的复制图标，发送给 Codex 或 Claude Code。
+
+```text
+请帮我安装并配置好 SVG Picker 技能。
+https://github.com/taorobotics/svg-picker
+```
+
+安装后，新开对话试试[推荐提示词](#提示词) · [其他安装方式](#安装)
 
 ## 赞助商
 
@@ -76,16 +83,7 @@
 
 ## 安装
 
-**推荐用 AI 对话安装**
-
-把下面这句话发给 Codex、Claude Code 等 AI Agent。它需要能联网、运行命令并写入技能目录。
-
-```text
-请帮我安装并配置好 SVG Picker 技能。
-https://github.com/taorobotics/svg-picker
-```
-
-安装完成后，新开一个对话就能使用 SVG Picker。
+如果 AI 助手能联网、运行命令并写入技能目录，把[顶部的安装提示词](#install-prompt)发给它即可。
 
 只想搜索或下载 SVG？直接打开[在线图标库](https://taorobotics.github.io/svg-picker/)，无需安装。
 
@@ -128,6 +126,29 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## 提示词
+
+先挑一个任务，把对应的提示词发给 AI。处理本地文件时，一起上传原图或写明文件路径。
+
+**打包品牌 Logo**
+
+```text
+用 SVG Picker 找到 GitHub、Figma 和 Notion 的 SVG，
+附上来源清单，打包成 ZIP。
+```
+
+**导出透明 PNG**
+
+```text
+用 SVG Picker 把我上传的 SVG 等比缩放，
+居中放到 512×512 的透明画布上，导出 PNG，保留原图。
+```
+
+**生成 React 组件**
+
+```text
+用 SVG Picker 把这个 SVG 转成 React JSX 组件，
+支持传入颜色和尺寸，附一个使用示例。
+```
 
 下文的 `$svg-picker` 是 Codex 的调用方式。其他平台可选中技能后直接描述任务。
 

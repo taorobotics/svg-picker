@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="../README.md" lang="zh-Hans">简体中文</a> &nbsp;·&nbsp; <a href="README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <strong>English</strong> &nbsp;·&nbsp; <a href="README.ja.md" lang="ja">日本語</a>
-</p>
-
-<p align="center">
   <a href="https://taorobotics.github.io/svg-picker/?lang=en">
     <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · Online icon library and Agent Skill">
   </a>
+</p>
+
+<p align="center">
+  <a href="../README.md" lang="zh-Hans">简体中文</a> &nbsp;·&nbsp; <a href="README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <strong>English</strong> &nbsp;·&nbsp; <a href="README.ja.md" lang="ja">日本語</a>
 </p>
 
 <p align="center">
@@ -16,17 +16,24 @@
 <p align="center">
   <a href="https://taorobotics.github.io/svg-picker/?lang=en"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
   &nbsp;
-  <a href="#installation"><img src="../.github/readme/install-en.svg" width="132" alt="Install skill"></a>
+  <a href="#install-prompt"><img src="../.github/readme/install-en.svg" width="132" alt="Install skill"></a>
 </p>
 
 <p align="center">
-  <strong>Live demo</strong><br>
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><samp>https://taorobotics.github.io/svg-picker/?lang=en</samp></a>
-</p>
-
-<p align="center">
+  <strong>Live demo</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=en"><samp>https://taorobotics.github.io/svg-picker/?lang=en</samp></a><br>
   <a href="#prompts">Prompts</a> &nbsp;·&nbsp; <a href="#command-line">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>
+
+<a name="install-prompt"></a>
+
+**Copy the install prompt**　Click the copy icon in the top right of the box, then send the text to Codex or Claude Code.
+
+```text
+Install and set up the SVG Picker skill.
+https://github.com/taorobotics/svg-picker
+```
+
+Start a new chat and try the [recommended prompts](#prompts) · [Other installation options](#installation)
 
 ## Sponsors
 
@@ -76,16 +83,7 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 ## Installation
 
-**Recommended · Install through chat**
-
-Send this prompt to an AI agent such as Codex or Claude Code that can access GitHub, write to its skills folder, and run commands.
-
-```text
-Install and set up the SVG Picker skill.
-https://github.com/taorobotics/svg-picker
-```
-
-Start a new chat to use SVG Picker after installation.
+If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
 
 Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
 
@@ -128,6 +126,29 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## Prompts
+
+Pick a task and send its prompt to your agent. For local files, attach the SVG or include its path.
+
+**Download a brand kit**
+
+```text
+Use SVG Picker to find SVG logos for GitHub, Figma and Notion.
+Bundle them in a ZIP with a list of sources.
+```
+
+**Export a transparent PNG**
+
+```text
+Use SVG Picker to fit my SVG on a 512×512 transparent canvas.
+Center it, preserve its proportions and export a PNG. Keep the original.
+```
+
+**Generate a React component**
+
+```text
+Use SVG Picker to convert this SVG to a React JSX component.
+Support color and size props and include a usage example.
+```
 
 The examples use `$svg-picker` in Codex. In other clients, select the skill and describe the task.
 

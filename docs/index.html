@@ -30,15 +30,15 @@ if(location.protocol==="file:"){
 }else{
  for(const name of ["manrope","noto-sans-sc"]){
   const link=document.createElement("link");
-  Object.assign(link,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"./fonts/"+name+".woff2"+(name==="manrope"?"":"?v=2")});
+  Object.assign(link,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"./fonts/"+name+".woff2"+(name==="manrope"?"":"?v=3")});
   document.head.append(link);
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=5">
-<script src="./languages.js?v=5" defer></script>
+<link rel="stylesheet" href="./picker.css?v=6">
+<script src="./languages.js?v=6" defer></script>
 <script src="./brand-names.js" defer></script>
-<script src="./picker.js?v=5" defer></script>
+<script src="./picker.js?v=6" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -92,6 +92,20 @@ SVG Picker</a>
   </button>
  </div>
 </section>
+<div class="workspace">
+<div class="shortcuts">
+ <button type="button" data-text="collectionsTitle" data-icon="stack" aria-expanded="false" aria-controls="collectionsPanel">精选合集</button>
+ <button type="button" data-text="promptsTitle" data-icon="terminal" aria-expanded="false" aria-controls="promptsPanel">推荐提示词</button>
+</div>
+<aside id="collectionsPanel" class="rail collections" aria-labelledby="collectionsTitle">
+ <h2 id="collectionsTitle" data-icon="stack" data-text="collectionsTitle">精选合集</h2>
+ <div id="collections"></div>
+</aside>
+<aside id="promptsPanel" class="rail prompts" aria-labelledby="promptsTitle">
+ <h2 id="promptsTitle" data-icon="terminal" data-text="promptsTitle">推荐提示词</h2>
+ <div id="examples"></div>
+ <a id="morePrompts" href="https://github.com/taorobotics/svg-picker#提示词" rel="noopener noreferrer" target="_blank" data-text="morePrompts" data-icon="next">查看全部提示词</a>
+</aside>
 <div class="wrap">
 <noscript>请启用浏览器的 JavaScript 以搜索和下载 SVG 图标。</noscript>
 <div class="bar">
@@ -105,6 +119,10 @@ SVG Picker</a>
 <label class="swatch"><i id="dot"></i><select id="bg" aria-label="预览背景" data-label="background"><option value="" data-text="light">浅色</option><option value="dark" data-text="dark">深色</option><option value="checker" data-text="checker">网格</option></select><span data-icon="down"></span></label>
 <div class="tools" role="group" aria-label="视图" data-label="view"><button class="on" id="tiles" aria-label="网格视图" data-label="tiles" title="网格视图" data-hint="tiles" data-icon="grid"></button><button id="rows" aria-label="列表视图" data-label="rows" title="列表视图" data-hint="rows" data-icon="list"></button></div>
 </div>
+</div>
+<div id="collectionBar" hidden>
+ <strong id="collectionName"></strong>
+ <button type="button" id="leaveCollection" data-text="resetCollection" data-icon="x">退出合集</button>
 </div>
 <div id="status" role="status" hidden></div>
 <section class="grid" id="grid" aria-label="图标列表" data-label="icons"></section>
@@ -132,6 +150,7 @@ SVG Picker</a>
 <section id="empty" hidden><span data-icon="search"></span><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button class="btn" id="showAll">返回全部图标</button></section>
 <footer class="foot flex"><span data-text="terms">使用前请核对图标来源、许可和品牌规范。</span>
 <div class="flex"><a href="https://github.com/taorobotics/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="branch">GitHub</a><button id="sources" data-icon="file" data-text="sources">来源清单</button><button id="help" data-icon="help" data-text="help">使用说明</button><button id="theme" data-icon="moon" data-text="theme">切换主题</button></div></footer>
+</div>
 </div>
 </main>
 <aside class="dock" hidden id="dock" aria-label="批量下载" data-label="batch"><div id="thumbs"></div><button id="chosen"></button><span class="sep"></span><button id="clear" data-text="clear">清空</button><button id="save" class="primary" data-icon="download" data-text="save">下载所选</button></aside>

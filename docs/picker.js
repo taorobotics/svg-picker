@@ -7,6 +7,7 @@ const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",lobe:"Lobe Ic
 const variantKeys={mono:"mono",light:"lightVariant",dark:"darkVariant",wordmark:"wordmark",outline:"outline",silhouette:"silhouette",original:"original",color:"color"};
 const variants={default:""};
 const shapes={
+ image:"M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM3 17l5-5 4 4 5-6 4 5M10 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0",
  terminal:"m4 5 7 7-7 7m10-1h7",
  globe:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.5 5.5-5.5 14.5 0 20M12 2c5.5 5.5 5.5 14.5 0 20",
  credit:"M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
@@ -67,6 +68,94 @@ const filters={
  ai:["ai",r=>aiBrands.has(r.slug)||r.keywords?.includes("AI")],
  lucide:["ui",r=>r.library==="lucide"]
 };
+// Reference the catalog so collections always use its original files and credits.
+const collections={
+ assist:"thesvg:openai thesvg:claude thesvg:gemini thesvg:deepseek thesvg:doubao cn:qwen lobe:kimi cn:yuanbao".split(" "),
+ creative:"thesvg:figma lobe:adobe cn:jimeng lobe:midjourney lobe:kling cn:vidu thesvg:suno cn:tdesign".split(" "),
+ developer:"thesvg:github thesvg:cursor thesvg:react thesvg:python lobe:codex lobe:claudecode cn:trae thesvg:typescript".split(" "),
+ social:"thesvg:wechat thesvg:instagram thesvg:youtube thesvg:discord thesvg:xiaohongshu cn:douyin thesvg:bilibili thesvg:telegram".split(" "),
+ office:"thesvg:notion thesvg:microsoft thesvg:gmail thesvg:google-drive cn:wecom cn:tencent-meeting cn:tapd cn:iwiki".split(" "),
+ ecommerce:"thesvg:stripe thesvg:paypal thesvg:mastercard cn:alipay thesvg:visa cn:wechatpay thesvg:taobao thesvg:shopify".split(" "),
+};
+let collection="";
+const collectionIds=new Map();
+const wide=matchMedia("(min-width: 1780px)");
+const shortcuts=document.querySelectorAll(".shortcuts button");
+function expandPanel(active){
+ for(const button of shortcuts){
+  const open=button===active;
+  $(button.getAttribute("aria-controls")).classList.toggle("expanded",open);
+  button.setAttribute("aria-expanded",String(open));
+ }
+ if(!$("collections").childElementCount)buildCollections();
+}
+for(const button of shortcuts){
+ button.onclick=()=>expandPanel(button.getAttribute("aria-expanded")==="true"?null:button);
+}
+wide.addEventListener("change",()=>expandPanel(null));
+function buildCollections(){
+ if(!wide.matches&&!$("collectionsPanel").classList.contains("expanded")&&!collectionIds.size)return;
+ const ids=new Map(allIds.map(i=>[icons[i].library+":"+icons[i].slug,i]));
+ const fragment=document.createDocumentFragment();
+ for(const [key,keys] of Object.entries(collections)){
+  const items=keys.map(k=>ids.get(k)).filter(i=>i!==undefined);
+  if(!items.length)continue;
+  collectionIds.set(key,items);
+  const button=node("button"),logos=node("span","","samples"),label=node("strong",t(key));
+  button.type="button";button.dataset.group=key;label.dataset.text=key;
+  logos.setAttribute("aria-hidden","true");
+  for(const i of items.slice(0,4)){
+   const r=icons[i],sample=node("span");
+   sample.style.backgroundColor=r.backing?.[""]||"#fff";
+   logos.append(sample);
+   hydrate(r).then(()=>{
+    const img=artImage(i);img.alt="";sample.append(img);
+   }).catch(()=>sample.remove());
+  }
+  button.append(label,node("small",String(items.length)),logos,icon("next"));
+  button.onclick=()=>chooseCollection(collection===key?"":key);
+  tab(button,collection===key);
+  fragment.append(button);
+ }
+ $("collections").replaceChildren(fragment);
+}
+function chooseCollection(key){
+ if(!wide.matches)expandPanel(null);
+ collection=key;
+ selectedOnly=false;
+ current=provider=$("provider").value="all";
+ $("find").value="";
+ updateCategory();
+ resetPage();
+ const bar=document.querySelector(".bar");
+ if(bar.getBoundingClientRect().top<0)bar.scrollIntoView({block:"start"});
+ if(!wide.matches&&key)$("leaveCollection").focus({preventScroll:true});
+}
+$("leaveCollection").onclick=()=>chooseCollection("");
+
+function buildExamples(){
+ for(const [id,shape] of [["kit","stack"],["png","image"],["ico","globe"],["jsx","code"],["wall","grid"]]){
+  const button=node("button"),title=node("strong",t(id+"Title")),example=node("span",t(id+"Example"));
+  const action=icon("copy");
+  button.type="button";
+  title.dataset.text=id+"Title";
+  example.dataset.text=id+"Example";
+  button.dataset.hint="copyExample";
+  const command=node("span",t("copyExample"),"visually-hidden");
+  command.dataset.text="copyExample";
+  button.append(command,icon(shape),title,action,example);
+  let feedback;
+  button.onclick=async()=>{
+   if(!await copyText(example.textContent,"copyExample","manualInstall"))return;
+   toast(t("promptCopied"),3500);
+   clearTimeout(feedback);
+   action.firstChild.setAttribute("d",shapes.check);
+   feedback=setTimeout(()=>action.firstChild.setAttribute("d",shapes.copy),1800);
+  };
+  $("examples").append(button);
+ }
+}
+
 function indexItem(r){
  const keys=[r.title,r.slug,...(r.keywords||[])];
  if(localTitles[r.slug])keys.push(localTitles[r.slug]);
@@ -153,6 +242,7 @@ async function loadCatalog(){
  }catch{
   catalogState="error";
  }
+ buildCollections();
  render();
 }
 function paginate(){
@@ -182,15 +272,18 @@ function paginate(){
 }
 function resetPage(){page=1;render()}
 function filterResults(query){
+ $("collectionBar").hidden=!collection;
+ $("collectionName").textContent=collection?t(collection):"";
+ for(const button of $("collections").children)tab(button,collection===button.dataset.group);
  const byTerm=allIds.filter(i=>(!selectedOnly||pick.has(i))&&(!query||index[i].some(k=>k.includes(query))));
  const list=provider==="all"?byTerm:byTerm.filter(i=>icons[i].library===provider);
  for(const btn of $("filters").children){
   const k=btn.dataset.lib;
-  tab(btn,k===current);
+  tab(btn,!collection&&k===current);
   btn.querySelector("b").textContent=list.filter(i=>filters[k][1](icons[i])).length.toLocaleString("en-US");
  }
  const match=filters[current][1];
- matches=list.filter(i=>match(icons[i]));
+ matches=collection?collectionIds.get(collection):list.filter(i=>match(icons[i]));
  if(current==="cn"&&!query){
   const priority=i=>localOrder.get(icons[i].slug)??(domesticSources.has(icons[i].library)?90:100);
   matches.sort((a,b)=>priority(a)-priority(b));
@@ -206,7 +299,7 @@ function filterResults(query){
  const total=icons.length.toLocaleString("en-US");
  const count=matches.length.toLocaleString("en-US");
  if(selectedOnly)$("summary").textContent=t("selectedSummary",{n:pick.size,count});
- else if(query||current!=="all"||provider!=="all")$("summary").textContent=t("results",{count,total});
+ else if(collection||query||current!=="all"||provider!=="all")$("summary").textContent=t("results",{count,total});
  else{
   const [before,after]=t("summary").split("{total}");
   $("summary").replaceChildren(before,node("strong",total),after);
@@ -328,7 +421,7 @@ async function render(){
  filterResults(query);
  tab($("picked"),selectedOnly);tab($("all"),!selectedOnly);
  tab($("tiles"),!isList);tab($("rows"),isList);
- $("linoroute").hidden=!!query||selectedOnly||current!=="all"||provider!=="all";
+ $("linoroute").hidden=!!collection||!!query||selectedOnly||current!=="all"||provider!=="all";
  $("grid").replaceChildren();$("empty").hidden=!!visible.length||catalogState==="loading";
  $("emptyTitle").textContent=selectedOnly&&!pick.size?t("noSelection"):t("noMatches");
  $("showAll").textContent=selectedOnly?t("back"):t("showAll");
@@ -347,7 +440,7 @@ async function render(){
   try{
    await Promise.all(visible.map(i=>hydrate(icons[i])));
   }catch{
-   if(version===revision)message(t("pageError"),render);
+   if(version===revision)message(t("pageError"),()=>{buildCollections();render()});
    return;
   }
   if(version!==revision)return;
@@ -402,10 +495,10 @@ function bundle(ids){
 // Prefer explicit links from the README over the last language chosen on this device.
 const languageKey="svg-picker.language";
 const localeLinks=[
- ["zh_CN","","安装"],
- ["zh_TW","zh-Hant","安裝"],
- ["en_US","en","installation"],
- ["ja_JP","ja","インストール"]
+ ["zh_CN","","安装","提示词"],
+ ["zh_TW","zh-Hant","安裝","提示詞"],
+ ["en_US","en","installation","prompts"],
+ ["ja_JP","ja","インストール","プロンプト集"]
 ];
 function initialLanguage(){
  const requested=new URLSearchParams(location.search).get("lang");
@@ -432,14 +525,16 @@ function updateThemeLabel(){
 function translatePage(){
  document.documentElement.lang=language;
  document.title=t("title");
- const [ogLocale,readme,section]=localeLinks[locales.indexOf(language)];
+ const [ogLocale,readme,section,prompts]=localeLinks[locales.indexOf(language)];
  const canonical="https://taorobotics.github.io/svg-picker/"+(language===locales[0]?"":"?lang="+language);
  document.querySelector('link[rel="canonical"]').href=canonical;
  document.querySelector('meta[name="description"]').content=t("description");
  for(const [key,value] of Object.entries({locale:ogLocale,url:canonical,title:document.title,description:t("description"),"image:alt":t("imageAlt")})){
   document.querySelector('meta[property="og:'+key+'"]').content=value;
  }
- $("guideLink").href=project+(readme?"/blob/main/i18n/README."+readme+".md":"")+"#"+section;
+ const repoPage=project+(readme?"/blob/main/i18n/README."+readme+".md":"");
+ $("guideLink").href=repoPage+"#"+section;
+ $("morePrompts").href=repoPage+"#"+prompts;
  // Update text nodes in place so that service links, counters and SVG icons survive.
  for(const el of document.querySelectorAll("[data-text]")){
   const text=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);
@@ -505,10 +600,10 @@ document.addEventListener("pointerdown",e=>{if(!$("languages").hidden&&!language
 
 for(const [k,[label]] of Object.entries(filters)){
  const btn=node("button",t(label));btn.dataset.lib=k;btn.append(node("b","0"));
- btn.onclick=()=>{current=k;updateCategory();resetPage()};$("filters").append(btn);
+ btn.onclick=()=>{collection="";current=k;updateCategory();resetPage()};$("filters").append(btn);
 }
 for(const k of ["thesvg","lobe","cn","svg","arc","nv","pay","simple","lucide"])$("provider").add(new Option(names[k]||t("featured"),k));
-$("provider").onchange=()=>{provider=$("provider").value;resetPage()};
+$("provider").onchange=()=>{collection="";provider=$("provider").value;resetPage()};
 function updateCategory(){
  if(location.protocol==="file:")return;
  const url=new URL(location.href);
@@ -517,9 +612,11 @@ function updateCategory(){
  url.hash="";history.replaceState(null,"",url);
 }
 async function show(picked,restore=true){
- if(picked)previousView={current,provider,page,query:$("find").value,y:window.scrollY};
+ expandPanel(null);
+ if(picked)previousView={current,provider,page,collection,query:$("find").value,y:window.scrollY};
  const target=restore&&selectedOnly&&!picked?previousView:null;
  selectedOnly=picked;
+ collection=target?.collection??"";
  current=target?.current??"all";
  provider=$("provider").value=target?.provider??"all";
  $("find").value=target?.query??"";
@@ -532,8 +629,10 @@ async function show(picked,restore=true){
 for(const button of document.querySelectorAll(".popular button")){
  button.onclick=()=>{
   const value=button.classList.contains("on")?"":button.textContent;
-  if(selectedOnly||current!=="all"||provider!=="all"){
+  expandPanel(null);
+  if(collection||selectedOnly||current!=="all"||provider!=="all"){
    selectedOnly=false;
+   collection="";
    current=provider=$("provider").value="all";
    updateCategory();
   }
@@ -546,7 +645,7 @@ if(background!=="#ffffff"){
  $("bg").add(new Option(background,"target",true,true));
  document.documentElement.style.setProperty("--target",background);
 }
-$("find").oninput=resetPage;$("reset").onclick=()=>{$("find").value="";$("find").focus();resetPage()};
+$("find").oninput=()=>{expandPanel(null);collection="";resetPage()};$("reset").onclick=()=>{$("find").value="";$("find").focus();resetPage()};
 $("close").onclick=()=>$("manual").close();
 $("smart").onchange=adapt;
 $("bg").onchange=()=>{customBackground=true;adapt()};
@@ -580,8 +679,9 @@ document.addEventListener("keydown",e=>{
  if(e.key==="/"&&document.activeElement!==$("find")){e.preventDefault();$("find").focus()}
  if(e.key==="Escape"&&document.activeElement===$("find")){$("find").value="";$("find").blur();resetPage()}
 });
+buildExamples();
 translatePage();
 const requestedCategory=new URLSearchParams(location.search).get("category");
 if(Object.hasOwn(filters,requestedCategory))current=requestedCategory;
 render();
-if(location.protocol!=="file:")loadCatalog();
+if(location.protocol!=="file:")loadCatalog();else buildCollections();

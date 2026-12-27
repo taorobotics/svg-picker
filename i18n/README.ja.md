@@ -1,11 +1,11 @@
 <p align="center">
-  <a href="../README.md" lang="zh-Hans">简体中文</a> &nbsp;·&nbsp; <a href="README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <a href="README.en.md" lang="en">English</a> &nbsp;·&nbsp; <strong>日本語</strong>
-</p>
-
-<p align="center">
   <a href="https://taorobotics.github.io/svg-picker/?lang=ja">
     <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · オンラインアイコンライブラリと Agent Skill">
   </a>
+</p>
+
+<p align="center">
+  <a href="../README.md" lang="zh-Hans">简体中文</a> &nbsp;·&nbsp; <a href="README.zh-Hant.md" lang="zh-Hant">繁體中文</a> &nbsp;·&nbsp; <a href="README.en.md" lang="en">English</a> &nbsp;·&nbsp; <strong>日本語</strong>
 </p>
 
 <p align="center">
@@ -16,17 +16,24 @@
 <p align="center">
   <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
   &nbsp;
-  <a href="#インストール"><img src="../.github/readme/install-ja.svg" width="132" alt="インストール"></a>
+  <a href="#install-prompt"><img src="../.github/readme/install-ja.svg" width="132" alt="インストール"></a>
 </p>
 
 <p align="center">
-  <strong>オンライン体験</strong><br>
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><samp>https://taorobotics.github.io/svg-picker/?lang=ja</samp></a>
-</p>
-
-<p align="center">
+  <strong>オンライン体験</strong> <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><samp>https://taorobotics.github.io/svg-picker/?lang=ja</samp></a><br>
   <a href="#プロンプト集">プロンプト集</a> &nbsp;·&nbsp; <a href="#コマンドライン">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>
+
+<a name="install-prompt"></a>
+
+**インストール用プロンプトをワンクリックでコピー**　右上のコピーアイコンを押し、Codex または Claude Code に送ってください。
+
+```text
+SVG Picker をインストールして設定してください。
+https://github.com/taorobotics/svg-picker
+```
+
+インストール後は新しいチャットで[おすすめのプロンプト](#プロンプト集)をお試しください。 · [その他のインストール方法](#インストール)
 
 ## スポンサー
 
@@ -76,16 +83,7 @@
 
 ## インストール
 
-**おすすめの方法 · AI にチャットで依頼する**
-
-GitHub に接続でき、スキル用フォルダへの書き込みとコマンドの実行ができる AI エージェント（Codex、Claude Code など）に、以下の一文を送ってください。
-
-```text
-SVG Picker をインストールして設定してください。
-https://github.com/taorobotics/svg-picker
-```
-
-インストール後は新しいチャットで SVG Picker を使えます。
+GitHub への接続、コマンド実行、スキル用フォルダへの書き込みができる AI エージェントには、[冒頭のインストール用プロンプト](#install-prompt)をコピーして送ってください。
 
 SVG の検索とダウンロードだけなら[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)をインストールなしで使えます。
 
@@ -128,6 +126,30 @@ python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
 </details>
 
 ## プロンプト集
+
+まずは次の 3 つから、目的に合うプロンプトをコピーしてお試しください。
+
+**ブランドロゴを ZIP にまとめる**
+
+```text
+SVG Picker で GitHub、Figma、Notion の SVG を探し、
+出典一覧と一緒に ZIP にまとめてください。
+```
+
+**透過 PNG に変換する**
+
+```text
+SVG Picker でアップロードした SVG の縦横比を保ち、
+512×512 の透明なキャンバスに収めて PNG で出力してください。
+元の SVG も残してください。
+```
+
+**React コンポーネントを作る**
+
+```text
+SVG Picker で添付の SVG を React JSX コンポーネントに変換してください。
+色とサイズを props で指定できるようにして、使用例も示してください。
+```
 
 以下の例の `$svg-picker` は Codex 用です。他の環境ではスキルを選んで依頼内容を入力してください。
 

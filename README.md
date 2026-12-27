@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <strong>SVG Picker · 在线图标库与 Agent Skill</strong><br>
-  在线复制或下载 SVG，用 AI 助手批量生成 PNG、ICO、React 组件和 Logo 墙。
+  <strong>6,711 个 SVG 图标 &nbsp;·&nbsp; 免登录 &nbsp;·&nbsp; 免安装</strong><br>
+  在线搜索、复制和下载图标，也可以让 AI 助手批量生成 PNG、ICO、React 组件和 Logo 墙。
 </p>
 
 <p align="center">
@@ -28,11 +28,38 @@
   <a href="#提示词">提示词</a> &nbsp;·&nbsp; <a href="#命令行用法">命令行</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
 </p>
 
+## 赞助商
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://shop.linoroute.com/"><img src=".github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI 会员代充"></a>
+      <h3>AI 会员代充</h3>
+      开通或续费 ChatGPT、Claude、Gemini 会员<br>在官网或 App 使用<br>
+      <sub>暂不支持在中国大陆购买或使用。</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://linoroute.com/"><img src=".github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API 中转站"></a>
+      <h3>AI API 中转站</h3>
+      一个接口调用 GPT、Claude、Gemini 等模型<br>按实际用量计费<br>
+      <sub>调用 API 无需订阅 AI 会员。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src=".github/readme/plans-zh.svg" width="132" alt="查看会员套餐 ↗"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src=".github/readme/api-zh.svg" width="132" alt="查看接入方式 ↗"></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>两项 LinoRoute 服务均由 SVG Picker 作者运营。</sub></p>
+
 ## 在线图标库
 
-**6,711 个 SVG**，免登录、免安装。支持简体中文、繁体中文、英语和日语。按 <kbd>/</kbd> 搜索，点图标多选，点名称查看大图和来源。
+支持简体中文、繁体中文、英语和日语。按 <kbd>/</kbd> 搜索，点图标多选，点名称查看大图和来源。
 
-<a href="https://taorobotics.github.io/svg-picker/?category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">国内品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+<p align="center">
+  <a href="https://taorobotics.github.io/svg-picker/?category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">国内品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+</p>
 
 [![在 SVG Picker 中搜索、预览、复制和下载图标](docs/preview.png)](https://taorobotics.github.io/svg-picker/)
 
@@ -347,20 +374,7 @@ export function CameraButton() {
 
 </details>
 
-## 赞助商
-
-两项 LinoRoute 服务均由 SVG Picker 作者运营。
-
-<table>
-  <tr>
-    <td align="center" width="22%"><a href="https://shop.linoroute.com/"><img src="docs/linoroute-membership.svg" width="100" alt="LinoRoute 会员卡"></a></td>
-    <td width="78%"><a href="https://shop.linoroute.com/"><strong>AI 会员代充 ↗</strong></a><br>开通或续费 ChatGPT、Claude、Gemini 会员，在官网或 App 使用。暂不支持在中国大陆购买或使用。</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://linoroute.com/"><img src="docs/linoroute-gateway.svg" width="100" alt="LinoRoute API 网关"></a></td>
-    <td><a href="https://linoroute.com/"><strong>AI API 中转站 ↗</strong></a><br>通过一个接口调用 GPT、Claude、Gemini 等模型。按用量付费，无需订阅 AI 会员。</td>
-  </tr>
-</table>
+---
 
 <p align="center">
   <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库 ↗</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a>

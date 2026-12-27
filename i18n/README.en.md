@@ -9,8 +9,8 @@
 </p>
 
 <p align="center">
-  <strong>SVG Picker · Online icon library and Agent Skill</strong><br>
-  Copy or download SVGs in your browser. Use an AI assistant to batch export PNGs, favicons, React components and logo grids.
+  <strong>6,711 SVG icons &nbsp;·&nbsp; No sign-in &nbsp;·&nbsp; No installation</strong><br>
+  Copy SVGs in your browser or ask an AI assistant to create PNGs, favicons, React components and logo grids in batches.
 </p>
 
 <p align="center">
@@ -28,11 +28,38 @@
   <a href="#prompts">Prompts</a> &nbsp;·&nbsp; <a href="#command-line">CLI</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>
 
+## Sponsors
+
+<table>
+  <tr>
+    <td align="center" valign="top" width="50%">
+      <a href="https://shop.linoroute.com/"><img src="../.github/readme/linoroute-membership.svg" width="520" alt="LinoRoute · AI subscriptions"></a>
+      <h3>AI subscriptions</h3>
+      Start or renew ChatGPT, Claude, or Gemini plans for use on the official site or app.<br>
+      <sub>Unavailable for purchase or use in mainland China.</sub>
+    </td>
+    <td align="center" valign="top" width="50%">
+      <a href="https://linoroute.com/"><img src="../.github/readme/linoroute-gateway.svg" width="520" alt="LinoRoute · AI API gateway"></a>
+      <h3>AI API gateway</h3>
+      Call GPT, Claude, Gemini, and other models through one API. Pay for what you use.<br>
+      <sub>No separate AI subscription required.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center"><a href="https://shop.linoroute.com/"><img src="../.github/readme/plans-en.svg" width="132" alt="View plans ↗"></a></td>
+    <td align="center"><a href="https://linoroute.com/"><img src="../.github/readme/api-en.svg" width="132" alt="Explore the API ↗"></a></td>
+  </tr>
+</table>
+
+<p align="center"><sub>The author of SVG Picker operates both LinoRoute services.</sub></p>
+
 ## Online library
 
-**6,711 SVGs** with no sign-in or installation required. Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd>/</kbd> to search, select multiple icons, or click a name for a larger preview and its source.
+Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd>/</kbd> to search, select multiple icons, or click a name for a larger preview and its source.
 
-<a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
+<p align="center">
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
+</p>
 
 [![Search, preview, copy, and download icons in SVG Picker](../.github/readme/preview-en.png)](https://taorobotics.github.io/svg-picker/?lang=en)
 
@@ -388,20 +415,7 @@ After changing interface text or adding Chinese brand names, obtain the font ver
 
 </details>
 
-## Sponsors
-
-Both LinoRoute services are operated by the author of SVG Picker.
-
-<table>
-  <tr>
-    <td align="center" width="22%"><a href="https://shop.linoroute.com/"><img src="../docs/linoroute-membership.svg" width="100" alt="LinoRoute membership card"></a></td>
-    <td width="78%"><a href="https://shop.linoroute.com/"><strong>AI subscription top-ups ↗</strong></a><br>Start or renew a ChatGPT, Claude, or Gemini subscription for use on the official website or app. Purchase and use are currently unavailable in mainland China.</td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://linoroute.com/"><img src="../docs/linoroute-gateway.svg" width="100" alt="LinoRoute API gateway"></a></td>
-    <td><a href="https://linoroute.com/"><strong>AI API gateway ↗</strong></a><br>Access GPT, Claude, Gemini, and other models through one API. Pay for usage without a separate AI subscription.</td>
-  </tr>
-</table>
+---
 
 <p align="center">
   <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library ↗</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>

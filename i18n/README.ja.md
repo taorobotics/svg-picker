@@ -81,14 +81,11 @@
 GitHub に接続でき、スキル用フォルダへの書き込みとコマンドの実行ができる AI エージェント（Codex、Claude Code など）に、以下の一文を送ってください。
 
 ```text
-次のリポジトリから skills/svg-picker と
-依存パッケージをインストールし、
-「微信支付」をオフラインで検索して
-動作を確認してください。
+SVG Picker をインストールして設定してください。
 https://github.com/taorobotics/svg-picker
 ```
 
-**動作確認**　検索結果に「微信支付」（`wechatpay`）が表示されたら、新しいチャットで SVG Picker をお試しください。
+インストール後は新しいチャットで SVG Picker を使えます。
 
 SVG の検索とダウンロードだけなら[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)をインストールなしで使えます。
 

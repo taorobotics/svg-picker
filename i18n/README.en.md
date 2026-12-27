@@ -81,13 +81,11 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 Send this prompt to an AI agent such as Codex or Claude Code that can access GitHub, write to its skills folder, and run commands.
 
 ```text
-Install skills/svg-picker from this repo,
-set up its dependencies, and verify it
-with an offline search for 微信支付.
+Install and set up the SVG Picker skill.
 https://github.com/taorobotics/svg-picker
 ```
 
-**Check the result**　Look for 微信支付 (`wechatpay`) in the results, then start a new chat to use SVG Picker.
+Start a new chat to use SVG Picker after installation.
 
 Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
 

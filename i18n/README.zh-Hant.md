@@ -81,12 +81,11 @@
 把下面這句話傳給 Codex、Claude Code 等 AI Agent。它需要能連網、執行指令並寫入技能資料夾。
 
 ```text
-請從這個專案安裝 skills/svg-picker，
-裝好相依套件並離線搜尋「微信支付」驗證安裝。
+請幫我安裝並設定好 SVG Picker 技能。
 https://github.com/taorobotics/svg-picker
 ```
 
-**驗證安裝**　找到「微信支付」（`wechatpay`）後，開啟新對話就能使用 SVG Picker。
+安裝完成後，開啟新對話即可使用 SVG Picker。
 
 只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)，無須安裝。
 

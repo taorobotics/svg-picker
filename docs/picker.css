@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("./fonts/noto-sans-sc.woff2") format("woff2");
+  src: url("./fonts/noto-sans-sc.woff2?v=2") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -633,7 +633,7 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .list .tool { width: 34px }
   .pager { margin: 20px 0; gap: 2px }
   .pager button { font-size: 12px; padding-inline: 4px; min-width: 30px; height: 35px }
-  .pager [aria-label="上一页"], .pager [aria-label="下一页"] { min-width: 43px }
+  .pager .page-step { min-width: 43px }
   .pager [aria-current] { min-width: 33px }
   .promos { gap: 12px; margin-top: 24px }
   .offer { padding: 18px; gap: 6px; border-radius: 16px }
@@ -693,4 +693,224 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   *, *::before, *::after { animation: none !important; transition: none !important; transform-origin: center }
   button:not(:disabled):active, a:active, .art:hover img { transform: none }
   .offer:hover img { transform: translateY(-50%) }
+}
+
+/* Language switcher */
+h1 b { font-weight: inherit }
+.language { position: relative; z-index: 9; margin-right: 5px }
+#language {
+  height: 36px;
+  padding: 0 10px;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 13px;
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  color: var(--ink);
+}
+#language span .ico { width: 14px; height: 14px; transition: transform .15s var(--ease) }
+#language[aria-expanded="true"] { background: var(--highlight); border-color: var(--accent) }
+#language[aria-expanded="true"] span .ico { transform: rotate(180deg) }
+#languages {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 164px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--paper);
+  box-shadow: 0 12px 38px #17151121, var(--shadow);
+  animation: appear .15s var(--ease);
+}
+#languages button { display: flex; width: 100%; height: 40px; padding: 0 12px; justify-content: space-between; font-weight: 550 }
+#languages .ico { visibility: hidden; stroke-width: 2.6; width: 16px; height: 16px }
+#languages [aria-pressed="true"] { background: var(--highlight); font-weight: 700 }
+#languages [aria-pressed="true"] .ico { visibility: visible; color: var(--focus) }
+#languages button:focus-visible { outline-offset: -2px }
+@media (hover:hover) and (pointer:fine) {
+  #language:hover, #languages button:not([aria-pressed="true"]):hover { background: var(--soft) }
+}
+:lang(ja) body { font-family: Manrope, "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", "Noto Sans SC", sans-serif }
+:lang(zh-TW) body { font-family: Manrope, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans SC", sans-serif }
+html:lang(en) h1 { font-size: 56px; line-height: 1.2; font-weight: 800 }
+html:lang(en) h1 span { font-size: 1em; margin-right: .055em }
+html:lang(ja) h1 { font-size: 42px }
+html:is(:lang(en),:lang(ja)) .offer { padding-right: 35% }
+html:is(:lang(en),:lang(ja)) .offer p { line-height: 1.55 }
+#find { text-overflow: ellipsis }
+@media (max-width: 1420px) {
+  nav { gap: 20px }
+  .navtabs { gap: 18px }
+  .services { gap: 7px }
+  .services a { padding-inline: 10px }
+  .actions .sep { margin-inline: 5px }
+  html:is(:lang(en),:lang(ja)) .filters-wrap { gap: 5px }
+  html:is(:lang(en),:lang(ja)) #filters button { padding-inline: 9px }
+  html:is(:lang(en),:lang(ja)) .modes { gap: 10px }
+}
+@media (max-width: 1260px) {
+  .services a span { display: none }
+  .language { margin-right: 0 }
+  #languageName, #language span[data-icon] { display: none }
+  #language { width: 36px; padding: 0; border: 0; color: var(--sub) }
+  #language > .ico { width: 20px; height: 20px }
+  #language[aria-expanded="true"] { color: var(--ink) }
+  html:is(:lang(en),:lang(ja)) #filters button:not(.on) b { display: none }
+}
+@media (max-width: 1130px) {
+  html:is(:lang(en),:lang(ja)) .services a > .ico { display: none }
+  .actions .sep { display: none }
+  .actions .primary { margin-left: 5px }
+  #languages { right: -16px }
+  html:lang(en) h1 { font-size: 48px }
+  html:lang(ja) h1 { font-size: 38px }
+}
+@media (min-width: 881px) and (max-width: 1030px) {
+  nav { gap: 12px }
+  .services a { font-size: 12px; padding-inline: 9px }
+  .services > span { font-size: 11px }
+  .actions .primary { padding-inline: 10px; font-size: 12px }
+  .actions .primary .ico { display: none }
+  .actions, .navtabs button { gap: 2px }
+  .navtabs { gap: 12px }
+  .navtabs button { font-size: 13px }
+  .brand { font-size: 20px; gap: 7px }
+  .brand img { width: 32px; height: 32px }
+  .actions .tool, #language { width: 32px }
+  .actions .tool .ico, #language > .ico { width: 18px; height: 18px }
+  html:is(:lang(en),:lang(ja)) .bar { flex-wrap: wrap }
+  html:is(:lang(en),:lang(ja)) .modes { gap: 7px }
+  html:is(:lang(en),:lang(ja)) #filters button { font-size: 13px; padding-inline: 8px }
+  html:is(:lang(en),:lang(ja)) .modes .sep { display: none }
+  html:is(:lang(en),:lang(ja)) .services > span { margin: 0 }
+}
+@media (max-width: 880px) {
+  nav { column-gap: 22px; row-gap: 10px }
+  .services a span, html:is(:lang(en),:lang(ja)) .services a > .ico { display: block }
+  #language { width: 33px }
+  #language > .ico { width: 18px; height: 18px }
+  html:lang(en) h1 { font-size: 44px }
+  html:lang(ja) h1 { font-size: 35px }
+  html:is(:lang(en),:lang(ja)) #filters button:not(.on) b { display: block }
+  html:is(:lang(en),:lang(ja)) .popular { gap: 10px }
+  html:is(:lang(en),:lang(ja)) .offer { padding-right: 36% }
+}
+@media (max-width: 760px) {
+  html:is(:lang(en),:lang(ja)) #filters button:not(.on) b { display: none }
+  html:is(:lang(en),:lang(ja)) .popular button:last-child { display: none }
+  nav { column-gap: 12px }
+  .actions .primary .ico { display: none }
+  .navtabs { gap: 12px }
+  html:is(:lang(en),:lang(ja)) .navtabs button { font-size: 13px }
+  html:is(:lang(en),:lang(ja)) .actions .primary { font-size: 12px; padding-inline: 9px }
+  html:lang(ja) h1 { font-size: 32px }
+}
+@media (max-width: 640px) {
+  #all { display: none }
+  .navtabs { margin-left: auto }
+  .actions { margin-left: 0 }
+}
+@media (max-width: 600px) {
+  nav { column-gap: 8px }
+  #language { height: 34px; width: 30px }
+  #languages { right: -32px }
+  #language:focus-visible { outline-offset: 0 }
+  html:lang(en) h1 { font-size: 36px }
+  html:lang(ja) h1 { font-size: 26px }
+  html:is(:lang(en),:lang(ja)) .popular button:nth-last-child(2) { display: none }
+  html:is(:lang(en),:lang(ja)) .popular { font-size: 12px; gap: 10px }
+  html:is(:lang(en),:lang(ja)) #filters button { font-size: 12px; padding-inline: 6px }
+  html:is(:lang(en),:lang(ja)) .modes { gap: 7px }
+  html:is(:lang(en),:lang(ja)) #provider { width: 101px }
+  html:is(:lang(en),:lang(ja)) .modes .sep { display: none }
+  html:is(:lang(en),:lang(ja)) .offer { padding: 18px }
+  html:is(:lang(en),:lang(ja)) .offer h2 { font-size: 18px }
+  html:is(:lang(en),:lang(ja)) .offer img { top: 52%; width: 29% }
+  .source { flex-wrap: wrap }
+  .foot .flex { column-gap: 12px }
+  html:is(:lang(en),:lang(ja)) .foot .ico { display: none }
+  html:is(:lang(en),:lang(ja)) .services { gap: 6px }
+  html:is(:lang(en),:lang(ja)) .services a span { display: none }
+  html:is(:lang(en),:lang(ja)) .services a { padding: 0 9px; font-size: 11.5px }
+  html:is(:lang(en),:lang(ja)) .services > span { font-size: 11px }
+  html:is(:lang(en),:lang(ja)) #thumbs { display: none }
+  html:is(:lang(en),:lang(ja)) .modal-actions { flex-wrap: wrap }
+}
+@media (max-width: 472px) {
+  nav { column-gap: 5px }
+  .actions { gap: 0 }
+  .actions .primary, html:is(:lang(en),:lang(ja)) .actions .primary {
+    width: 34px; height: 34px; padding: 0; margin-left: 4px; font-size: 0;
+  }
+  .actions .primary { gap: 0 }
+  .actions .primary .ico { width: 17px; height: 17px; display: block }
+  .brand { font-size: 18px }
+  .navtabs button { gap: 4px; font-size: 12px }
+  html:is(:lang(en),:lang(ja)) .navtabs button { font-size: 12px }
+  #languages { right: -45px; top: calc(100% + 5px) }
+  html:is(:lang(en),:lang(ja)) .services a > .ico { display: none }
+  html:is(:lang(en),:lang(ja)) .modes { font-size: 11px; gap: 6px }
+  html:is(:lang(en),:lang(ja)) #bg { padding-left: 25px }
+  html:is(:lang(en),:lang(ja)) #dot { width: 12px; height: 12px }
+  html:is(:lang(en),:lang(ja)) .dock { gap: 10px; font-size: 12px }
+  html:is(:lang(en),:lang(ja)) .dock .primary { padding: 0 10px; gap: 6px }
+  html:is(:lang(en),:lang(ja)) #summary { font-size: 12px }
+  html:lang(ja) h1 { font-size: clamp(19px,5.5vw,25px) }
+  html:lang(en) h1 { font-size: clamp(28px,8vw,36px) }
+  html:is(:lang(en),:lang(ja)) .popular { gap: 10px }
+  html:is(:lang(en),:lang(ja)) .popular button:nth-last-child(3) { display: none }
+  html:is(:lang(en),:lang(ja)) .modes .tools button { width: 28px }
+  html:is(:lang(en),:lang(ja)) .foot .flex { gap: 10px }
+}
+@media (min-width: 367px) and (max-width: 472px) {
+  html:lang(zh) .actions .primary { width: auto; padding: 0 9px; font-size: 12px }
+  html:lang(zh) .actions .primary .ico { display: none }
+}
+@media (max-width: 394px) {
+  .brand { font-size: 17px; gap: 5px }
+  .brand img { width: 28px; height: 28px }
+  .actions .tool, #language { width: 28px }
+  html:lang(en) #provider { width: 100px }
+  html:lang(en) #dot { display: none }
+  html:lang(en) #bg { padding: 0 20px 0 7px }
+  html:lang(en) .swatch .ico { width: 12px; height: 12px }
+  html:lang(ja) #provider { width: 84px }
+  html:is(:lang(en),:lang(ja)) #filters button { font-size: 11.5px; padding-inline: 4px }
+  html:is(:lang(en),:lang(ja)) .services a { padding-inline: 7px }
+  html:is(:lang(en),:lang(ja)) .services { gap: 4px }
+  html:is(:lang(en),:lang(ja)) .modal-actions button { font-size: 12px; gap: 5px }
+  html:is(:lang(en),:lang(ja)) .modal-actions button .ico { width: 15px; height: 15px }
+  html:is(:lang(en),:lang(ja)) #thumbs { display: none }
+  html:is(:lang(en),:lang(ja)) .dock { gap: 8px; font-size: 12px }
+}
+@media (max-width: 365px) {
+  .brand { font-size: 16px }
+  .actions .tool, #language { width: 26px }
+  html:is(:lang(en),:lang(ja)) .brand { font-size: 15px }
+  html:lang(en) #picked { font-size: 11px; gap: 2px }
+  html:lang(en) #select { font-size: 10.5px }
+  html:lang(en) nav { column-gap: 4px }
+  html:lang(en) .actions .primary { width: 30px; margin-left: 1px }
+  html:lang(en) #bg { padding-inline: 5px 18px; font-size: 11px }
+  html:lang(en) .switch { font-size: 10.5px }
+  html:lang(en) .switch input { width: 26px }
+  html:lang(en) .switch input:checked::after { transform: translateX(9px) }
+  html:is(:lang(en),:lang(ja)) #language, html:is(:lang(en),:lang(ja)) .actions .tool { width: 25px }
+  html:is(:lang(en),:lang(ja)) .modes { gap: 5px }
+  html:is(:lang(en),:lang(ja)) .switch { gap: 4px }
+  html:is(:lang(en),:lang(ja)) .modes .tools button { width: 24px }
+  html:is(:lang(en),:lang(ja)) .services a { font-size: 11px }
+  html:is(:lang(en),:lang(ja)) .dock .primary .ico { display: none }
+  html:is(:lang(en),:lang(ja)) .modal-actions button .ico { display: none }
+  html:is(:lang(en),:lang(ja)) .dock { gap: 6px; padding-inline: 9px 6px }
+  html:is(:lang(en),:lang(ja)) .services > span { font-size: 10px }
+  html:is(:lang(en),:lang(ja)) .offer-brand { gap: 5px; font-size: 12px }
+  html:is(:lang(en),:lang(ja)) .offer img { width: 25% }
+  html:is(:lang(en),:lang(ja)) .offer p { max-width: 74% }
+  html:is(:lang(en),:lang(ja)) .offer h2 { font-size: 17px }
+}
+@media (prefers-reduced-motion: reduce) {
+ #languages { animation: none }
+ #language span .ico { transition: none }
 }

@@ -2,9 +2,11 @@
 
 const $=id=>document.getElementById(id);
 const enc=new TextEncoder(),dec=new TextDecoder(),pick=new Set(),ns="http://www.w3.org/2000/svg";
-const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",lobe:"Lobe Icons",cn:"国内精选",arc:"Arcticons",svg:"SVGLOGO",nv:"NVicons",pay:"Payment CN",local:"本地文件",all:"全部"};
-const variants={default:"",mono:"单色",light:"浅色版",dark:"深色版",wordmark:"字标",outline:"线框",silhouette:"剪影",original:"原图",color:"彩色"};
+const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",lobe:"Lobe Icons",arc:"Arcticons",svg:"SVGLOGO",nv:"NVicons",pay:"Payment CN"};
+const variantKeys={mono:"mono",light:"lightVariant",dark:"darkVariant",wordmark:"wordmark",outline:"outline",silhouette:"silhouette",original:"original",color:"color"};
+const variants={default:""};
 const shapes={
+ globe:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.5 5.5-5.5 14.5 0 20M12 2c5.5 5.5 5.5 14.5 0 20",
  credit:"M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
  code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
  out:"M6 18 18 6M7 6h11v11",
@@ -54,15 +56,17 @@ const localBrands=new Set("air-china china-eastern-airlines china-southern-airli
 const aiBrands=new Set(("openai claude gemini deepseek doubao yuanbao qwen jimeng hunyuan wenxin bailian spark stepfun modelscope siliconcloud qingyan codebuddy trae vidu longcat coze cursor windsurf openrouter n8n hugging-face model-context-protocol").split(" "));
 const localOrder=new Map("wechat alipay douyin xiaohongshu taobao jd-com tmall pinduoduo xianyu meituan ele-me dazhong-dianping bilibili sina-weibo qq wechatpay wechat-miniprogram gongzhonghao shipinghao wecom dingding feishu tencent-meeting kingsoft-wps-office baidu baidu-map autonavi didi-greater-china railway-12306 ctrip-travel qunar sf-express cainiao-wireless unionpay unionpay-app tencent-video iqiyi youku tencent-qq-music netease-cloud-music douban zhihu kuaishou deepseek doubao qwen kimi kling".split(" ").map((slug,i)=>[slug,i]));
 const filters={
- all:["全部",()=>true],
- brands:["品牌",r=>r.library!=="lucide"],
- cn:["国内品牌",r=>r.library==="cn"||domesticSources.has(r.library)||localBrands.has(r.slug)],
- ai:["AI",r=>aiBrands.has(r.slug)||r.keywords?.includes("AI")],
- lucide:["界面",r=>r.library==="lucide"]
+ all:["all",()=>true],
+ brands:["brands",r=>r.library!=="lucide"],
+ cn:["china",r=>r.library==="cn"||domesticSources.has(r.library)||localBrands.has(r.slug)],
+ ai:["ai",r=>aiBrands.has(r.slug)||r.keywords?.includes("AI")],
+ lucide:["ui",r=>r.library==="lucide"]
 };
 function indexItem(r){
  const keys=[r.title,r.slug,...(r.keywords||[])];
  if(localTitles[r.slug])keys.push(localTitles[r.slug]);
+ const aliases=r.library==="lucide"?interfaceAliases:brandNames;
+ if(Object.hasOwn(aliases,r.slug))keys.push(...aliases[r.slug]);
  if(r.slug==="openai")keys.push("ChatGPT","GPT");
  if(r.slug==="tiktok")keys.push("国际版抖音");
  if(filters.ai[1](r))keys.push("AI");
@@ -125,14 +129,14 @@ function message(label="",retry){
  const el=$("status");el.hidden=!label;el.textContent=label;
  el.classList.toggle("pending",!!label&&!retry&&catalogState!=="error"&&location.protocol!=="file:");
  if(retry){
-  const button=node("button","重新加载");
+  const button=node("button",t("retry"));
   button.onclick=retry;el.append(button);
  }
 }
 let catalogState="initial";
 async function loadCatalog(){
  catalogState="loading";
- message("正在加载完整图库…");
+ message(t("loadingCatalog"));
  try{
   const [data,notices]=await Promise.all([jsonFile("index.json?v=2"),jsonFile("notices.json?v=2")]);
   for(const key of domesticSources){
@@ -153,7 +157,8 @@ function paginate(){
  function add(n,text){
   const btn=node("button",text);
   btn.disabled=n<1||n>total;
-  btn.setAttribute("aria-label",text===String(n)?"第 "+n+" 页":text);
+  if(text!==String(n))btn.className="page-step";
+  btn.setAttribute("aria-label",text===String(n)?t("page",{n}):text);
   if(n===page)btn.setAttribute("aria-current","page");
   btn.onclick=()=>{
    if(n===page)return;
@@ -161,14 +166,14 @@ function paginate(){
   };
   el.append(btn);
  }
- add(page-1,"上一页");
+ add(page-1,t("previous"));
  const start=Math.min(Math.max(2,page-1),Math.max(2,total-3));
  add(1,"1");
  if(start>2)el.append(node("span","…"));
  for(let n=start;n<=Math.min(total-1,start+2);n++)add(n,String(n));
  if(total>start+3)el.append(node("span","…"));
  add(total,String(total));
- add(page+1,"下一页");
+ add(page+1,t("next"));
 }
 function resetPage(){page=1;render()}
 function filterResults(query){
@@ -195,14 +200,24 @@ function filterResults(query){
  for(const button of document.querySelectorAll(".popular button"))tab(button,query===norm(button.textContent));
  const total=icons.length.toLocaleString("en-US");
  const count=matches.length.toLocaleString("en-US");
- if(selectedOnly)$("summary").textContent="已选 "+pick.size+" 个 · 匹配 "+count+" 个";
- else if(query||current!=="all"||provider!=="all")$("summary").textContent="找到 "+count+" 个图标 · 全库 "+total+" 个";
- else $("summary").replaceChildren("收录 ",node("strong",total)," 个图标，支持一键复制与批量下载");
+ if(selectedOnly)$("summary").textContent=t("selectedSummary",{n:pick.size,count});
+ else if(query||current!=="all"||provider!=="all")$("summary").textContent=t("results",{count,total});
+ else{
+  const [before,after]=t("summary").split("{total}");
+  $("summary").replaceChildren(before,node("strong",total),after);
+ }
  paginate();
 }
 const raw=item=>Uint8Array.from(atob(item.uri.split(",")[1]),s=>s.charCodeAt(0));
 const metadata=ids=>JSON.stringify(ids.map(i=>{const {uri,keywords,backing,chunk,offset,exports:formats,...m}=icons[i];return {...m,exports:{svg:m.file}}}),null,2);
-const titleFor=r=>current==="cn"&&localTitles[r.slug]||r.title;
+function titleFor(r){
+ const local=current==="cn"&&localTitles[r.slug]||r.title;
+ if(language==="zh-CN"||r.library==="lucide"||!Object.hasOwn(brandNames,r.slug))return local;
+ if(current!=="cn"&&!/\p{Script=Han}/u.test(r.title)&&!(language==="zh-TW"&&localTitles[r.slug]))return local;
+ const [traditional,english,japanese]=brandNames[r.slug];
+ if(language==="zh-TW")return traditional;
+ return language==="ja"&&japanese?japanese:english;
+}
 const caption=r=>[names[r.library],variants[r.variant]??r.variant].filter(Boolean).join(" · ");
 function toast(msg){
  $("toast").textContent=msg;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2300);
@@ -218,13 +233,13 @@ function single(r){
  if(!license)return raw(r);
  return enc.encode(dec.decode(raw(r))+"\n<!-- @license\n"+license.replace(/-{2,}/g,s=>s.split("").join(" "))+"\n-->\n");
 }
-function download(i){save(icons[i].file,single(icons[i]),"image/svg+xml");toast("已下载 "+icons[i].file)}
+function download(i){save(icons[i].file,single(icons[i]),"image/svg+xml");toast(t("downloaded",{name:icons[i].file}))}
 async function copy(i){
  const content=dec.decode(single(icons[i]));
  try{
   await navigator.clipboard.writeText(content);
   if($("detail").open)$("detail").close();
-  toast("已复制 "+titleFor(icons[i])+" 的 SVG 代码");
+  toast(t("copied",{name:titleFor(icons[i])}));
  }catch{
   const area=$("manual").querySelector("textarea");area.value=content;$("manual").showModal();area.focus();area.select();
  }
@@ -235,7 +250,7 @@ function artImage(i){
 function adaptArt(art,i){
  const plate=$("smart").checked&&icons[i].backing?.[$("bg").value];
  art.classList.toggle("adapted",!!plate);art.style.setProperty("--backing",plate||"transparent");
- art.title=plate?"智能衬底已开启，下载时保留原图的透明区域":"";
+ art.title=plate?t("previewActive"):"";
 }
 function adapt(){
  const bg=$("bg").value;
@@ -248,7 +263,8 @@ function detail(i){
  const r=icons[i],art=node("div","","art flex");
  opened=i;$("detailName").textContent=titleFor(r);$("detailArt").className=$("bg").value;
  art.style.justifyContent="center";art.append(artImage(i));adaptArt(art,i);$("detailArt").replaceChildren(art);
- $("origin").textContent=[caption(r),r.license].filter(Boolean).join(" · ");
+ const license=/^(品牌标识|Douyin brand asset|See brand terms|brand-use)/.test(r.license)?t("brandTerms"):r.license;
+ $("origin").textContent=[caption(r),license].filter(Boolean).join(" · ");
  $("link").hidden=!/^https:\/\//.test(r.page||"");
  if(!$("link").hidden)$("link").href=r.page;
  $("detail").showModal();
@@ -256,12 +272,11 @@ function detail(i){
 function sync(){
  $("count").textContent=pick.size;$("count").classList.toggle("filled",!!pick.size);
  $("select").disabled=loading||!visible.length;
- $("select").textContent=visible.length&&visible.every(i=>pick.has(i))?"取消全选":"全选本页";
+ $("select").textContent=visible.length&&visible.every(i=>pick.has(i))?t("deselectPage"):t("selectPage");
  $("export").disabled=loading||!visible.length;
- $("export").lastChild.textContent="下载本页";
- $("export").title="下载当前显示的 "+visible.length+" 个 SVG";
+ $("export").title=t("exportHint",{n:visible.length});
  $("dock").hidden=!pick.size;
- $("chosen").textContent=selectedOnly?"返回图库":"已选 "+pick.size+" 个";
+ $("chosen").textContent=selectedOnly?t("back"):t("chosen",{n:pick.size});
  $("thumbs").replaceChildren(...[...pick].slice(0,4).map(i=>{
   const img=artImage(i);img.style.backgroundColor=icons[i].backing?.[""]||"white";return img;
  }));
@@ -285,14 +300,16 @@ async function render(){
  tab($("tiles"),!isList);tab($("rows"),isList);
  $("linoroute").hidden=!!query||selectedOnly||current!=="all"||provider!=="all";
  $("grid").replaceChildren();$("empty").hidden=!!visible.length||catalogState==="loading";
- $("emptyTitle").textContent=selectedOnly&&!pick.size?"还没有选中图标":"没有匹配的图标";
- $("showAll").textContent=selectedOnly?"返回图标库":"返回全部图标";
- $("emptyHint").textContent=selectedOnly&&!pick.size?"点击图标就能加入所选。":"试试其他关键词，或切换到全部来源。";
- if(catalogState==="error")message("暂时无法加载完整图库，当前仅提供精选图标。",loadCatalog);
+ $("emptyTitle").textContent=selectedOnly&&!pick.size?t("noSelection"):t("noMatches");
+ $("showAll").textContent=selectedOnly?t("back"):t("showAll");
+ $("emptyHint").textContent=selectedOnly&&!pick.size?t("pickHint"):t("searchHint");
+ if(catalogState==="error")message(t("catalogError"),loadCatalog);
  else if(catalogState==="ready")message();
+ else if(catalogState==="loading")message(t("loadingCatalog"));
+ else if(location.protocol==="file:")message(t("offline"));
  loading=visible.some(i=>!icons[i].uri);
  if(loading){
-  sync();message("正在载入图标…");
+  sync();message(t("loadingIcons"));
   // Keep the first rows usable even on a slow connection to the catalog.
   if(page===1&&!query&&!selectedOnly&&current==="all"&&provider==="all"){
    drawCards(visible.filter(i=>icons[i].uri));
@@ -300,7 +317,7 @@ async function render(){
   try{
    await Promise.all(visible.map(i=>hydrate(icons[i])));
   }catch{
-   if(version===revision)message("这页的图标加载失败，请检查网络。",render);
+   if(version===revision)message(t("pageError"),render);
    return;
   }
   if(version!==revision)return;
@@ -314,15 +331,15 @@ function drawCards(ids){
   const r=icons[i],article=node("article","","card"),art=node("button","","art"),tick=node("span","","tick");
   const meta=node("div","","meta"),name=node("button","","name"),links=node("div","","links");
   const label=titleFor(r);
-  article.dataset.id=i;art.setAttribute("aria-label","选择 "+label+" · "+names[r.library]);art.onclick=()=>toggle(i);
+  article.dataset.id=i;art.setAttribute("aria-label",t("selectIcon",{name:label})+" · "+names[r.library]);art.onclick=()=>toggle(i);
   tick.append(icon("check"));art.append(artImage(i),tick);
-  name.title="查看 "+label+" 的详情与来源";name.onclick=()=>detail(i);
+  name.title=t("details",{name:label});name.onclick=()=>detail(i);
   const source=node("small",names[r.library]);
   const variant=variants[r.variant]??r.variant;
   if(variant)source.append(node("span"," · "+variant));
   name.append(node("strong",label),source);
-  links.append(tool("copy","复制 "+label+" SVG 代码",()=>copy(i)),tool("download","下载 "+label+" SVG",()=>download(i)));
-  const inspect=tool("expand","放大 "+label,()=>detail(i));inspect.classList.add("inspect");
+  links.append(tool("copy",t("copyIcon",{name:label}),()=>copy(i)),tool("download",t("downloadIcon",{name:label}),()=>download(i)));
+  const inspect=tool("expand",t("inspect",{name:label}),()=>detail(i));inspect.classList.add("inspect");
   meta.append(name,links);article.append(art,meta,inspect);fragment.append(article);
  }
  $("grid").replaceChildren(fragment);adapt();sync();
@@ -347,15 +364,120 @@ function bundle(ids){
  if(!ids.length)return;
  const files=ids.map(i=>[icons[i].file,raw(icons[i])]);files.push(["sources.json",enc.encode(metadata(ids))]);
  for(const [key,notice] of Object.entries(credits))if(ids.some(i=>icons[i].attribution===key))files.push(["LICENSE-"+key+".txt",enc.encode(notice)]);
- save("selected-icons.zip",makeZip(files),"application/zip");toast("已打包 "+ids.length+" 个图标")
+ save("selected-icons.zip",makeZip(files),"application/zip");toast(t("packed",{n:ids.length}))
 }
 
+
+
+// Prefer explicit links from the README over the last language chosen on this device.
+const languageKey="svg-picker.language";
+const localeLinks=[
+ ["zh_CN","","安装"],
+ ["zh_TW","zh-Hant","安裝"],
+ ["en_US","en","installation"],
+ ["ja_JP","ja","インストール"]
+];
+function initialLanguage(){
+ const requested=new URLSearchParams(location.search).get("lang");
+ if(locales.includes(requested))return requested;
+ try{
+  const saved=localStorage.getItem(languageKey);
+  if(locales.includes(saved))return saved;
+ }catch{} // Storage can be unavailable for file previews or private browsing.
+ return locales[0];
+}
+let language=initialLanguage();
+function t(key,values={}){
+ const text=messages[key][locales.indexOf(language)];
+ return text.replace(/\{(\w+)\}/g,(_,k)=>values[k]??"{"+k+"}");
+}
+
+function updateThemeLabel(){
+ const dark=document.documentElement.classList.contains("night");
+ const title=t(dark?"lightMode":"darkMode");
+ $("night").replaceChildren(icon(dark?"sun":"moon"));
+ $("night").title=title;
+ $("night").setAttribute("aria-label",title);
+}
+function translatePage(){
+ document.documentElement.lang=language;
+ document.title=t("title");
+ const [ogLocale,readme,section]=localeLinks[locales.indexOf(language)];
+ const canonical="https://taorobotics.github.io/svg-picker/"+(language===locales[0]?"":"?lang="+language);
+ document.querySelector('link[rel="canonical"]').href=canonical;
+ document.querySelector('meta[name="description"]').content=t("description");
+ for(const [key,value] of Object.entries({locale:ogLocale,url:canonical,title:document.title,description:t("description"),"image:alt":t("imageAlt")})){
+  document.querySelector('meta[property="og:'+key+'"]').content=value;
+ }
+ const project="https://github.com/taorobotics/svg-picker";
+ $("guideLink").href=project+(readme?"/blob/main/i18n/README."+readme+".md":"")+"#"+section;
+ // Update text nodes in place so that service links, counters and SVG icons survive.
+ for(const el of document.querySelectorAll("[data-text]")){
+  const text=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);
+  text.nodeValue=t(el.dataset.text);
+ }
+ for(const el of document.querySelectorAll("[data-label]"))el.setAttribute("aria-label",t(el.dataset.label));
+ for(const el of document.querySelectorAll("[data-hint]"))el.title=t(el.dataset.hint);
+ $("find").placeholder=t("search");
+ updateThemeLabel();
+ names.cn=t("featured");
+ names.local=t("local");
+ names.all=t("all");
+ for(const option of $("provider").options)if(option.value!=="all")option.textContent=names[option.value];
+ for(const [key,id] of Object.entries(variantKeys))variants[key]=t(id);
+ for(const btn of $("filters").children)btn.firstChild.nodeValue=t(filters[btn.dataset.lib][0]);
+ for(const btn of languageButtons){
+  const active=btn.dataset.lang===language;
+  btn.setAttribute("aria-pressed",String(active));
+  if(active)$("languageName").textContent=btn.textContent;
+ }
+}
+const languageButtons=[...$("languages").querySelectorAll("button")];
+function setMenu(open,focus=false){
+ $("languages").hidden=!open;
+ $("language").setAttribute("aria-expanded",String(open));
+ if(focus){
+  const target=open?languageButtons.find(b=>b.dataset.lang===language):$("language");
+  target.focus({preventScroll:true});
+ }
+}
+for(const btn of languageButtons){
+ btn.append(icon("check"));
+ btn.onclick=()=>{
+  setMenu(false,true);
+  language=btn.dataset.lang;
+  try{localStorage.setItem(languageKey,language)}catch{}
+  if(location.protocol!=="file:"){
+   const url=new URL(location.href);
+   url.searchParams.set("lang",language);
+   history.replaceState(null,"",url);
+  }
+  clearTimeout(timer);
+  $("toast").hidden=true;
+  translatePage();
+  render();
+ };
+}
+$("language").onclick=()=>setMenu($("languages").hidden,true);
+const languageBox=$("language").parentElement;
+languageBox.onkeydown=e=>{
+ if(e.key==="Escape"&&!$("languages").hidden){e.preventDefault();setMenu(false,true);return}
+ if(!["ArrowDown","ArrowUp","Home","End"].includes(e.key))return;
+ e.preventDefault();
+ if($("languages").hidden){setMenu(true,true);return}
+ const i=languageButtons.indexOf(document.activeElement),n=languageButtons.length;
+ const next=e.key==="Home"?0:e.key==="End"?n-1:(i+(e.key==="ArrowUp"?-1:1)+n)%n;
+ languageButtons[next].focus();
+};
+// Some browsers move focus off a button on pointer down, before its click.
+document.addEventListener("focusin",e=>{if(!$("languages").hidden&&!languageBox.contains(e.target))setMenu(false)});
+document.addEventListener("pointerdown",e=>{if(!$("languages").hidden&&!languageBox.contains(e.target))setMenu(false)});
 
 for(const [k,[label]] of Object.entries(filters)){
- const btn=node("button",label);btn.dataset.lib=k;btn.append(node("b","0"));
+ const btn=node("button",t(label));btn.dataset.lib=k;btn.append(node("b","0"));
  btn.onclick=()=>{current=k;updateCategory();resetPage()};$("filters").append(btn);
 }
-for(const k of ["thesvg","lobe","cn","svg","arc","nv","pay","simple","lucide"])$("provider").add(new Option(names[k],k));
+for(const k of ["thesvg","lobe","cn","svg","arc","nv","pay","simple","lucide"])$("provider").add(new Option(names[k]||t("featured"),k));
 $("provider").onchange=()=>{provider=$("provider").value;resetPage()};
 function updateCategory(){
  if(location.protocol==="file:")return;
@@ -419,9 +541,7 @@ for(const d of document.querySelectorAll("dialog")){
 }
 $("night").onclick=$("theme").onclick=()=>{
  const night=document.documentElement.classList.toggle("night");
- $("night").replaceChildren(icon(night?"sun":"moon"));
- $("night").title=night?"切换浅色界面":"切换深色界面";
- $("night").setAttribute("aria-label",$("night").title);
+ updateThemeLabel();
  if(!customBackground)$("bg").value=night?"dark":"";
  adapt();
 };
@@ -430,8 +550,8 @@ document.addEventListener("keydown",e=>{
  if(e.key==="/"&&document.activeElement!==$("find")){e.preventDefault();$("find").focus()}
  if(e.key==="Escape"&&document.activeElement===$("find")){$("find").value="";$("find").blur();resetPage()}
 });
+translatePage();
 const requestedCategory=new URLSearchParams(location.search).get("category");
 if(Object.hasOwn(filters,requestedCategory))current=requestedCategory;
 render();
 if(location.protocol!=="file:")loadCatalog();
-else message("离线模式仅显示精选图标。打开在线图标库可搜索全部图标。");

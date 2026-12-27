@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/">
-    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · 線上圖示庫與 Codex 圖示工具箱">
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW">
+    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · 線上圖示庫與 Agent Skill">
   </a>
 </p>
 
 <p align="center">
-  <strong>SVG Picker · 線上圖示庫與 Codex 工具箱</strong><br>
-  線上複製或下載 SVG，用 Codex 批次產生 PNG、ICO、React 元件和 Logo 牆。
+  <strong>SVG Picker · 線上圖示庫與 Agent Skill</strong><br>
+  線上複製或下載 SVG，用 AI 助手批次產生 PNG、ICO、React 元件和 Logo 牆。
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><img src="../.github/readme/library-zh-Hant.svg" width="132" alt="開啟圖示庫"></a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><img src="../.github/readme/library-zh-Hant.svg" width="132" alt="開啟圖示庫"></a>
   &nbsp;
   <a href="#安裝"><img src="../.github/readme/install-zh-Hant.svg" width="132" alt="安裝 Skill"></a>
 </p>
@@ -25,26 +25,26 @@
 
 ## 線上圖示庫
 
-**6,711 個 SVG**，免登入、免安裝。網頁介面採用簡體中文。按 <kbd>/</kbd> 開始搜尋，點圖示即可複選，點名稱可查看大圖和來源。
+**6,711 個 SVG**，免登入、免安裝。支援繁體中文、簡體中文、英文和日文。按 <kbd>/</kbd> 開始搜尋，點圖示即可複選，點名稱可查看大圖和來源。
 
-<a href="https://taorobotics.github.io/svg-picker/?category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">中國品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+<a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=cn">中國品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 
-[![在 SVG Picker 搜尋、預覽、複製和下載圖示](../docs/preview.png)](https://taorobotics.github.io/svg-picker/)
+[![在 SVG Picker 搜尋、預覽、複製和下載圖示](../.github/readme/preview-zh-TW.png)](https://taorobotics.github.io/svg-picker/?lang=zh-TW)
 
 <details>
 <summary><strong>搜尋、跨頁下載與透明背景</strong></summary>
 
 - 試著搜尋「B站」「微信支付」「拼多多」「飞书」「工行」或「Cursor」，也能依類別和來源篩選。數量按 SVG 檔案計算，同一品牌可能有多個版本。中國大陸品牌及 AI 圖示也可能列在其他類別。
 - 點卡片上的複製按鈕即可取得程式碼。下載單張會取得 SVG，多張則會打包成 ZIP，內含來源清單和適用的授權文件。
-- 每頁最多顯示 48 個圖示。「下载本页」只下載目前這一頁，「下载所选」會包含跨頁勾選的圖示。點「已选」查看選取項目，點「返回图库」即可回到原本的篩選條件、關鍵字和頁碼。
-- 選擇格紋背景可檢查透明區域。智慧襯底（智能衬底）只影響預覽，切換介面主題時會保留手動設定的底色。標示「线框」或「剪影」的圖示由社群繪製。
+- 每頁最多顯示 48 個圖示。「下載本頁」只下載目前這一頁，「下載所選」會包含跨頁勾選的圖示。點「已選」查看選取項目，點「返回圖示庫」即可回到原本的篩選條件、關鍵字和頁碼。
+- 選擇格紋背景可檢查透明區域。「智慧襯底」只影響預覽，切換介面主題時會保留手動設定的底色。標示「線框」或「剪影」的圖示由社群繪製。
 - 完整圖示庫需連線使用。直接開啟儲存庫的 `docs/index.html` 只能瀏覽內嵌的 52 個範例。Skill 產生的 `preview.html` 則可離線瀏覽這次下載的圖示。
 
 </details>
 
 ## 安裝
 
-只需下載 SVG 時，直接使用[網頁版](https://taorobotics.github.io/svg-picker/)即可。需要轉換格式或批次處理專案檔案時，請將以下內容貼到 Codex。
+只需下載 SVG 時，直接使用[網頁版](https://taorobotics.github.io/svg-picker/?lang=zh-TW)即可。若要轉換格式或批次處理檔案，可將以下提示詞貼到 Codex 安裝。其他平台請展開下方指南。
 
 ```text
 請從以下專案安裝 skills/svg-picker
@@ -53,7 +53,25 @@ https://github.com/taorobotics/svg-picker
 ```
 
 <details>
-<summary><strong>手動安裝與執行環境</strong></summary>
+<summary><strong>在 Claude、Gemini、Antigravity、WorkBuddy 和豆包工作中使用</strong></summary>
+
+下載 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip)。請保留 `SKILL.md`、`scripts/` 和 `requirements.txt`，不要上傳整個儲存庫。
+
+| 平台 | 安裝與使用 |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | 將整個資料夾放入 `~/.claude/skills/svg-picker/`，輸入 `/svg-picker` 後接任務描述。 |
+| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | 啟用程式碼執行與檔案建立功能。在 **Plugins → Add → Upload plugin** 上傳原始 ZIP，保留最外層的 `svg-picker/` 資料夾。連網與 `pip` 受沙箱限制。 |
+| [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en) | 解壓縮後，在 **Skills → Create → Upload** 選取內含 `SKILL.md` 的 `svg-picker/` 資料夾。腳本無法連網，因此無法搜尋或下載新的線上圖示。 |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | 如需在本機執行，將完整資料夾放到專案的 `.agents/skills/svg-picker/`。 |
+| [騰訊 WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 開啟「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」，選取本機技能套件，再到「已安装」確認已啟用。 |
+| [豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh) | 在電腦版開啟「插件·技能 → 添加 → 上传技能」。先解壓縮，再將 `svg-picker/` 內的檔案和子目錄一起壓成 ZIP，讓 `SKILL.md` 位於[壓縮檔根目錄](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)。 |
+
+以上依各平台官方文件整理，尚未逐一實測。匯入後仍須確認執行環境能使用 Python 並安裝所需套件，線上取圖另需網路權限。`$svg-picker` 是 Codex 的呼叫方式，在其他平台可選取技能後直接描述任務。
+
+</details>
+
+<details>
+<summary><strong>手動安裝至 Codex 與執行環境</strong></summary>
 
 1. 下載並解壓縮 [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip)，或從原始碼取出 [skills/svg-picker](../skills/svg-picker) 資料夾。
 2. 將整個 `svg-picker` 資料夾放入 `~/.agents/skills/`。確認檔案路徑為 `~/.agents/skills/svg-picker/SKILL.md`，Windows 則為 `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`。若已安裝舊版，請在原位置更新，保留自訂別名，避免重複安裝。
@@ -293,7 +311,7 @@ export function CameraButton() {
 
 ## 來源與授權
 
-本專案的原創程式碼與說明文件採用 [MIT 授權](../LICENSE)。各品牌的標誌與素材另有使用規範。點圖示名稱可查看出處，也可以到[圖示庫](https://taorobotics.github.io/svg-picker/)頁尾下載來源清單。
+本專案的原創程式碼與說明文件採用 [MIT 授權](../LICENSE)。各品牌的標誌與素材另有使用規範。點圖示名稱可查看出處，也可以到[圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)頁尾下載來源清單。
 
 <details>
 <summary><strong>圖庫、字型與授權說明</strong></summary>
@@ -338,5 +356,5 @@ export function CameraButton() {
 </table>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>線上圖示庫 ↗</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫 ↗</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a>
 </p>

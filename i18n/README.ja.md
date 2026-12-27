@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/">
-    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · オンラインのアイコンライブラリと Codex 用 SVG ツールキット">
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja">
+    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · オンラインアイコンライブラリと Agent Skill">
   </a>
 </p>
 
 <p align="center">
-  <strong>SVG Picker · アイコンライブラリと Codex スキル</strong><br>
-  ブラウザで SVG をコピー。Codex で PNG、ファビコン、React コンポーネント、ロゴ一覧を一括作成。
+  <strong>SVG Picker · オンラインアイコンライブラリと Agent Skill</strong><br>
+  ブラウザで SVG をコピー、ダウンロード。AI アシスタントで PNG、ファビコン、React コンポーネント、ロゴ一覧を一括作成。
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
   &nbsp;
   <a href="#インストール"><img src="../.github/readme/install-ja.svg" width="132" alt="インストール"></a>
 </p>
@@ -25,26 +25,26 @@
 
 ## オンラインライブラリ
 
-**6,711 点の SVG** をログインやインストールなしで利用できます。画面は簡体字中国語です。<kbd>/</kbd> で検索を開始し、アイコンをクリックして複数選択できます。名前をクリックすると拡大表示と出典を確認できます。
+**6,711 点の SVG** をログインやインストールなしで利用できます。日本語、英語、中国語（簡体字・繁体字）に対応しています。<kbd>/</kbd> で検索を開始し、アイコンをクリックして複数選択できます。名前をクリックすると拡大表示と出典を確認できます。
 
-<a href="https://taorobotics.github.io/svg-picker/?category=brands">ブランド&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">中国&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+<a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=brands">ブランド&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=cn">中国&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 
-[![SVG Picker でアイコンを検索、プレビュー、コピー、ダウンロードする画面](../docs/preview.png)](https://taorobotics.github.io/svg-picker/)
+[![SVG Picker でアイコンを検索、プレビュー、コピー、ダウンロードする画面](../.github/readme/preview-ja.png)](https://taorobotics.github.io/svg-picker/?lang=ja)
 
 <details>
 <summary><strong>検索、複数ページからの一括ダウンロード、透過の確認</strong></summary>
 
 - 「B站」「微信支付」「拼多多」「飞书」「工行」「Cursor」などで検索し、カテゴリや提供元で絞り込めます。件数は SVG ファイル単位です。1 ブランドに複数のバリエーションがあり、中国ブランドや AI は他のカテゴリと重複します。
 - カードのコピーボタンで SVG コードを取得できます。1 点なら SVG、複数なら出典一覧と該当するライセンスファイルを含む ZIP をダウンロードできます。
-- 1 ページに最大 48 点を表示します。「下载本页」は現在のページのみ、「下载所选」はページをまたいで選んだアイコンが対象です。「已选」で選択内容を確認し、「返回图库」で元の検索条件とページに戻れます。
-- 市松模様の背景で透過部分を確認できます。「智能衬底」はプレビュー専用です。画面のテーマを切り替えても、手動で選んだ背景色は維持されます。「线框」（線画）と「剪影」（シルエット）はコミュニティ制作のアイコンです。
+- 1 ページに最大 48 点を表示します。「ページを保存」は現在のページのみ、「選択分を保存」はページをまたいで選んだアイコンが対象です。「選択中」で選択内容を確認し、「一覧に戻る」で元の検索条件とページに戻れます。
+- 市松模様の背景で透過部分を確認できます。「背景の自動調整」はプレビュー専用です。テーマを切り替えても、手動で選んだ背景色は維持されます。「アウトライン」と「シルエット」はコミュニティが制作したアイコンです。
 - 全件の検索にはオンライン版をご利用ください。リポジトリ内の `docs/index.html` を直接開くと、内蔵のサンプル 52 点を表示します。Skill が生成した `preview.html` では、今回ダウンロードしたアイコンをオフラインで閲覧できます。
 
 </details>
 
 ## インストール
 
-SVG をダウンロードするだけなら、[Web 版](https://taorobotics.github.io/svg-picker/)ですぐに使えます。形式の変換やプロジェクト内のファイルの一括処理には、次の文を Codex に送ってください。
+SVG をダウンロードするだけなら、[Web 版](https://taorobotics.github.io/svg-picker/?lang=ja)ですぐに使えます。形式を変換したり、ファイルを一括処理したりする場合は、次の文を Codex に送ってインストールしてください。他の環境で使う場合は、下のガイドを開いてください。
 
 ```text
 以下の skills/svg-picker を導入して。
@@ -54,7 +54,25 @@ requirements.txt のオプション依存関係も
 ```
 
 <details>
-<summary><strong>手動インストールと動作環境</strong></summary>
+<summary><strong>Claude、Gemini、Antigravity、WorkBuddy、豆包工作で使う</strong></summary>
+
+[svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) をダウンロードします。`SKILL.md`、`scripts/`、`requirements.txt` は一緒に保管してください。リポジトリ全体のアップロードは避けてください。
+
+| プラットフォーム | 設定と使い方 |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | フォルダ一式を `~/.claude/skills/svg-picker/` に配置し、`/svg-picker` に続けて依頼内容を入力します。 |
+| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | コード実行とファイル作成を有効にします。**Plugins → Add → Upload plugin** から、最上位に `svg-picker/` フォルダがある元の ZIP をアップロードします。ネットワークや `pip` の利用にはサンドボックスの制限が適用されます。 |
+| [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en) | ZIP を展開し、**Skills → Create → Upload** で `SKILL.md` を含む内側の `svg-picker/` フォルダを選びます。スクリプトはインターネットに接続できないため、オンラインで新しいアイコンを検索・取得できません。 |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | ローカルで実行するには、プロジェクト内の `.agents/skills/svg-picker/` にフォルダ一式を配置します。 |
+| [Tencent WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | 「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」でローカルのスキルパッケージを選び、「已安装」で有効になっていることを確認します。 |
+| [豆包工作](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh) | デスクトップ版で「插件·技能 → 添加 → 上传技能」を開きます。元の ZIP を展開し、`svg-picker/` の中身をサブフォルダごと圧縮し直します。`SKILL.md` が [ZIP のルート](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide) にあることを確認してください。 |
+
+各社の公式ドキュメントに基づく手順です。すべての環境で実機検証したわけではありません。導入後は Python の実行と必要なパッケージのインストールが可能かを確認してください。オンラインでの取得にはネットワークアクセスも必要です。`$svg-picker` は Codex 用の呼び出し方です。他の環境ではスキルを選んでから依頼内容を入力してください。
+
+</details>
+
+<details>
+<summary><strong>Codex への手動インストールと動作環境</strong></summary>
 
 1. [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) をダウンロードして展開するか、ソースから [skills/svg-picker](../skills/svg-picker) を取り出します。
 2. `svg-picker` フォルダごと `~/.agents/skills/` に配置します。`~/.agents/skills/svg-picker/SKILL.md`、Windows では `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md` があることを確認してください。旧版がある場合は、独自の別名設定を残し、同じ場所で更新すると重複を防げます。
@@ -248,7 +266,7 @@ Skill の中国ブランドカタログには 27 点の名称、バリエーシ�
 | `--background "#182032"` | 6 桁のカラーコードを背景に使い、明るさに合わせて選択。単体でも使用先の背景を指定できます。 |
 | `--theme original` | バリエーション、前景色、アイコンの下地を自動調整しません。プレビューでも下地の自動調整は既定でオフです。 |
 
-明示した `--variant` が優先されます。自動選択した版の取得に失敗すると、同じブランドの既定版を試し、`warning` を記録します。背景が暗いときは、TDesign と Lucide の色を変更できるアイコンを白にします。コントラストが不足する場合に下地を加えるのはロゴ一覧とプレビューだけです。単体のアイコンには下地を加えません。出典一覧の `display.backplate` は表示用の推奨色です。プレビューでは「智能衬底」をオフにして比較できます。市松模様の背景は常に実際の透過部分を示します。背景の変更はダウンロードファイルに影響しません。
+明示した `--variant` が優先されます。自動選択した版の取得に失敗すると、同じブランドの既定版を試し、`warning` を記録します。背景が暗いときは、TDesign と Lucide の色を変更できるアイコンを白にします。コントラストが不足する場合に下地を加えるのはロゴ一覧とプレビューだけです。単体のアイコンには下地を加えません。出典一覧の `display.backplate` は表示用の推奨色です。オフラインのプレビューでは背景の自動調整をオフにして比較できます。市松模様の背景は常に実際の透過部分を示します。背景の変更はダウンロードファイルに影響しません。
 
 依存パッケージを導入すると、resvg-py と Pillow で可視ピクセルをローカルでサンプリングします。未導入の場合は単純な塗りの色から推定するため、複雑なグラデーションやスタイル、半透明の縁はプレビューで確認してください。
 
@@ -294,7 +312,7 @@ ID を含むアイコンには [React 18 以降の useId](https://react.dev/refe
 
 ## 出典とライセンス
 
-本プロジェクト独自のコードとドキュメントは [MIT](../LICENSE) ライセンスで公開しています。各ブランドのロゴや素材には個別の利用条件があります。アイコン名をクリックして出典を確認するか、[ライブラリ](https://taorobotics.github.io/svg-picker/)のページ下部から出典一覧をダウンロードしてください。
+本プロジェクト独自のコードとドキュメントは [MIT](../LICENSE) ライセンスで公開しています。各ブランドのロゴや素材には個別の利用条件があります。アイコン名をクリックして出典を確認するか、[ライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)のページ下部から出典一覧をダウンロードしてください。
 
 <details>
 <summary><strong>アイコン、フォント、利用条件</strong></summary>
@@ -339,5 +357,5 @@ UI の文言を変更したり、中国ブランドを追加したりした場�
 </table>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>オンラインライブラリ ↗</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ ↗</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a>
 </p>

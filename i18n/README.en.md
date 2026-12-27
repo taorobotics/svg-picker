@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/">
-    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · Online icon library and Codex toolkit">
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en">
+    <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · Online icon library and Agent Skill">
   </a>
 </p>
 
 <p align="center">
-  <strong>SVG Picker · Icon library and Codex skill</strong><br>
-  Copy SVGs in your browser. Batch export PNGs, favicons, React components and logo grids with Codex.
+  <strong>SVG Picker · Online icon library and Agent Skill</strong><br>
+  Copy or download SVGs in your browser. Use an AI assistant to batch export PNGs, favicons, React components and logo grids.
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
   &nbsp;
   <a href="#installation"><img src="../.github/readme/install-en.svg" width="132" alt="Install skill"></a>
 </p>
@@ -25,26 +25,26 @@
 
 ## Online library
 
-**6,711 SVGs** with no sign-in or installation required. The interface is in Simplified Chinese. Press <kbd>/</kbd> to search, click icons to select them, or click a name to see a larger preview and the source.
+**6,711 SVGs** with no sign-in or installation required. Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd>/</kbd> to search, select multiple icons, or click a name for a larger preview and its source.
 
-<a href="https://taorobotics.github.io/svg-picker/?category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+<a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 
-[![Search, preview, copy, and download icons in SVG Picker](../docs/preview.png)](https://taorobotics.github.io/svg-picker/)
+[![Search, preview, copy, and download icons in SVG Picker](../.github/readme/preview-en.png)](https://taorobotics.github.io/svg-picker/?lang=en)
 
 <details>
 <summary><strong>Search, select across pages, and check transparency</strong></summary>
 
 - Try “B站”, “微信支付”, “拼多多”, “飞书”, “工行”, or “Cursor”. Filter by category or source. Counts include separate SVG files for different variants. Chinese brands and AI overlap with other categories.
 - Click the copy button on a card to get the SVG code. Downloading one icon gives you an SVG. Multiple icons come in a ZIP with a source manifest and applicable licenses.
-- Each page holds up to 48 icons. “下载本页” downloads the current page. “下载所选” downloads your selection across pages. Review it under “已选” and use “返回图库” to restore your filters, search, and page.
-- Choose the checkerboard to inspect transparent areas. Smart backgrounds only affect previews. Switching themes preserves your chosen background. The community contributed icons marked “线框” (outline) or “剪影” (silhouette).
+- Each page holds up to 48 icons. **Download page** saves the current page. **Download selected** includes icons you picked on other pages. Open **Selected** to review your picks. **Back to library** restores your filters, search, and page.
+- Choose the checkerboard to inspect transparent areas. **Auto contrast** affects previews only. Switching themes preserves your chosen background. Icons marked **Outline** or **Silhouette** are community contributions.
 - The full library is online. Opening `docs/index.html` directly shows 52 embedded samples. The skill generates a separate `preview.html` for offline browsing of your downloaded icons.
 
 </details>
 
 ## Installation
 
-For SVG downloads, use the [online library](https://taorobotics.github.io/svg-picker/). For conversions and batch processing, send this request to Codex.
+For SVG downloads, use the [online library](https://taorobotics.github.io/svg-picker/?lang=en). To convert formats or process local files in batches, send this installation request to Codex. For other platforms, expand the guide below.
 
 ```text
 Install skills/svg-picker from
@@ -54,7 +54,25 @@ listed in requirements.txt.
 ```
 
 <details>
-<summary><strong>Manual installation and requirements</strong></summary>
+<summary><strong>Use with Claude, Gemini, Antigravity, WorkBuddy, and Doubao Work</strong></summary>
+
+Download [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip). Keep `SKILL.md`, `scripts/`, and `requirements.txt` together. Avoid uploading the entire repository.
+
+| Platform | Setup and usage |
+| --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/skills) | Place the full skill folder at `~/.claude/skills/svg-picker/`. Type `/svg-picker` followed by your request. |
+| [Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude) | Enable code execution and file creation. Under **Plugins → Add → Upload plugin**, upload the original ZIP with its top-level `svg-picker/` folder. Network and `pip` access depend on the sandbox. |
+| [Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en) | Extract the ZIP. Under **Skills → Create → Upload**, select the inner `svg-picker/` folder containing `SKILL.md`. Scripts cannot access the internet, so they cannot search for or download new icons online. |
+| [Google Antigravity](https://antigravity.google/docs/skills/) | To run locally, place the full skill folder at `.agents/skills/svg-picker/` in your project. |
+| [Tencent WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market) | Open **专家·技能·连接器 → 技能 → 添加技能 → 上传技能**. Select the local skill package and confirm that it is enabled under **已安装**. |
+| [Doubao Work](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh) | In the desktop app, open **插件·技能 → 添加 → 上传技能**. Extract the original ZIP, then zip the contents of `svg-picker/`, including its subfolders, with `SKILL.md` at the [archive root](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide). |
+
+These steps follow official documentation. We haven’t tested each client. After import, check that the environment can run Python and install the required packages. Online downloads also require network access. `$svg-picker` is the Codex invocation. In other clients, select the skill and describe the task.
+
+</details>
+
+<details>
+<summary><strong>Manual installation in Codex and system requirements</strong></summary>
 
 1. Download and extract [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/latest/download/svg-picker-skill.zip) or copy [skills/svg-picker](../skills/svg-picker) from the repository.
 2. Place the entire `svg-picker` folder in `~/.agents/skills/`. Check for `~/.agents/skills/svg-picker/SKILL.md` or, on Windows, `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`. If upgrading, update the existing installation in place and keep your custom aliases.
@@ -333,7 +351,7 @@ Icons with IDs use [React 18+ useId](https://react.dev/reference/react/useId) to
 
 ## Sources and licenses
 
-The project's own code and documentation use the [MIT license](../LICENSE). Brand assets have separate terms. Click an icon name to check its source or download the full source manifest from the [library footer](https://taorobotics.github.io/svg-picker/).
+The project's own code and documentation use the [MIT license](../LICENSE). Brand assets have separate terms. Click an icon name to check its source or download the full source manifest from the [library footer](https://taorobotics.github.io/svg-picker/?lang=en).
 
 <details>
 <summary><strong>Icon libraries, fonts, and attribution</strong></summary>
@@ -378,5 +396,5 @@ Both LinoRoute services are operated by the author of SVG Picker.
 </table>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>Online library ↗</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>
+  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library ↗</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a>
 </p>

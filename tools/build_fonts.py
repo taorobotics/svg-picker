@@ -29,9 +29,7 @@ EXTRA = (
 
 def page_text():
     parts = [EXTRA]
-    for path in [DOCS / "index.html", DOCS / "picker.js", DOCS / "catalog/index.json"]:
-        if path.name == "picker.js" and not path.exists():
-            continue
+    for path in [DOCS / "index.html", *sorted(DOCS.glob("*.js")), DOCS / "catalog/index.json"]:
         text = unescape(path.read_text(encoding="utf-8"))
         # Embedded gallery records can use JSON-escaped Chinese names.
         parts.append(re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), text))

@@ -1,11 +1,13 @@
 "use strict";
 
 const $=id=>document.getElementById(id);
+const project="https://github.com/taorobotics/svg-picker";
 const enc=new TextEncoder(),dec=new TextDecoder(),pick=new Set(),ns="http://www.w3.org/2000/svg";
 const names={thesvg:"theSVG",lucide:"Lucide",simple:"Simple Icons",lobe:"Lobe Icons",arc:"Arcticons",svg:"SVGLOGO",nv:"NVicons",pay:"Payment CN"};
 const variantKeys={mono:"mono",light:"lightVariant",dark:"darkVariant",wordmark:"wordmark",outline:"outline",silhouette:"silhouette",original:"original",color:"color"};
 const variants={default:""};
 const shapes={
+ terminal:"m4 5 7 7-7 7m10-1h7",
  globe:"M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5.5 5.5-5.5 14.5 0 20M12 2c5.5 5.5 5.5 14.5 0 20",
  credit:"M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM2 10h20M6 15h4",
  code:"M7 7l-5 5 5 5M17 7l5 5-5 5M14 4l-4 16",
@@ -222,8 +224,8 @@ function titleFor(r){
  return language==="ja"&&japanese?japanese:english;
 }
 const caption=r=>[names[r.library],variants[r.variant]??r.variant].filter(Boolean).join(" · ");
-function toast(msg){
- $("toast").textContent=msg;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,2300);
+function toast(msg,duration=2300){
+ $("toast").textContent=msg;$("toast").hidden=false;clearTimeout(timer);timer=setTimeout(()=>$("toast").hidden=true,duration);
 }
 function save(name,bytes,type){
  const url=URL.createObjectURL(new Blob([bytes],{type})),a=node("a");
@@ -237,16 +239,41 @@ function single(r){
  return enc.encode(dec.decode(raw(r))+"\n<!-- @license\n"+license.replace(/-{2,}/g,s=>s.split("").join(" "))+"\n-->\n");
 }
 function download(i){save(icons[i].file,single(icons[i]),"image/svg+xml");toast(t("downloaded",{name:icons[i].file}))}
-async function copy(i){
- const content=dec.decode(single(icons[i]));
+async function copyText(content,title,description,label=title){
  try{
   await navigator.clipboard.writeText(content);
-  if($("detail").open)$("detail").close();
-  toast(t("copied",{name:titleFor(icons[i])}));
+  return true;
  }catch{
-  const area=$("manual").querySelector("textarea");area.value=content;$("manual").showModal();area.focus();area.select();
+  $("toast").hidden=true;
+  const dialog=$("manual"),area=dialog.querySelector("textarea");
+  $("manualTitle").textContent=t(title);
+  $("manualText").textContent=t(description);
+  area.setAttribute("aria-label",t(label));
+  area.value=content;
+  dialog.showModal();
+  area.focus();
+  area.select();
+  return false;
  }
 }
+async function copy(i){
+ if(!await copyText(dec.decode(single(icons[i])),"manualTitle","manualText","code"))return;
+ if($("detail").open)$("detail").close();
+ toast(t("copied",{name:titleFor(icons[i])}));
+}
+let installTimer;
+function resetInstall(){
+ clearTimeout(installTimer);
+ $("copyInstall").querySelector(".install-icon").replaceChildren(icon("copy"));
+}
+$("copyInstall").onclick=async()=>{
+ const content=t("installPrompt")+"\n"+project;
+ resetInstall();
+ if(!await copyText(content,"copyInstall","manualInstall"))return;
+ $("copyInstall").querySelector(".install-icon").replaceChildren(icon("check"));
+ installTimer=setTimeout(resetInstall,2500);
+ toast(t("installCopied"),4500);
+};
 function artImage(i){
  const img=node("img");img.src=icons[i].uri;img.alt=titleFor(icons[i]);img.loading="lazy";img.draggable=false;return img;
 }
@@ -412,7 +439,6 @@ function translatePage(){
  for(const [key,value] of Object.entries({locale:ogLocale,url:canonical,title:document.title,description:t("description"),"image:alt":t("imageAlt")})){
   document.querySelector('meta[property="og:'+key+'"]').content=value;
  }
- const project="https://github.com/taorobotics/svg-picker";
  $("guideLink").href=project+(readme?"/blob/main/i18n/README."+readme+".md":"")+"#"+section;
  // Update text nodes in place so that service links, counters and SVG icons survive.
  for(const el of document.querySelectorAll("[data-text]")){
@@ -456,6 +482,7 @@ for(const btn of languageButtons){
    history.replaceState(null,"",url);
   }
   clearTimeout(timer);
+  resetInstall();
   $("toast").hidden=true;
   translatePage();
   render();

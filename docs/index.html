@@ -35,10 +35,10 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=4">
-<script src="./languages.js?v=3" defer></script>
+<link rel="stylesheet" href="./picker.css?v=5">
+<script src="./languages.js?v=5" defer></script>
 <script src="./brand-names.js" defer></script>
-<script src="./picker.js?v=3" defer></script>
+<script src="./picker.js?v=5" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -85,6 +85,11 @@ SVG Picker</a>
    <span data-text="popular">热门搜索</span>
    <button data-text="wechat">微信</button><button>DeepSeek</button><button data-text="xiaohongshu">小红书</button><button>Cursor</button><button>GitHub</button><button>Figma</button>
   </div>
+  <button type="button" id="copyInstall" data-hint="installHint" title="复制后在 Codex 或 Claude Code 中发送">
+   <span class="skill-tag" data-icon="terminal">AI Skill</span>
+   <span data-text="copyInstall">复制安装提示词</span>
+   <span class="install-icon" data-icon="copy"></span>
+  </button>
  </div>
 </section>
 <div class="wrap">
@@ -151,7 +156,10 @@ SVG Picker</a>
 </dialog>
 <dialog id="manual" aria-labelledby="manualTitle">
 <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>
-<h2 id="manualTitle" data-text="manualTitle">复制 SVG 代码</h2><p data-text="manualText">浏览器限制了自动复制，请复制下方已选中的代码。</p><textarea readonly aria-label="SVG 代码" data-label="code" spellcheck="false"></textarea><button class="btn" id="close" data-text="done">完成</button>
+<h2 id="manualTitle"></h2>
+<p id="manualText"></p>
+<textarea readonly aria-describedby="manualText" spellcheck="false"></textarea>
+<button class="btn" id="close" data-text="done">完成</button>
 </dialog>
 <script>
 "use strict";

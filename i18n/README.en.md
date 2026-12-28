@@ -17,6 +17,8 @@
   <a href="https://taorobotics.github.io/svg-picker/?lang=en"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-en.svg" width="132" alt="Install skill"></a>
+  &nbsp;
+  <a href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker"><img src="../.github/readme/skillhub.svg" width="132" alt="View SVG Picker on Tencent SkillHub"></a>
 </p>
 
 <p align="center">
@@ -89,6 +91,12 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 ## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install-skill.svg" alt="Install SVG Picker Skill"></a>
 
 **Install through chat (recommended).** If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
+
+SVG Picker v2.2.0 is now available on **[Tencent SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)**. For WorkBuddy, select **安装到本地 Agent** (Install to local agent) on the listing and follow the prompts. You can also send the following prompt to your AI agent.
+
+```text
+Follow https://skillhub.cn/install/skillhub.md to install @user_38743366/taorobotics-svg-picker
+```
 
 Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
 

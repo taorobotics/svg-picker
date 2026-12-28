@@ -17,6 +17,8 @@
   <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><img src="../.github/readme/library-zh-Hant.svg" width="132" alt="開啟圖示庫"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-zh-Hant.svg" width="132" alt="安裝 Skill"></a>
+  &nbsp;
+  <a href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker"><img src="../.github/readme/skillhub.svg" width="132" alt="在騰訊 SkillHub 查看 SVG Picker"></a>
 </p>
 
 <p align="center">
@@ -89,6 +91,12 @@ https://github.com/taorobotics/svg-picker
 ## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install-skill.svg" alt="安裝 SVG Picker Skill"></a>
 
 **建議透過對話安裝。** 如果 AI 助手能存取 GitHub、執行指令並寫入技能資料夾，直接傳送[頁首的安裝提示詞](#install-prompt)即可。
+
+**[騰訊 SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)** 上的 SVG Picker v2.2.0 已通過審核。若使用 WorkBuddy，請在詳情頁點選「安装到本地 Agent」，依提示完成安裝。也可以將下列提示詞傳給 AI 助手。
+
+```text
+請依照 https://skillhub.cn/install/skillhub.md 安裝 @user_38743366/taorobotics-svg-picker。
+```
 
 只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)，無須安裝。
 

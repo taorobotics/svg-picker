@@ -17,6 +17,8 @@
   <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-ja.svg" width="132" alt="Skill を導入"></a>
+  &nbsp;
+  <a href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker"><img src="../.github/readme/skillhub.svg" width="132" alt="Tencent SkillHub で SVG Picker を開く"></a>
 </p>
 
 <p align="center">
@@ -89,6 +91,12 @@ https://github.com/taorobotics/svg-picker
 ## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install-skill.svg" alt="SVG Picker Skill の導入"></a>
 
 **チャットでの導入がおすすめです。** GitHub への接続、コマンド実行、スキル用フォルダへの書き込みができる AI エージェントに、[冒頭のインストール用プロンプト](#install-prompt)を送ってください。
+
+SVG Picker v2.2.0 を **[Tencent SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)** で公開しました。WorkBuddy をお使いの方は、詳細ページで「安装到本地 Agent」（ローカルのエージェントにインストール）を選び、画面の案内に従ってください。次のプロンプトを AI エージェントに送ってインストールすることもできます。
+
+```text
+https://skillhub.cn/install/skillhub.md に従って @user_38743366/taorobotics-svg-picker をインストールしてください。
+```
 
 SVG の検索とダウンロードだけなら[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)をインストールなしで使えます。
 

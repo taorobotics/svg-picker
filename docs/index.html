@@ -35,10 +35,11 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=6">
+<link rel="stylesheet" href="./picker.css?v=7">
 <script src="./languages.js?v=7" defer></script>
 <script src="./brand-names.js" defer></script>
-<script src="./picker.js?v=6" defer></script>
+<script src="./qrcodes/links.js" defer></script>
+<script src="./picker.js?v=7" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -148,6 +149,7 @@ SVG Picker</a>
  <p class="owner" data-text="owner">LinoRoute 服务由 SVG Picker 作者运营。</p>
 </aside>
 <section id="empty" hidden><span data-icon="search"></span><h2 id="emptyTitle"></h2><p id="emptyHint"></p><button class="btn" id="showAll">返回全部图标</button></section>
+<author-codes></author-codes>
 <footer class="foot flex"><span data-text="terms">使用前请核对图标来源、许可和品牌规范。</span>
 <div class="flex"><a href="https://github.com/taorobotics/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="branch">GitHub</a><button id="sources" data-icon="file" data-text="sources">来源清单</button><button id="help" data-icon="help" data-text="help">使用说明</button><button id="theme" data-icon="moon" data-text="theme">切换主题</button></div></footer>
 </div>

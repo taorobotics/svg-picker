@@ -454,6 +454,7 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 .offer:focus-visible { z-index: 1 }
 
 /* Credits and selection dock */
+author-codes { max-width: 1080px; --qr-accent: var(--focus); --qr-muted: var(--sub) }
 .foot { display: flex; flex-wrap: wrap; padding: 22px 0 30px; margin-top: 32px; justify-content: space-between; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px }
 .foot .flex { gap: 22px; color: var(--sub); flex-wrap: wrap }
 .foot button, .foot a { min-height: 36px; gap: 6px }

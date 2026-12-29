@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝&nbsp;Skill</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a>
+  <a href="#贊助商">贊&#8288;助&#8288;商</a> &emsp; <a href="#線上圖示庫">圖&#8288;示&#8288;庫</a> &emsp; <a href="#安裝">安&#8288;裝&nbsp;Skill</a> &emsp; <a href="#提示詞">提&#8288;示&#8288;詞</a> &emsp; <a href="#命令列用法">命&#8288;令&#8288;列</a> &emsp; <a href="#輸出結果與疑難排解">疑&#8288;難&#8288;排&#8288;解</a> &emsp; <a href="#來源與授權">授&#8288;權</a> &emsp; <a href="#contact">聯絡與關注</a> &emsp; <a href="#support">打賞支持</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -417,6 +417,38 @@ export function CameraButton() {
 更新介面文字或新增中文品牌後，可依[字型建置腳本](../tools/build_fonts.py)開頭的版本說明準備字型，執行 `python tools/build_fonts.py FONT_DIR` 重新產生網頁字型子集。若有缺字，瀏覽器會以系統字型補上。
 
 </details>
+
+## <a name="contact" href="#contact"><img src="../.github/readme/headings/zh-Hant/contact.svg" alt="聯絡與關注"></a>
+
+關注公眾號以取得專案更新。請優先加入主微信，無法加入時再用備用微信。
+
+<table>
+  <tr>
+    <th align="center" width="256">公眾號</th>
+    <th align="center" width="256">主微信</th>
+    <th align="center" width="256">備用微信</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-official.png"><img src="../docs/qrcodes/wechat-official.png" width="172" alt="公眾號"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat.jpg"><img src="../docs/qrcodes/wechat.jpg" width="214" alt="主微信"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-backup.jpg"><img src="../docs/qrcodes/wechat-backup.jpg" width="214" alt="備用微信"></a></td>
+  </tr>
+</table>
+
+## <a name="support" href="#support"><img src="../.github/readme/headings/zh-Hant/support.svg" alt="打賞支持"></a>
+
+以下兩個 QR 碼僅供自願打賞。謝謝你的支持。
+
+<table>
+  <tr>
+    <th align="center" width="384">微信打賞</th>
+    <th align="center" width="384">支付寶打賞</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-pay.png"><img src="../docs/qrcodes/wechat-pay.png" width="286" alt="微信打賞"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/alipay.jpg"><img src="../docs/qrcodes/alipay.jpg" width="262" alt="支付寶打賞"></a></td>
+  </tr>
+</table>
 
 ---
 

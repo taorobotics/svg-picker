@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装&nbsp;Skill</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a>
+  <a href="#赞助商">赞&#8288;助&#8288;商</a> &emsp; <a href="#在线图标库">图&#8288;标&#8288;库</a> &emsp; <a href="#安装">安&#8288;装&nbsp;Skill</a> &emsp; <a href="#提示词">提&#8288;示&#8288;词</a> &emsp; <a href="#命令行用法">命&#8288;令&#8288;行</a> &emsp; <a href="#结果和排错">排&#8288;错</a> &emsp; <a href="#来源及许可">许&#8288;可</a> &emsp; <a href="#contact">联系与关注</a> &emsp; <a href="#support">打赏支持</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -416,6 +416,38 @@ export function CameraButton() {
 更新界面文字或新增中文品牌后，可按 [字体构建脚本](tools/build_fonts.py) 开头的版本说明准备字体，运行 `python tools/build_fonts.py FONT_DIR` 重新生成网页字体子集。浏览器也会使用系统字体补齐缺字。
 
 </details>
+
+## <a name="contact" href="#contact"><img src=".github/readme/headings/zh/contact.svg" alt="联系与关注"></a>
+
+关注公众号获取项目更新。加好友请优先使用主微信，主微信无法添加时可用备用微信。
+
+<table>
+  <tr>
+    <th align="center" width="256">公众号</th>
+    <th align="center" width="256">主微信</th>
+    <th align="center" width="256">备用微信</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="docs/qrcodes/wechat-official.png"><img src="docs/qrcodes/wechat-official.png" width="172" alt="公众号"></a></td>
+    <td align="center" valign="middle"><a href="docs/qrcodes/wechat.jpg"><img src="docs/qrcodes/wechat.jpg" width="214" alt="主微信"></a></td>
+    <td align="center" valign="middle"><a href="docs/qrcodes/wechat-backup.jpg"><img src="docs/qrcodes/wechat-backup.jpg" width="214" alt="备用微信"></a></td>
+  </tr>
+</table>
+
+## <a name="support" href="#support"><img src=".github/readme/headings/zh/support.svg" alt="打赏支持"></a>
+
+以下两个二维码仅用于自愿打赏。感谢你的支持。
+
+<table>
+  <tr>
+    <th align="center" width="384">微信打赏</th>
+    <th align="center" width="384">支付宝打赏</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="docs/qrcodes/wechat-pay.png"><img src="docs/qrcodes/wechat-pay.png" width="286" alt="微信打赏"></a></td>
+    <td align="center" valign="middle"><a href="docs/qrcodes/alipay.jpg"><img src="docs/qrcodes/alipay.jpg" width="262" alt="支付宝打赏"></a></td>
+  </tr>
+</table>
 
 ---
 

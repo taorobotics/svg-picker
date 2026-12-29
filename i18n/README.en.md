@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install&nbsp;Skill</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a>
+  <a href="#sponsors">Sponsors</a> &emsp; <a href="#online-library">Library</a> &emsp; <a href="#installation">Install&nbsp;Skill</a> &emsp; <a href="#prompts">Prompts</a> &emsp; <a href="#command-line">CLI</a> &emsp; <a href="#output-and-troubleshooting">Help</a> &emsp; <a href="#sources-and-licenses">Licenses</a> &emsp; <a href="#contact">WeChat</a> &emsp; <a href="#support">Leave a tip</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -456,6 +456,38 @@ Install the dependencies in `skills/svg-picker/requirements.txt`. Run `python to
 After changing interface text or adding Chinese brand names, obtain the font versions listed at the top of the [font build script](../tools/build_fonts.py) and run `python tools/build_fonts.py FONT_DIR` to regenerate the subsets. System fonts supply any missing glyphs.
 
 </details>
+
+## <a name="contact" href="#contact"><img src="../.github/readme/headings/en/contact.svg" alt="WeChat"></a>
+
+Follow the official account for updates. To add me on WeChat, try the main account first and use the backup if needed.
+
+<table>
+  <tr>
+    <th align="center" width="256">Official</th>
+    <th align="center" width="256">Main</th>
+    <th align="center" width="256">Backup</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-official.png"><img src="../docs/qrcodes/wechat-official.png" width="172" alt="Official"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat.jpg"><img src="../docs/qrcodes/wechat.jpg" width="214" alt="Main"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-backup.jpg"><img src="../docs/qrcodes/wechat-backup.jpg" width="214" alt="Backup"></a></td>
+  </tr>
+</table>
+
+## <a name="support" href="#support"><img src="../.github/readme/headings/en/support.svg" alt="Leave a tip"></a>
+
+These two codes are for optional tips. Thank you for supporting the project.
+
+<table>
+  <tr>
+    <th align="center" width="384">WeChat Pay</th>
+    <th align="center" width="384">Alipay</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-pay.png"><img src="../docs/qrcodes/wechat-pay.png" width="286" alt="WeChat Pay"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/alipay.jpg"><img src="../docs/qrcodes/alipay.jpg" width="262" alt="Alipay"></a></td>
+  </tr>
+</table>
 
 ---
 

@@ -524,6 +524,7 @@ function updateThemeLabel(){
 }
 function translatePage(){
  document.documentElement.lang=language;
+ document.querySelector("author-codes").lang=language;
  document.title=t("title");
  const [ogLocale,readme,section,prompts]=localeLinks[locales.indexOf(language)];
  const canonical="https://taorobotics.github.io/svg-picker/"+(language===locales[0]?"":"?lang="+language);

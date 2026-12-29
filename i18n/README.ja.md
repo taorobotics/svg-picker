@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <a href="#スポンサー">ス&#8288;ポ&#8288;ン&#8288;サ&#8288;ー</a> &emsp; <a href="#オンラインライブラリ">ラ&#8288;イ&#8288;ブ&#8288;ラ&#8288;リ</a> &emsp; <a href="#インストール">Skill&nbsp;の&#8288;導&#8288;入</a> &emsp; <a href="#プロンプト集">プ&#8288;ロ&#8288;ン&#8288;プ&#8288;ト</a> &emsp; <a href="#コマンドライン">CLI</a> &emsp; <a href="#出力とトラブルシューティング">ヘ&#8288;ル&#8288;プ</a> &emsp; <a href="#出典とライセンス">ラ&#8288;イ&#8288;セ&#8288;ン&#8288;ス</a>
+  <a href="#スポンサー">ス&#8288;ポ&#8288;ン&#8288;サ&#8288;ー</a> &emsp; <a href="#オンラインライブラリ">ラ&#8288;イ&#8288;ブ&#8288;ラ&#8288;リ</a> &emsp; <a href="#インストール">Skill&nbsp;の&#8288;導&#8288;入</a> &emsp; <a href="#プロンプト集">プ&#8288;ロ&#8288;ン&#8288;プ&#8288;ト</a> &emsp; <a href="#コマンドライン">CLI</a> &emsp; <a href="#出力とトラブルシューティング">ヘ&#8288;ル&#8288;プ</a> &emsp; <a href="#出典とライセンス">ラ&#8288;イ&#8288;セ&#8288;ン&#8288;ス</a> &emsp; <a href="#contact">WeChat</a> &emsp; <a href="#support">開発を応援</a>
 </p>
 
 <a name="install-prompt"></a>
@@ -418,6 +418,38 @@ Web 版では中国語に [Noto Sans SC](https://github.com/google/fonts/tree/ma
 UI の文言を変更したり、中国ブランドを追加したりした場合は、[フォントのビルドスクリプト](../tools/build_fonts.py)冒頭のバージョン指定に従ってフォントを用意し、`python tools/build_fonts.py FONT_DIR` で Web フォントのサブセットを再生成できます。不足する文字にはブラウザがシステムフォントを使用します。
 
 </details>
+
+## <a name="contact" href="#contact"><img src="../.github/readme/headings/ja/contact.svg" alt="WeChat"></a>
+
+公式アカウントで更新情報をお届けします。友だち追加にはメインのアカウントを、追加できない場合は予備をお使いください。
+
+<table>
+  <tr>
+    <th align="center" width="256">公式</th>
+    <th align="center" width="256">メイン</th>
+    <th align="center" width="256">予備</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-official.png"><img src="../docs/qrcodes/wechat-official.png" width="172" alt="公式"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat.jpg"><img src="../docs/qrcodes/wechat.jpg" width="214" alt="メイン"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-backup.jpg"><img src="../docs/qrcodes/wechat-backup.jpg" width="214" alt="予備"></a></td>
+  </tr>
+</table>
+
+## <a name="support" href="#support"><img src="../.github/readme/headings/ja/support.svg" alt="開発を応援"></a>
+
+下の二つの QR コードは寄付専用です。ご支援ありがとうございます。
+
+<table>
+  <tr>
+    <th align="center" width="384">WeChat Pay</th>
+    <th align="center" width="384">Alipay</th>
+  </tr>
+  <tr>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/wechat-pay.png"><img src="../docs/qrcodes/wechat-pay.png" width="286" alt="WeChat Pay"></a></td>
+    <td align="center" valign="middle"><a href="../docs/qrcodes/alipay.jpg"><img src="../docs/qrcodes/alipay.jpg" width="262" alt="Alipay"></a></td>
+  </tr>
+</table>
 
 ---
 

@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en">
+  <a href="https://svg.quizwink.com/?lang=en">
     <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · Online icon library and Agent Skill">
   </a>
 </p>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
+  <a href="https://svg.quizwink.com/?lang=en"><img src="../.github/readme/library-en.svg" width="132" alt="Open library"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-en.svg" width="132" alt="Install skill"></a>
   &nbsp;
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>Live demo</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en"><code>https://taorobotics.github.io/svg-picker/</code></a>
+  <strong>Live demo</strong> &ensp; <a href="https://svg.quizwink.com/?lang=en"><code>https://svg.quizwink.com/</code></a>
 </p>
 
 <p align="center">
@@ -72,10 +72,10 @@ Start a new chat and try the [recommended prompts](#prompts) · [Other installat
 Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd>/</kbd> to search, select multiple icons, or click a name for a larger preview and its source.
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=en&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
+  <a href="https://svg.quizwink.com/?lang=en&amp;category=brands">Brands&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=en&amp;category=cn">China&nbsp;<strong>364</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=en&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=en&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 </p>
 
-[![Search, preview, copy, and download icons in SVG Picker](../.github/readme/preview-en.png)](https://taorobotics.github.io/svg-picker/?lang=en)
+[![Search, preview, copy, and download icons in SVG Picker](../.github/readme/preview-en.png)](https://svg.quizwink.com/?lang=en)
 
 <details>
 <summary><strong>Search, select across pages, and check transparency</strong></summary>
@@ -98,7 +98,7 @@ SVG Picker v2.2.0 is now available on **[Tencent SkillHub](https://skillhub.cn/s
 Follow https://skillhub.cn/install/skillhub.md to install @user_38743366/taorobotics-svg-picker
 ```
 
-Just need an SVG? Search and download from the [online library](https://taorobotics.github.io/svg-picker/?lang=en) without installing anything.
+Just need an SVG? Search and download from the [online library](https://svg.quizwink.com/?lang=en) without installing anything.
 
 <details>
 <summary><strong>Manual skill installation · ZIP downloads and instructions for 7 platforms</strong></summary>
@@ -426,7 +426,7 @@ Icons with IDs use [React 18+ useId](https://react.dev/reference/react/useId) to
 
 ## <a name="sources-and-licenses" href="#sources-and-licenses"><img src="../.github/readme/headings/en/licenses.svg" alt="Sources and licenses"></a>
 
-The project's own code and documentation use the [MIT license](../LICENSE). Brand assets have separate terms. Click an icon name to check its source or download the full source manifest from the [library footer](https://taorobotics.github.io/svg-picker/?lang=en).
+The project's own code and documentation use the [MIT license](../LICENSE). Brand assets have separate terms. Click an icon name to check its source or download the full source manifest from the [library footer](https://svg.quizwink.com/?lang=en).
 
 <details>
 <summary><strong>Icon libraries, fonts, and attribution</strong></summary>
@@ -492,5 +492,5 @@ These two codes are for optional tips. Thank you for supporting the project.
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=en"><strong>Online library</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="https://svg.quizwink.com/?lang=en"><strong>Online library</strong></a> &nbsp;·&nbsp; <a href="#installation">Install the skill</a> &nbsp;·&nbsp; <a href="#prompts">Copy prompts</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">Releases</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

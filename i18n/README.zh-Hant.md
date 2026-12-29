@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW">
+  <a href="https://svg.quizwink.com/?lang=zh-TW">
     <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · 線上圖示庫與 Agent Skill">
   </a>
 </p>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><img src="../.github/readme/library-zh-Hant.svg" width="132" alt="開啟圖示庫"></a>
+  <a href="https://svg.quizwink.com/?lang=zh-TW"><img src="../.github/readme/library-zh-Hant.svg" width="132" alt="開啟圖示庫"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-zh-Hant.svg" width="132" alt="安裝 Skill"></a>
   &nbsp;
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>線上體驗網址</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><code>https://taorobotics.github.io/svg-picker/</code></a>
+  <strong>線上體驗網址</strong> &ensp; <a href="https://svg.quizwink.com/?lang=zh-TW"><code>https://svg.quizwink.com/</code></a>
 </p>
 
 <p align="center">
@@ -72,10 +72,10 @@ https://github.com/taorobotics/svg-picker
 支援繁體中文、簡體中文、英文和日文。按 <kbd>/</kbd> 開始搜尋，點圖示即可複選，點名稱可查看大圖和來源。
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=cn">中國品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
+  <a href="https://svg.quizwink.com/?lang=zh-TW&amp;category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=zh-TW&amp;category=cn">中國品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=zh-TW&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=zh-TW&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 </p>
 
-[![在 SVG Picker 搜尋、預覽、複製和下載圖示](../.github/readme/preview-zh-TW.png)](https://taorobotics.github.io/svg-picker/?lang=zh-TW)
+[![在 SVG Picker 搜尋、預覽、複製和下載圖示](../.github/readme/preview-zh-TW.png)](https://svg.quizwink.com/?lang=zh-TW)
 
 <details>
 <summary><strong>搜尋、跨頁下載與透明背景</strong></summary>
@@ -98,7 +98,7 @@ https://github.com/taorobotics/svg-picker
 請依照 https://skillhub.cn/install/skillhub.md 安裝 @user_38743366/taorobotics-svg-picker。
 ```
 
-只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)，無須安裝。
+只想搜尋或下載 SVG？直接開啟[線上圖示庫](https://svg.quizwink.com/?lang=zh-TW)，無須安裝。
 
 <details>
 <summary><strong>手動安裝 Skill · 7 個平台的 ZIP 下載與步驟</strong></summary>
@@ -387,7 +387,7 @@ export function CameraButton() {
 
 ## <a name="來源與授權" href="#來源與授權"><img src="../.github/readme/headings/zh-Hant/licenses.svg" alt="來源與授權"></a>
 
-本專案的原創程式碼與說明文件採用 [MIT 授權](../LICENSE)。各品牌的標誌與素材另有使用規範。點圖示名稱可查看出處，也可以到[圖示庫](https://taorobotics.github.io/svg-picker/?lang=zh-TW)頁尾下載來源清單。
+本專案的原創程式碼與說明文件採用 [MIT 授權](../LICENSE)。各品牌的標誌與素材另有使用規範。點圖示名稱可查看出處，也可以到[圖示庫](https://svg.quizwink.com/?lang=zh-TW)頁尾下載來源清單。
 
 <details>
 <summary><strong>圖庫、字型與授權說明</strong></summary>
@@ -453,5 +453,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=zh-TW"><strong>線上圖示庫</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本紀錄</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="https://svg.quizwink.com/?lang=zh-TW"><strong>線上圖示庫</strong></a> &nbsp;·&nbsp; <a href="#安裝">安裝 Skill</a> &nbsp;·&nbsp; <a href="#提示詞">複製提示詞</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本紀錄</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

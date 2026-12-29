@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja">
+  <a href="https://svg.quizwink.com/?lang=ja">
     <img src="../.github/readme/cover.svg" width="1200" alt="SVG Picker · オンラインアイコンライブラリと Agent Skill">
   </a>
 </p>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
+  <a href="https://svg.quizwink.com/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-ja.svg" width="132" alt="Skill を導入"></a>
   &nbsp;
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>オンライン体験</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><code>https://taorobotics.github.io/svg-picker/</code></a>
+  <strong>オンライン体験</strong> &ensp; <a href="https://svg.quizwink.com/?lang=ja"><code>https://svg.quizwink.com/</code></a>
 </p>
 
 <p align="center">
@@ -72,10 +72,10 @@ https://github.com/taorobotics/svg-picker
 ログインは不要です。日本語、英語、中国語（簡体字・繁体字）に対応しています。<kbd>/</kbd> で検索を開始し、アイコンをクリックして複数選択できます。名前をクリックすると拡大表示と出典を確認できます。
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=brands">ブランド&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=cn">中国&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?lang=ja&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
+  <a href="https://svg.quizwink.com/?lang=ja&amp;category=brands">ブランド&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=ja&amp;category=cn">中国&nbsp;<strong>364</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=ja&amp;category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://svg.quizwink.com/?lang=ja&amp;category=lucide">UI&nbsp;<strong>2,212</strong></a>
 </p>
 
-[![SVG Picker でアイコンを検索、プレビュー、コピー、ダウンロードする画面](../.github/readme/preview-ja.png)](https://taorobotics.github.io/svg-picker/?lang=ja)
+[![SVG Picker でアイコンを検索、プレビュー、コピー、ダウンロードする画面](../.github/readme/preview-ja.png)](https://svg.quizwink.com/?lang=ja)
 
 <details>
 <summary><strong>検索、複数ページからの一括ダウンロード、透過の確認</strong></summary>
@@ -98,7 +98,7 @@ SVG Picker v2.2.0 を **[Tencent SkillHub](https://skillhub.cn/skills/@user_3874
 https://skillhub.cn/install/skillhub.md に従って @user_38743366/taorobotics-svg-picker をインストールしてください。
 ```
 
-SVG の検索とダウンロードだけなら[オンラインライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)をインストールなしで使えます。
+SVG の検索とダウンロードだけなら[オンラインライブラリ](https://svg.quizwink.com/?lang=ja)をインストールなしで使えます。
 
 <details>
 <summary><strong>Skill を手動で導入 · 7 つの環境別の ZIP と手順</strong></summary>
@@ -388,7 +388,7 @@ ID を含むアイコンには [React 18 以降の useId](https://react.dev/refe
 
 ## <a name="出典とライセンス" href="#出典とライセンス"><img src="../.github/readme/headings/ja/licenses.svg" alt="出典とライセンス"></a>
 
-本プロジェクト独自のコードとドキュメントは [MIT](../LICENSE) ライセンスで公開しています。各ブランドのロゴや素材には個別の利用条件があります。アイコン名をクリックして出典を確認するか、[ライブラリ](https://taorobotics.github.io/svg-picker/?lang=ja)のページ下部から出典一覧をダウンロードしてください。
+本プロジェクト独自のコードとドキュメントは [MIT](../LICENSE) ライセンスで公開しています。各ブランドのロゴや素材には個別の利用条件があります。アイコン名をクリックして出典を確認するか、[ライブラリ](https://svg.quizwink.com/?lang=ja)のページ下部から出典一覧をダウンロードしてください。
 
 <details>
 <summary><strong>アイコン、フォント、利用条件</strong></summary>
@@ -454,5 +454,5 @@ UI の文言を変更したり、中国ブランドを追加したりした場�
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="https://svg.quizwink.com/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

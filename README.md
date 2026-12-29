@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/">
+  <a href="https://svg.quizwink.com/">
     <img src=".github/readme/cover.svg" width="1200" alt="SVG Picker · 在线图标库与 Agent Skill">
   </a>
 </p>
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><img src=".github/readme/library-zh.svg" width="132" alt="打开图标库"></a>
+  <a href="https://svg.quizwink.com/"><img src=".github/readme/library-zh.svg" width="132" alt="打开图标库"></a>
   &nbsp;
   <a href="#install-prompt"><img src=".github/readme/install-zh.svg" width="132" alt="安装 Skill"></a>
   &nbsp;
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <strong>在线体验地址</strong> &ensp; <a href="https://taorobotics.github.io/svg-picker/"><code>https://taorobotics.github.io/svg-picker/</code></a>
+  <strong>在线体验地址</strong> &ensp; <a href="https://svg.quizwink.com/"><code>https://svg.quizwink.com/</code></a>
 </p>
 
 <p align="center">
@@ -72,10 +72,10 @@ https://github.com/taorobotics/svg-picker
 支持简体中文、繁体中文、英语和日语。按 <kbd>/</kbd> 搜索，点图标多选，点名称查看大图和来源。
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/?category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=cn">国内品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://taorobotics.github.io/svg-picker/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
+  <a href="https://svg.quizwink.com/?category=brands">品牌&nbsp;<strong>4,499</strong></a> &ensp; <a href="https://svg.quizwink.com/?category=cn">国内品牌&nbsp;<strong>364</strong></a> &ensp; <a href="https://svg.quizwink.com/?category=ai">AI&nbsp;<strong>348</strong></a> &ensp; <a href="https://svg.quizwink.com/?category=lucide">UI&nbsp;<strong>2,212</strong></a>
 </p>
 
-[![在 SVG Picker 中搜索、预览、复制和下载图标](docs/preview.png)](https://taorobotics.github.io/svg-picker/)
+[![在 SVG Picker 中搜索、预览、复制和下载图标](docs/preview.png)](https://svg.quizwink.com/)
 
 <details>
 <summary><strong>搜索、跨页下载和透明背景</strong></summary>
@@ -98,7 +98,7 @@ https://github.com/taorobotics/svg-picker
 请根据 https://skillhub.cn/install/skillhub.md，安装 @user_38743366/taorobotics-svg-picker。
 ```
 
-只想搜索或下载 SVG？直接打开[在线图标库](https://taorobotics.github.io/svg-picker/)，无需安装。
+只想搜索或下载 SVG？直接打开[在线图标库](https://svg.quizwink.com/)，无需安装。
 
 <details>
 <summary><strong>手动安装 Skill · 7 个平台的 ZIP 下载与步骤</strong></summary>
@@ -386,7 +386,7 @@ export function CameraButton() {
 
 ## <a name="来源及许可" href="#来源及许可"><img src=".github/readme/headings/zh/licenses.svg" alt="来源及许可"></a>
 
-本项目的原创代码与说明采用 [MIT](LICENSE)。每个品牌的标志和素材有各自的使用要求。点图标名称查看出处，或在[图标库](https://taorobotics.github.io/svg-picker/)页尾下载来源清单。
+本项目的原创代码与说明采用 [MIT](LICENSE)。每个品牌的标志和素材有各自的使用要求。点图标名称查看出处，或在[图标库](https://svg.quizwink.com/)页尾下载来源清单。
 
 <details>
 <summary><strong>图库、字体与授权说明</strong></summary>
@@ -452,5 +452,5 @@ export function CameraButton() {
 ---
 
 <p align="center">
-  <a href="https://taorobotics.github.io/svg-picker/"><strong>在线图标库</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
+  <a href="https://svg.quizwink.com/"><strong>在线图标库</strong></a> &nbsp;·&nbsp; <a href="#安装">安装 Skill</a> &nbsp;·&nbsp; <a href="#提示词">复制提示词</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">版本记录</a> &nbsp;·&nbsp; <a href="LICENSE">MIT</a>
 </p>

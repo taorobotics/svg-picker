@@ -527,7 +527,7 @@ function translatePage(){
  document.querySelector("author-codes").lang=language;
  document.title=t("title");
  const [ogLocale,readme,section,prompts]=localeLinks[locales.indexOf(language)];
- const canonical="https://taorobotics.github.io/svg-picker/"+(language===locales[0]?"":"?lang="+language);
+ const canonical="https://svg.quizwink.com/"+(language===locales[0]?"":"?lang="+language);
  document.querySelector('link[rel="canonical"]').href=canonical;
  document.querySelector('meta[name="description"]').content=t("description");
  for(const [key,value] of Object.entries({locale:ogLocale,url:canonical,title:document.title,description:t("description"),"image:alt":t("imageAlt")})){

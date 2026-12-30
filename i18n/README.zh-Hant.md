@@ -31,15 +31,26 @@
 
 ## <a name="安裝" href="#安裝"><img src="../.github/readme/headings/zh-Hant/install-skill.svg" alt="安裝 SVG Picker Skill"></a>
 
-將第 01 段傳給能存取 GitHub、安裝 Skill 並執行 Python 的 AI 助理。已安裝可直接任選一項任務。
+在 01 選一個來源，將提示詞傳給能安裝 Skill 並執行 Python 的 AI 助理。若無法存取 GitHub，可選擇 SkillHub。
 
 **01　安裝 Skill**
+
+**GitHub**
 
 ```text
 請為目前的 AI 助理安裝 svg-picker Skill。
 https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker
 依照目前的環境選擇安裝方式，保留既有的本機修改。
 安裝後用一個範例驗證，告訴我結果。若無法完成，請說明原因。
+```
+
+**[SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)**
+
+```text
+請依照以下指南從 SkillHub 安裝 SVG Picker。
+https://skillhub.cn/install/skillhub.md
+@user_38743366/taorobotics-svg-picker
+只為目前的助理安裝此技能，保留本機修改和預設來源。請用一個範例驗證並回報結果。
 ```
 
 **02　打包品牌圖示**

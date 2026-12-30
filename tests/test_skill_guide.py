@@ -13,6 +13,7 @@ class Guide(HTMLParser):
         super().__init__()
         self.actions = []
         self.bodies = {}
+        self.sources = {}
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -25,6 +26,10 @@ class Guide(HTMLParser):
             self.prompt_before_copy = self.hero_prompt in self.bodies
         if values.get("id") == "skillSource":
             self.url = values["href"]
+        if values.get("id") == "skillHubSource":
+            self.hub_url = values["href"]
+        if tag == 'input' and values.get('name') in ('heroSource', 'dialogSource'):
+            self.sources.setdefault(values['name'], []).append((values["value"], "checked" in values))
 
 
 class SkillGuideTests(unittest.TestCase):
@@ -34,6 +39,10 @@ class SkillGuideTests(unittest.TestCase):
         self.assertEqual(guide.hero_prompt, "heroInstallText")
         self.assertTrue(guide.prompt_before_copy)
         self.assertEqual(guide.url, "https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker")
+        hub_id = "@user_38743366/taorobotics-svg-picker"
+        self.assertEqual(guide.hub_url, "https://skillhub.cn/skills/" + hub_id)
+        for group in ("heroSource", "dialogSource"):
+            self.assertEqual(guide.sources[group], [("github", True), ("skillhub", False)])
         self.assertEqual(guide.actions, ["installText", "kitText", "pngText", "jsxText"])
         self.assertEqual([guide.bodies[key] for key in guide.actions[1:]],
                          ["kitExample", "pngExample", "jsxExample"])
@@ -52,9 +61,15 @@ class SkillGuideTests(unittest.TestCase):
                 install = translations("installPrompt")[index].replace("{url}", guide.url)
                 self.assertEqual(len(install.splitlines()), 4)
                 self.assertEqual(install.splitlines()[1], guide.url)
+                hub = translations("hubPrompt")[index].replace("{id}", hub_id)
+                self.assertIn("https://skillhub.cn/install/skillhub.md", hub)
+                self.assertIn(hub_id, hub)
+                self.assertNotIn("github.com", hub.lower())
+                self.assertIn(guide.hub_url, section)
+                self.assertIn(translations("skillIntro")[index], section)
                 tasks = [translations(guide.bodies[key])[index] for key in guide.actions[1:]]
                 prompts = re.findall(r"``text\n(.*?)\n``", section, re.S)
-                self.assertEqual(prompts, [install, *tasks])
+                self.assertEqual(prompts, [install, hub, *tasks])
                 for label in ["installStep", "kitStep", "pngStep", "jsxStep"]:
                     self.assertIn("**" + translations(label)[index] + "**", section)
                 self.assertNotIn("$svg-picker", markdown)

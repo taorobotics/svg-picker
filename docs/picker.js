@@ -354,14 +354,32 @@ async function copy(i){
  if($("detail").open)$("detail").close();
  toast(t("copied",{name:titleFor(icons[i])}));
 }
-let installTimer;
+let installTimer,installSource="github";
+const installSources=document.querySelectorAll(".install-sources input");
+function renderInstallPrompt(){
+ const prompt=installSource==="skillhub"
+  ?t("hubPrompt",{id:$("skillHubSource").pathname.slice("/skills/".length)})
+  :t("installPrompt",{url:$("skillSource").href});
+ for(const radio of installSources)radio.checked=radio.value===installSource;
+ const [intro,...lines]=prompt.split("\n");
+ $("heroInstallText").replaceChildren(node("strong",intro),"\n"+lines.join("\n"));
+ $("installText").textContent=prompt;
+}
 function resetInstall(){
  clearTimeout(installTimer);
  $("copyInstall").querySelector(".install-icon").replaceChildren(icon("copy"));
+ $("skillDialog").querySelector('[data-copy="installText"]').replaceChildren(icon("copy"),t("skillCopy"));
 }
+for(const radio of installSources)radio.onchange=()=>{
+ installSource=radio.value;
+ $("toast").hidden=true;
+ resetInstall();
+ renderInstallPrompt();
+};
 $("copyInstall").onclick=async()=>{
  resetInstall();
- if(!await copyText($("heroInstallText").textContent,"copyInstall","manualInstall"))return;
+ const prompt=$("heroInstallText").textContent;
+ if(!await copyText(prompt,"copyInstall","manualInstall")||prompt!==$("heroInstallText").textContent)return;
  $("copyInstall").querySelector(".install-icon").replaceChildren(icon("check"));
  installTimer=setTimeout(resetInstall,2500);
  toast(t("installCopied"),4500);
@@ -371,8 +389,8 @@ $("openSkill").onclick=()=>skillDialog.showModal();
 for(const button of skillDialog.querySelectorAll("[data-copy]")){
  let timer;
  button.onclick=async()=>{
-  const key=button.dataset.copy;
-  if(!await copyText($(key).textContent,key==="installText"?"copyInstall":"copyExample","manualInstall"))return;
+  const key=button.dataset.copy, text=$(key).textContent;
+  if(!await copyText(text,key==="installText"?"copyInstall":"copyExample","manualInstall")||text!==$(key).textContent)return;
   clearTimeout(timer);
   button.replaceChildren(icon("check"),t("skillDone"));
   timer=setTimeout(()=>button.replaceChildren(icon("copy"),t("skillCopy")),2200);
@@ -554,10 +572,7 @@ function translatePage(){
  const repoPage=project+(readme?"/blob/main/i18n/README."+readme+".md":"");
  $("guideLink").href=repoPage+"#"+section;
  $("morePrompts").href=$("skillPrompts").href=repoPage+"#"+prompts;
- const installPrompt=t("installPrompt",{url:$("skillSource").href});
- const [intro,...lines]=installPrompt.split("\n");
- $("heroInstallText").replaceChildren(node("strong",intro),"\n"+lines.join("\n"));
- $("installText").textContent=installPrompt;
+ renderInstallPrompt();
  // Update text nodes in place so that service links, counters and SVG icons survive.
  for(const el of document.querySelectorAll("[data-text]")){
   const text=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);

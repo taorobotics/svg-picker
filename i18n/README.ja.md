@@ -31,15 +31,26 @@
 
 ## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install-skill.svg" alt="SVG Picker Skill の導入"></a>
 
-GitHub にアクセスでき、スキルの導入と Python の実行ができる AI アシスタントに 01 を送ってください。導入済みなら、以下のタスクを自由に選べます。
+01 で入手先を 1 つ選び、スキルの導入と Python の実行ができる AI アシスタントにプロンプトを送ってください。GitHub に接続しづらい場合は SkillHub を選べます。
 
 **01　スキルをインストール**
+
+**GitHub**
 
 ```text
 この AI アシスタントに svg-picker スキルをインストールしてください。
 https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker
 現在の環境に合う方法を選び、ローカルの変更は残してください。
 例を 1 つ実行して結果を教えてください。できない場合は理由を説明してください。
+```
+
+**[SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)**
+
+```text
+以下の手順で SkillHub から SVG Picker を導入してください。
+https://skillhub.cn/install/skillhub.md
+@user_38743366/taorobotics-svg-picker
+このアシスタントにこのスキルだけを導入し、ローカルの変更と既定の入手先を維持してください。例を 1 つ実行して結果を教えてください。
 ```
 
 **02　ロゴをまとめる**

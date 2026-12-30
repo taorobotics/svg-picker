@@ -31,15 +31,26 @@
 
 ## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install-skill.svg" alt="Install SVG Picker Skill"></a>
 
-Send prompt 01 to an AI assistant that can access GitHub, install skills and run Python. Already installed? Pick any task below.
+Choose one source in 01 and send its prompt to an AI assistant that can install skills and run Python. Use SkillHub if GitHub is hard to reach.
 
 **01　Install the skill**
+
+**GitHub**
 
 ```text
 Install the svg-picker Skill for this AI assistant.
 https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker
 Use the method that fits this environment and preserve local edits.
 Test it with one example. Report the result or explain what prevented setup.
+```
+
+**[SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)**
+
+```text
+Use this guide to install SVG Picker from SkillHub.
+https://skillhub.cn/install/skillhub.md
+@user_38743366/taorobotics-svg-picker
+Install only this skill for the current assistant. Keep local edits and the default source unchanged. Test one example and report the result.
 ```
 
 **02　Bundle brand icons**

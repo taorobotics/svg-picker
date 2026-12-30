@@ -35,11 +35,11 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=11">
-<script src="./languages.js?v=11" defer></script>
+<link rel="stylesheet" href="./picker.css?v=12">
+<script src="./languages.js?v=12" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
-<script src="./picker.js?v=11" defer></script>
+<script src="./picker.js?v=12" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -90,7 +90,12 @@ SVG Picker</a>
    <button data-text="wechat">微信</button><button>DeepSeek</button><button data-text="xiaohongshu">小红书</button><button>Cursor</button><button>GitHub</button><button>Figma</button>
   </div>
   <div class="install-actions">
-   <p id="heroInstallText"></p>
+   <div class="install-sources" role="radiogroup" aria-labelledby="heroSourceLabel">
+    <span id="heroSourceLabel" data-text="installSource">安装来源</span>
+    <label><input type="radio" name="heroSource" value="github" checked>GitHub</label>
+    <label><input type="radio" name="heroSource" value="skillhub"><span data-text="hubOption">SkillHub 国内</span></label>
+   </div>
+   <p id="heroInstallText" aria-live="polite"></p>
    <button type="button" id="openSkill" class="skill-tag" data-icon="terminal" data-text="skillGuide" aria-haspopup="dialog" aria-controls="skillDialog">更多提示词</button>
    <button type="button" id="copyInstall" aria-describedby="heroInstallText" data-hint="installHint" title="复制后在 AI 助手中发送">
     <span class="install-icon" data-icon="copy"></span>
@@ -184,12 +189,17 @@ SVG Picker</a>
 <dialog id="skillDialog" aria-labelledby="skillTitle">
  <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>
  <h2 id="skillTitle">SVG Picker Skill</h2>
- <p data-text="skillIntro">将第 01 段发给能访问 GitHub、安装 Skill 并运行 Python 的 AI 助手。已安装可直接任选一项任务。</p>
+ <p data-text="skillIntro">在 01 里任选一个来源，将提示词发给能安装 Skill 并运行 Python 的 AI 助手。访问 GitHub 不便时可选 SkillHub。</p>
  <section class="skill-step">
   <div><strong data-text="installStep">01　安装 Skill</strong>
-   <button data-copy="installText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
+   <button data-copy="installText" data-icon="copy" aria-live="polite" aria-describedby="installText" data-text="skillCopy">复制</button>
   </div>
-  <p id="installText"></p>
+  <div class="install-sources" role="radiogroup" aria-labelledby="dialogSourceLabel">
+   <span id="dialogSourceLabel" data-text="installSource">安装来源</span>
+   <label><input type="radio" name="dialogSource" value="github" checked>GitHub</label>
+   <label><input type="radio" name="dialogSource" value="skillhub"><span data-text="hubOption">SkillHub 国内</span></label>
+  </div>
+  <p id="installText" aria-live="polite"></p>
  </section>
  <section class="skill-step">
   <div><strong data-text="kitStep">02　打包品牌图标</strong>
@@ -212,6 +222,7 @@ SVG Picker</a>
  <p data-text="runSkill">基础功能需要 Python 3.9+，在线取图需要网络权限。PNG、ICO 导出需要 Python 3.10+ 和 resvg-py。原图中的实色背景会保留。</p>
  <a id="skillPrompts" href="https://github.com/taorobotics/svg-picker#提示词" target="_blank" rel="noopener noreferrer" data-text="morePrompts">查看全部提示词</a>
  <a id="skillSource" href="https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="branch">GitHub</a>
+ <a id="skillHubSource" href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker" target="_blank" rel="noopener noreferrer">SkillHub</a>
 </dialog>
 <dialog id="manual" aria-labelledby="manualTitle">
 <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>

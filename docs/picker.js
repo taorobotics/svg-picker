@@ -112,7 +112,7 @@ function buildCollections(){
     const img=artImage(i);img.alt="";sample.append(img);
    }).catch(()=>sample.remove());
   }
-  button.append(label,node("small",String(items.length)),logos,icon("next"));
+  button.append(label,logos,icon("next"));
   button.onclick=()=>chooseCollection(collection===key?"":key);
   tab(button,collection===key);
   fragment.append(button);

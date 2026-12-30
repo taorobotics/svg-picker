@@ -25,6 +25,12 @@
   --accent-ink: #1c190b;
   --highlight: #fff8de;
   --focus: #b67200;
+  --glass: linear-gradient(145deg, #ffffffdc, #ffffff99 58%, #ffffffbf);
+  --glass-line: #211d111f;
+  --glass-edge: inset 0 1px 0 #fff, inset 0 0 0 1px #ffffff80;
+  --glass-shadow: 0 18px 44px #241c091c, 0 3px 10px #241c090b;
+  --glass-tint: #ffcf2842;
+  --glass-hover: #2924130e;
   --radius: 16px;
   --ease: cubic-bezier(.2,.75,.25,1);
   --card-shadow: 0 1px 3px #1d1b1005;
@@ -42,6 +48,12 @@
   --stroke: #404042;
   --highlight: #413823;
   --focus: var(--accent);
+  --glass: linear-gradient(145deg, #333336ed, #202024bd 60%, #29292de6);
+  --glass-line: #ffffff24;
+  --glass-edge: inset 0 1px 0 #ffffff14;
+  --glass-shadow: 0 22px 55px #0006, 0 3px 10px #0002;
+  --glass-tint: #ffcf2829;
+  --glass-hover: #ffffff16;
   --card-shadow: 0 2px 4px #0002;
   --shadow: 0 6px 20px #0003;
 }
@@ -189,6 +201,10 @@ h1:lang(zh) span { margin-right: 0; letter-spacing: -.035em }
 h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--accent); z-index: -1 }
 #summary { margin: 15px 0 25px; color: var(--sub); font-size: 16px; font-weight: 450 }
 #summary strong { color: var(--ink); font-weight: 770 }
+.search, .install-actions, .glass-control, .glass-options, #language, #languages {
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  backdrop-filter: blur(16px) saturate(150%);
+}
 .search {
   margin: auto;
   width: var(--search-width);
@@ -197,13 +213,13 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
   align-items: center;
   gap: 14px;
   height: 64px;
-  border: 1px solid #e0ddd2;
-  background: var(--paper);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
   border-radius: 17px;
-  box-shadow: 0 10px 26px -8px #6551181c, 0 2px 5px #3522040a, 0 0 0 5px #ffffff78;
+  box-shadow: var(--glass-edge), 0 10px 26px -8px #6551181c, 0 2px 5px #3522040a, 0 0 0 5px #ffffff78;
   transition: box-shadow .2s var(--ease), border-color .2s;
 }
-.night .search { border-color: var(--stroke); box-shadow: 0 10px 30px #0003, 0 0 0 5px #ffffff08 }
+.night .search { box-shadow: var(--glass-edge), 0 10px 30px #0003, 0 0 0 5px #ffffff08 }
 .search:focus-within { border-color: #eab707; box-shadow: var(--shadow), 0 0 0 4px #ffcf283d }
 .search label { cursor: text; display: flex; height: 100%; align-items: center }
 .search label .ico { width: 23px; height: 23px; stroke-width: 2 }
@@ -228,9 +244,9 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
   align-items: center;
   justify-content: space-between;
   border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--paper);
-  box-shadow: var(--card-shadow);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  box-shadow: var(--glass-edge), var(--shadow);
   font-size: 13px;
   text-align: left;
 }
@@ -291,10 +307,68 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 #filters .on { color: var(--accent-ink); background: var(--accent); font-weight: 700 }
 #filters .on b { color: #57430b; font-weight: 720 }
 .provider, .swatch { position: relative; font-weight: 520; font-size: 13px }
-.bar select { height: 36px; appearance: none; border: 1px solid var(--stroke); border-radius: 10px; background: var(--paper); padding: 0 31px 0 12px }
-#provider.active { border-color: var(--accent); background: var(--highlight) }
-.bar select + span { position: absolute; right: 10px; pointer-events: none }
-.bar select + span .ico { width: 14px; height: 14px }
+.bar :is(select,.glass-control) { height: 36px; appearance: none; border: 1px solid var(--glass-line); border-radius: 24px; background: var(--glass); padding: 0 31px 0 12px }
+.bar select[inert] { visibility: hidden }
+.glass-control { position: absolute; inset: 0; width: 100%; justify-content: flex-start; box-shadow: var(--glass-edge), 0 2px 5px #18140208 }
+.glass-control span { overflow: hidden; text-overflow: ellipsis }
+.bar select + span, #dot { z-index: 1; pointer-events: none }
+.bar select + span { position: absolute; right: 10px }
+.bar select + span .ico { width: 14px; height: 14px; transition: transform .22s var(--ease) }
+.bar :has(> .glass-control[aria-expanded=true]) > span .ico { transform: rotate(180deg) }
+#provider.active ~ .glass-control, .bar .glass-control[aria-expanded=true] {
+  border-color: #eab707; background-color: var(--highlight); background-image: linear-gradient(155deg,#ffffff22,transparent);
+}
+.bar .glass-control[aria-expanded=true] { box-shadow: var(--glass-edge), 0 0 0 3px #ffcf2826 }
+.glass-control:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px }
+.glass-options, #languages {
+  position: absolute;
+  top: calc(100% + 10px);
+  padding: 6px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-line);
+  color: var(--ink);
+  background: var(--glass);
+  box-shadow: var(--glass-edge), var(--glass-shadow);
+  -webkit-backdrop-filter: blur(13px) saturate(160%);
+  backdrop-filter: blur(13px) saturate(160%);
+}
+.glass-options {
+  --shift: -9px;
+  --origin-x: 24%;
+  --origin-y: top;
+  z-index: 10; left: 0;
+  width: max(100%, 176px);
+  overflow: auto; overscroll-behavior: contain; scrollbar-width: thin;
+  font-size: 13px; user-select: none;
+  transform-origin: var(--origin-x) var(--origin-y);
+  transition: transform .24s var(--ease), opacity .16s, visibility 0s;
+}
+.swatch .glass-options { width: max(100%, 146px) }
+.swatch .glass-options, .glass-options.right { --origin-x: 76%; left: auto; right: 0 }
+@media (max-width: 880px) { .provider .glass-options { --origin-x: 76%; left: auto; right: 0 } }
+.glass-options.above { --origin-y: bottom; --shift: 9px; top: auto; bottom: calc(100% + 10px) }
+.glass-options[inert] {
+  visibility: hidden; pointer-events: none; opacity: 0;
+  transform: translateY(var(--shift)) scale(.95,.91);
+  transition: transform .18s var(--ease), opacity .14s, visibility 0s .18s;
+}
+.glass-options [role=option] {
+  display: flex; align-items: center; gap: 10px; height: 38px;
+  padding-inline: 12px; border-radius: 14px; cursor: pointer;
+  transition: background-color .14s;
+}
+.glass-options .ico { margin-left: auto; width: 16px; height: 16px; stroke-width: 2.6; visibility: hidden; color: var(--focus) }
+.glass-options [aria-selected=true] .ico { visibility: visible }
+.glass-options .highlighted:not([aria-selected=true]) { background: var(--glass-hover); box-shadow: inset 0 0 0 1px var(--glass-line) }
+.glass-options [aria-selected=true], #languages [aria-pressed=true] { background: var(--glass-tint); font-weight: 700 }
+.sample { flex: none; width: 17px; height: 17px; border-radius: 5px; background: #fff; box-shadow: inset 0 0 0 1px #82828870 }
+.sample.dark { background: #242427 }
+.sample.checker { background: repeating-conic-gradient(#c8c8cc 0 25%, #fff 0 50%) center/8px 8px }
+.sample.target { background: var(--target) }
+@media (pointer:coarse) { .glass-options [role=option] { height: 44px } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass-options, #languages { background: var(--paper) }
+}
 .modes { gap: 15px; font-size: 13px; color: var(--sub); font-weight: 520 }
 .modes .sep { margin: 0; height: 17px }
 .ghost { height: 36px }
@@ -322,7 +396,7 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 .switch input:checked { background: var(--accent) }
 .switch input:checked::after { transform: translateX(14px); background: #1c1b16 }
 .switch:has(:disabled) { cursor: default; color: var(--muted) }
-#bg { padding-left: 34px }
+.swatch :is(select,.glass-control) { padding-left: 34px }
 #dot { position: absolute; width: 15px; height: 15px; border-radius: 5px; border: 1px solid #b1b1b6; left: 11px; pointer-events: none }
 .tools { background: var(--soft); padding: 3px; border-radius: 10px }
 .tools button { height: 30px; width: 33px; color: var(--muted); border-radius: 8px }
@@ -580,7 +654,8 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   #copyInstall:hover { background: var(--accent); color: var(--accent-ink) }
   #copyInstall:hover .install-icon { color: inherit }
   .night #copyInstall:hover { background: #ffda56 }
-  .btn:hover, .bar select:hover { border-color: #dfb327; background: var(--highlight) }
+  .btn:hover, .bar .glass-control:hover { border-color: #dfb327; background: var(--highlight) }
+  .glass-options [role=option]:not([aria-selected=true]):hover { background: var(--glass-hover) }
   .primary:not(:disabled):hover { color: var(--accent-ink); background: var(--accent) }
   .dock .primary:hover { background: #ffda56 }
   #filters button:not(.on):hover, .pager button:not([aria-current]):not(:disabled):hover, .tool:hover { color: var(--ink); background: var(--soft) }
@@ -653,7 +728,7 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   #filters button { padding-inline: 9px }
   .modes { gap: 9px }
   .modes .sep { display: none }
-  .bar select { font-size: 12px }
+  .bar :is(select,.glass-control) { font-size: 12px }
   .foot { justify-content: center; flex-direction: column }
 }
 @media (max-width: 880px) {
@@ -742,10 +817,10 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   #filters button { height: 33px; font-size: 13px; gap: 4px; padding-inline: 9px; border-radius: 9px }
   #filters button b { display: none }
   .modes, .filters-wrap { gap: 10px }
-  .bar select { height: 33px; padding: 0 23px 0 9px; border-radius: 9px }
+  .bar :is(select,.glass-control) { height: 33px; padding: 0 23px 0 9px }
   .bar select + span { right: 7px }
   #provider { width: 86px }
-  #bg { padding-left: 29px }
+  .swatch :is(select,.glass-control) { padding-left: 29px }
   #dot { left: 8px; width: 14px; height: 14px }
   .modes { font-size: 12px }
   .tools { padding: 2px }
@@ -840,7 +915,9 @@ h1 b { font-weight: inherit }
   gap: 7px;
   font-weight: 600;
   font-size: 13px;
-  border: 1px solid var(--stroke);
+  border: 1px solid var(--glass-line);
+  background: var(--glass);
+  box-shadow: var(--glass-edge);
   border-radius: 18px;
   color: var(--ink);
 }
@@ -848,24 +925,16 @@ h1 b { font-weight: inherit }
 #language[aria-expanded="true"] { background: var(--highlight); border-color: var(--accent) }
 #language[aria-expanded="true"] span .ico { transform: rotate(180deg) }
 #languages {
-  position: absolute;
   right: 0;
-  top: calc(100% + 10px);
   width: 164px;
-  padding: 6px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--paper);
-  box-shadow: 0 12px 38px #17151121, var(--shadow);
-  animation: appear .15s var(--ease);
+  animation: appear .24s var(--ease);
 }
-#languages button { display: flex; width: 100%; height: 40px; padding: 0 12px; justify-content: space-between; font-weight: 550 }
+#languages button { display: flex; width: 100%; height: 40px; border-radius: 14px; padding: 0 12px; justify-content: space-between; font-weight: 550 }
 #languages .ico { visibility: hidden; stroke-width: 2.6; width: 16px; height: 16px }
-#languages [aria-pressed="true"] { background: var(--highlight); font-weight: 700 }
 #languages [aria-pressed="true"] .ico { visibility: visible; color: var(--focus) }
 #languages button:focus-visible { outline-offset: -2px }
 @media (hover:hover) and (pointer:fine) {
-  #language:hover, #languages button:not([aria-pressed="true"]):hover { background: var(--soft) }
+  #language:hover, #languages button:not([aria-pressed="true"]):hover { background: var(--glass-hover) }
 }
 :lang(ja) body { font-family: Manrope, "Hiragino Sans", "Yu Gothic UI", "Meiryo", "Noto Sans JP", "Noto Sans SC", sans-serif }
 :lang(zh-TW) body { font-family: Manrope, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", "Noto Sans SC", sans-serif }
@@ -981,7 +1050,7 @@ html:lang(ja) h1 { font-size: 42px }
 @media (max-width: 472px) {
   html:is(:lang(en),:lang(ja)) .services a > .ico { display: none }
   html:is(:lang(en),:lang(ja)) .modes { font-size: 11px; gap: 6px }
-  html:is(:lang(en),:lang(ja)) #bg { padding-left: 25px }
+  html:is(:lang(en),:lang(ja)) .swatch :is(select,.glass-control) { padding-left: 25px }
   html:is(:lang(en),:lang(ja)) #dot { width: 12px; height: 12px }
   html:is(:lang(en),:lang(ja)) .dock { gap: 10px; font-size: 12px }
   html:is(:lang(en),:lang(ja)) .dock .primary { padding: 0 10px; gap: 6px }
@@ -1006,7 +1075,7 @@ html:lang(ja) h1 { font-size: 42px }
 @media (max-width: 394px) {
   html:lang(en) #provider { width: 100px }
   html:lang(en) #dot { display: none }
-  html:lang(en) #bg { padding: 0 20px 0 7px }
+  html:lang(en) .swatch :is(select,.glass-control) { padding: 0 20px 0 7px }
   html:lang(en) .swatch .ico { width: 12px; height: 12px }
   html:lang(ja) #provider { width: 84px }
   html:is(:lang(en),:lang(ja)) #filters button { font-size: 11.5px; padding-inline: 4px }
@@ -1024,7 +1093,7 @@ html:lang(ja) h1 { font-size: 42px }
   html:lang(en) #select { font-size: 10.5px }
   html:lang(en) nav { column-gap: 4px }
   html:lang(en) .actions .primary { width: 30px; margin-left: 1px }
-  html:lang(en) #bg { padding-inline: 5px 18px; font-size: 11px }
+  html:lang(en) .swatch :is(select,.glass-control) { padding-inline: 5px 18px; font-size: 11px }
   html:lang(en) .switch { font-size: 10.5px }
   html:lang(en) .switch input { width: 26px }
   html:lang(en) .switch input:checked::after { transform: translateX(9px) }

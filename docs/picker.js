@@ -296,6 +296,7 @@ function filterResults(query){
  page=Math.min(page,Math.ceil(matches.length/PAGE_SIZE))||1;
  visible=matches.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
  $("provider").classList.toggle("active",provider!=="all");
+ syncProvider();
  for(const button of document.querySelectorAll(".popular button"))tab(button,query===norm(button.textContent));
  const total=icons.length.toLocaleString("en-US");
  const count=matches.length.toLocaleString("en-US");
@@ -416,6 +417,7 @@ function adaptArt(art,i){
 }
 function adapt(){
  const bg=$("bg").value;
+ syncBackground();
  $("grid").className="grid "+bg+(isList?" list":"");$("smart").disabled=bg==="checker";
  $("dot").className=bg==="checker"?"checkerboard":"";
  $("dot").style.backgroundColor=bg==="target"?background:bg==="dark"?"#242427":bg==="checker"?"":"#fff";
@@ -589,6 +591,7 @@ function translatePage(){
  names.local=t("local");
  names.all=t("all");
  for(const option of $("provider").options)if(option.value!=="all")option.textContent=names[option.value];
+ syncBackground();
  for(const [key,id] of Object.entries(variantKeys))variants[key]=t(id);
  for(const btn of $("filters").children)btn.firstChild.nodeValue=t(filters[btn.dataset.lib][0]);
  for(const btn of languageButtons){
@@ -690,6 +693,107 @@ $("find").oninput=()=>{expandPanel(null);collection="";resetPage()};$("reset").o
 $("close").onclick=()=>$("manual").close();
 $("smart").onchange=adapt;
 $("bg").onchange=()=>{customBackground=true;adapt()};
+
+// Keep the select as the value source and intrinsic width, including translated options.
+function glassSelect(select){
+ if(!("inert" in HTMLElement.prototype))return ()=>{};
+ const box=select.parentElement,button=node("button","","glass-control"),value=node("span");
+ const menu=node("div","","glass-options");
+ menu.id=select.id+"-options";
+ menu.setAttribute("role","listbox");
+ menu.inert=true;
+ button.type="button";
+ button.setAttribute("role","combobox");
+ button.setAttribute("aria-controls",menu.id);
+ button.setAttribute("aria-expanded","false");
+ button.dataset.label=menu.dataset.label=select.dataset.label;
+ button.append(value);
+ box.append(button,menu);
+ select.inert=true;
+ let active=-1,letters="",lastKey=0;
+ function position(){
+  const r=box.getBoundingClientRect(),below=innerHeight-r.bottom-20,above=r.top-20;
+  const up=below<menu.scrollHeight+2&&above>below;
+  menu.classList.toggle("above",up);
+  menu.classList.toggle("right",r.left+menu.offsetWidth>innerWidth-10);
+  menu.style.maxHeight=Math.max(60,up?above:below)+"px";
+ }
+ function highlight(i){
+  const row=menu.children[i];
+  if(!row)return;
+  menu.children[active]?.classList.remove("highlighted");
+  active=i;
+  row.classList.add("highlighted");
+  button.setAttribute("aria-activedescendant",row.id);
+  const top=row.offsetTop-6,bottom=row.offsetTop+row.offsetHeight+6;
+  if(top<menu.scrollTop)menu.scrollTop=top;
+  else if(bottom>menu.scrollTop+menu.clientHeight)menu.scrollTop=bottom-menu.clientHeight;
+ }
+ function close(){
+  menu.inert=true;
+  button.setAttribute("aria-expanded","false");
+  button.removeAttribute("aria-activedescendant");
+  removeEventListener("resize",position);
+  removeEventListener("scroll",position);
+  letters="";
+ }
+ function choose(i){
+  close();
+  button.focus({preventScroll:true});
+  if(i===select.selectedIndex)return;
+  select.selectedIndex=i;
+  select.dispatchEvent(new Event("change",{bubbles:true}));
+ }
+ function open(){
+  menu.replaceChildren();
+  for(const option of select.options){
+   const i=option.index,row=node("div",option.label);
+   row.id=menu.id+"-"+i;
+   row.setAttribute("role","option");
+   row.setAttribute("aria-selected",String(option.selected));
+   if(select.id==="bg")row.prepend(node("i","","sample "+option.value));
+   row.append(icon("check"));
+   row.onclick=()=>choose(i);
+   menu.append(row);
+  }
+  position();
+  menu.inert=false;
+  button.setAttribute("aria-expanded","true");
+  highlight(select.selectedIndex);
+  addEventListener("resize",position);
+  addEventListener("scroll",position,{passive:true});
+ }
+ button.onclick=()=>{button.focus({preventScroll:true});menu.inert?open():close()};
+ menu.onmousedown=e=>e.preventDefault();
+ button.onkeydown=e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+  const key=e.key;
+  if(key==="Tab"){close();return}
+  if(key==="Escape"){if(!menu.inert){e.preventDefault();close()}return}
+  if(key==="Enter"||key===" "){
+   e.preventDefault();
+   if(!e.repeat)menu.inert?open():choose(active);
+   return;
+  }
+  const last=select.length-1;
+  if(["Home","End","ArrowDown","ArrowUp"].includes(key)){
+   e.preventDefault();
+   if(menu.inert)open();
+   highlight(key==="Home"?0:key==="End"?last:Math.min(last,Math.max(0,active+(key==="ArrowUp"?-1:1))));
+  }else if(key.length===1&&key!=="/"){
+   const now=performance.now();
+   letters=(now-lastKey<650?letters:"")+key.toLowerCase();
+   lastKey=now;
+   const i=Array.from(select.options).findIndex(o=>o.label.toLowerCase().startsWith(letters));
+   if(i>=0){if(menu.inert)open();highlight(i)}
+  }
+ };
+ function outside(e){if(!menu.inert&&!box.contains(e.target))close()}
+ document.addEventListener("pointerdown",outside);
+ document.addEventListener("focusin",outside);
+ return ()=>{value.textContent=select.selectedOptions[0].label};
+}
+const syncProvider=glassSelect($("provider")),syncBackground=glassSelect($("bg"));
 $("select").onclick=()=>{
  const remove=visible.every(i=>pick.has(i));
  visible.forEach(i=>remove?pick.delete(i):pick.add(i));selectedOnly?render():sync();

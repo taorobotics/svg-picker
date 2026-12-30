@@ -35,11 +35,11 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=14">
+<link rel="stylesheet" href="./picker.css?v=15">
 <script src="./languages.js?v=12" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
-<script src="./picker.js?v=13" defer></script>
+<script src="./picker.js?v=14" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -129,12 +129,12 @@ SVG Picker</a>
 <div class="bar">
 <div class="filters-wrap">
 <div id="filters" role="group" aria-label="按类别筛选" data-label="categories"></div>
-<label class="provider"><select id="provider" aria-label="按来源筛选" data-label="sourceFilter"><option value="all" data-text="allSources">全部来源</option></select><span data-icon="down"></span></label>
+<div class="provider"><select id="provider" aria-label="按来源筛选" data-label="sourceFilter"><option value="all" data-text="allSources">全部来源</option></select><span data-icon="down"></span></div>
 </div>
 <div class="modes" role="group" aria-label="选择与显示" data-label="controls">
 <button id="select" class="ghost">全选本页</button><span class="sep"></span>
 <label class="switch" title="仅调整预览底色，下载文件不加底" data-hint="previewOnly"><input type="checkbox" id="smart"><span data-text="smart">智能衬底</span></label>
-<label class="swatch"><i id="dot"></i><select id="bg" aria-label="预览背景" data-label="background"><option value="" data-text="light">浅色</option><option value="dark" data-text="dark">深色</option><option value="checker" data-text="checker">网格</option></select><span data-icon="down"></span></label>
+<div class="swatch"><i id="dot"></i><select id="bg" aria-label="预览背景" data-label="background"><option value="" data-text="light">浅色</option><option value="dark" data-text="dark">深色</option><option value="checker" data-text="checker">网格</option></select><span data-icon="down"></span></div>
 <div class="tools" role="group" aria-label="视图" data-label="view"><button class="on" id="tiles" aria-label="网格视图" data-label="tiles" title="网格视图" data-hint="tiles" data-icon="grid"></button><button id="rows" aria-label="列表视图" data-label="rows" title="列表视图" data-hint="rows" data-icon="list"></button></div>
 </div>
 </div>

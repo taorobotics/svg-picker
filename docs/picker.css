@@ -161,6 +161,8 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
 .night .hero::after { opacity: .76 }
 .stage {
   --search-width: min(650px, 49%);
+  /* Keep the star clear of the search field even at the peak of its pulse. */
+  --art-edge: max(71.2%, calc(48.5% + var(--search-width) / 2));
   text-align: center;
   position: relative;
   margin-inline: auto;
@@ -168,7 +170,7 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
   max-width: 1640px;
 }
 .pen, .cursor {
-  width: min(28vw, 411px);
+  width: min(28vw, 411px, 100% - var(--art-edge));
   height: auto;
   position: absolute;
   z-index: -1;
@@ -177,8 +179,8 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
   user-select: none;
   pointer-events: none;
 }
-.pen { right: 71.2% }
-.cursor { left: 71.2% }
+.pen { right: var(--art-edge) }
+.cursor { left: var(--art-edge) }
 h1 { font-size: 50px; font-weight: 840; line-height: 1.15; letter-spacing: -.05em }
 h1 span { display: inline-block; position: relative; font-size: 1.17em; margin-right: .075em; font-weight: 800; letter-spacing: -.06em }
 /* Keep the Latin wordmark and the Chinese title on one baseline. */
@@ -671,8 +673,6 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .stage { --search-width: 58%; padding-block: 30px 20px }
   h1 { font-size: 42px }
   .search { height: 54px; padding: 0 14px 0 17px; gap: 10px; border-radius: 14px }
-  .pen { right: 76% }
-  .cursor { left: 76% }
   .popular { margin-top: 10px; font-size: 12px }
 }
 @media (max-width: 760px) {

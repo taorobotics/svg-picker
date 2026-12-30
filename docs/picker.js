@@ -227,6 +227,7 @@ function message(label="",retry){
   button.onclick=retry;el.append(button);
  }
 }
+const publishedTotal=$("summary").querySelector("strong").textContent;
 let catalogState="initial";
 async function loadCatalog(){
  catalogState="loading";
@@ -302,7 +303,9 @@ function filterResults(query){
  else if(collection||query||current!=="all"||provider!=="all")$("summary").textContent=t("results",{count,total});
  else{
   const [before,after]=t("summary").split("{total}");
-  $("summary").replaceChildren(before,node("strong",total),after);
+  // Keep the published count while the full catalog replaces the offline sample.
+  const pending=location.protocol!=="file:"&&(catalogState==="initial"||catalogState==="loading");
+  $("summary").replaceChildren(before,node("strong",pending?publishedTotal:total),after);
  }
  paginate();
 }

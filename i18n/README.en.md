@@ -31,16 +31,134 @@
 
 <a name="install-prompt"></a>
 
-### Add SVG Picker Skill to your AI agent
+## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install-skill.svg" alt="Install SVG Picker Skill"></a>
 
-Click the copy icon in the top right of the box below. Paste the prompt into Codex or Claude Code and send it.
+Send the prompts to an AI assistant that can access GitHub, install skills and run Python. If it can’t install the skill directly, expand the guide for your platform below.
+
+**01　Install the skill**
 
 ```text
-Install and set up SVG Picker Skill.
-https://github.com/taorobotics/svg-picker
+Install the svg-picker Skill from the link below using the method supported by this AI assistant. Install any required dependencies in an isolated environment and verify that the skill works. If a skill with the same name exists, let me know before overwriting it.
+https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker
 ```
 
-Start a new chat and try the [recommended prompts](#prompts) · [Other installation options](#installation)
+**02　Try the skill**
+
+```text
+Use SVG Picker Skill to find SVG logos for GitHub, Figma and Notion. Bundle them in a ZIP with a list of sources.
+```
+
+[More prompts](#prompts)　·　[Website guide](https://svg.quizwink.com/?lang=en#skill)
+
+### Install by platform
+
+These instructions follow the official guides. We haven’t tested every client. Scripts need Python, online downloads need network access, and PNG and ICO exports require the optional dependency below.
+
+<details>
+<summary><strong>Codex</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://developers.openai.com/codex/skills/)
+
+Unzip the standard package and copy the `svg-picker` folder into `~/.agents/skills/`. Try it in a new chat. In Codex CLI or the IDE extension, use `$svg-picker` to select the skill.
+
+On Windows, check that the file is at `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`.
+
+</details>
+
+<details>
+<summary><strong>Claude Code</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://code.claude.com/docs/en/skills)
+
+Unzip the standard package and place the `svg-picker` folder in `~/.claude/skills/`. Start a session and type `/svg-picker` followed by your task.
+
+</details>
+
+<details>
+<summary><strong>Cursor</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://cursor.com/docs/context/skills)
+
+Unzip the standard package and put the `svg-picker` folder in `.cursor/skills/` in your project. Reopen the project, then select the skill in Agent chat or send the example prompt.
+
+</details>
+
+<details>
+<summary><strong>ChatGPT</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
+
+If your workspace allows uploads, open Skills, select Add, then Upload from your computer. Follow the prompts to upload the standard package. Python is required, and online searches also need network access.
+
+</details>
+
+<details>
+<summary><strong>Google Antigravity</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://antigravity.google/docs/skills/)
+
+Unzip the standard package and copy the `svg-picker` folder into your project’s `.agents/skills/`. Start a new chat in that project and try the example prompt.
+
+</details>
+
+<details>
+<summary><strong>Tencent WorkBuddy</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
+
+Open SVG Picker in Tencent SkillHub and follow the local installation steps. Alternatively, in WorkBuddy’s Skills panel choose Add skill, then Upload skill. Import the standard package and check that it is enabled.
+
+[SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)　·　Alternatively, send this prompt.
+
+```text
+Follow https://skillhub.cn/install/skillhub.md to install @user_38743366/taorobotics-svg-picker
+```
+
+</details>
+
+<details>
+<summary><strong>Doubao Work</strong></summary>
+
+[Doubao ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill-root-v2.2.0.zip)　·　[Official guide](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh)
+
+In the Doubao Work desktop app, open Plugins and Skills, select Add, then Upload skill. Upload the Doubao ZIP without extracting it. Check the list for `svg-picker`.
+
+Both ZIPs contain the same files. The standard package wraps them in a `svg-picker/` folder. The Doubao package places `SKILL.md` and `scripts/` at the [archive root](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide).
+
+</details>
+
+<details>
+<summary><strong>Claude.ai</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
+
+Enable code execution and file creation. In Claude’s skills list, choose the upload option, import the standard ZIP and check that SVG Picker is enabled.
+
+</details>
+
+<details>
+<summary><strong>Gemini Apps</strong></summary>
+
+[Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[Official guide](https://support.google.com/gemini/answer/18977944?hl=en)
+
+Unzip the standard package and rename `LICENSE` to `LICENSE.txt`. In Skills, select Create, then Upload. Choose the `svg-picker` folder containing `SKILL.md` and confirm. Use local SVG files when scripts can’t access the internet.
+
+</details>
+
+<details>
+<summary><strong>Python and optional export dependencies</strong></summary>
+
+Python 3.9+ supports search, downloads, resizing, compression, JSX, SVG grids, and offline previews. PNG, ICO, and PNG grids require Python 3.10+ and [resvg-py](https://pypi.org/project/resvg-py/0.6.0/). You don't need an icon API key, Node.js, a browser extension, or a server.
+
+To enable every export format, run this once inside the installed `svg-picker` folder. Use `python3` or `py -3` if needed. The private `.runtime` directory is specific to your machine.
+
+```sh
+python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
+```
+
+</details>
+
+Just need an SVG? Search and download from the [online library](https://svg.quizwink.com/?lang=en) without installing anything.
 
 ## <a name="sponsors" href="#sponsors"><img src="../.github/readme/headings/en/sponsors.svg" alt="Sponsors"></a>
 
@@ -88,56 +206,6 @@ Choose English, Japanese, Simplified Chinese, or Traditional Chinese. Press <kbd
 
 </details>
 
-## <a name="installation" href="#installation"><img src="../.github/readme/headings/en/install-skill.svg" alt="Install SVG Picker Skill"></a>
-
-**Install through chat (recommended).** If your agent can access GitHub, run commands and write to its skills folder, send it the [install prompt above](#install-prompt).
-
-SVG Picker v2.2.0 is now available on **[Tencent SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)**. For WorkBuddy, select **安装到本地 Agent** (Install to local agent) on the listing and follow the prompts. You can also send the following prompt to your AI agent.
-
-```text
-Follow https://skillhub.cn/install/skillhub.md to install @user_38743366/taorobotics-svg-picker
-```
-
-Just need an SVG? Search and download from the [online library](https://svg.quizwink.com/?lang=en) without installing anything.
-
-<details>
-<summary><strong>Manual skill installation · ZIP downloads and instructions for 7 platforms</strong></summary>
-
-If your client requires a file upload, choose its **v2.2.0** package below.
-
-| Platform and download | Installation steps |
-| --- | --- |
-| **[Doubao Work](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh)**<br>[↓ Doubao ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill-root-v2.2.0.zip) | In the Doubao Work desktop app, go to **插件·技能 → 添加 → 上传技能**. Upload the Doubao ZIP without extracting it. Check that `svg-picker` appears in your skills list. |
-| **[Tencent WorkBuddy](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Extract the ZIP. Go to **专家·技能·连接器 → 技能 → 添加技能 → 上传技能** and select the `svg-picker/` folder containing `SKILL.md`. Confirm it is enabled under **已安装**. |
-| **[Codex](https://developers.openai.com/codex/skills/)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Extract the ZIP and copy the `svg-picker/` folder into `~/.agents/skills/`. Start a new chat and type `$svg-picker` followed by your request. |
-| **[Claude Code](https://code.claude.com/docs/en/skills)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Extract the ZIP and copy the `svg-picker/` folder into `~/.claude/skills/`. Type `/svg-picker` followed by your request. |
-| **[Claude.ai](https://support.claude.com/en/articles/12512180-use-skills-in-claude)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Enable code execution and file creation. Go to **Plugins → Add → Upload plugin** and upload the standard ZIP without extracting it. Check that the skill is enabled under **Your plugins**. |
-| **[Gemini Apps](https://support.google.com/gemini/answer/18977944?hl=en)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Extract the ZIP and rename `LICENSE` to `LICENSE.txt`. Go to **Skills → Create → Upload** and select the `svg-picker/` folder containing `SKILL.md`. Upload it and click **Create**. Scripts cannot fetch icons online. |
-| **[Google Antigravity](https://antigravity.google/docs/skills/)**<br>[↓ Standard ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) | Extract the ZIP and copy the `svg-picker/` folder into `.agents/skills/` in your project. In that project, type `/svg-picker` followed by your request. |
-
-Both ZIPs contain the same files. The standard package wraps them in a `svg-picker/` folder. The Doubao package places `SKILL.md` and `scripts/` at the [archive root](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide).
-
-These instructions follow the official guides. We haven’t tested every client. Scripts need Python, online downloads need network access, and PNG and ICO exports require the optional dependency below.
-
-</details>
-
-<details>
-<summary><strong>Manual installation in Codex and system requirements</strong></summary>
-
-1. Download and extract [svg-picker-skill.zip](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip) or copy [skills/svg-picker](../skills/svg-picker) from the repository.
-2. Place the entire `svg-picker` folder in `~/.agents/skills/`. Check for `~/.agents/skills/svg-picker/SKILL.md` or, on Windows, `%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`. If upgrading, update the existing installation in place and keep your custom aliases.
-3. Try a prompt in a new Codex chat. If the skill doesn't appear, restart the client. See the [Codex skills guide](https://developers.openai.com/codex/skills/) for other install locations.
-
-Python 3.9+ supports search, downloads, resizing, compression, JSX, SVG grids, and offline previews. PNG, ICO, and PNG grids require Python 3.10+ and [resvg-py](https://pypi.org/project/resvg-py/0.6.0/). You don't need an icon API key, Node.js, a browser extension, or a server.
-
-To enable every export format, run this once inside the installed `svg-picker` folder. Use `python3` or `py -3` if needed. The private `.runtime` directory is specific to your machine.
-
-```sh
-python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
-```
-
-</details>
-
 ## <a name="prompts" href="#prompts"><img src="../.github/readme/headings/en/prompts.svg" alt="Prompts"></a>
 
 Pick a task and send its prompt to your agent. For local files, attach the SVG or include its path.
@@ -163,12 +231,10 @@ Use SVG Picker to convert this SVG to a React JSX component.
 Support color and size props and include a usage example.
 ```
 
-The examples use `$svg-picker` in Codex. In other clients, select the skill and describe the task.
-
-**Make a partner logo grid.** Copy this prompt into Codex and swap in your own list of brands to reuse the layout.
+**Make a partner logo grid.** Swap in your own list of brands to reuse this layout.
 
 ```text
-Use $svg-picker to arrange these logos
+Use SVG Picker Skill to arrange these logos
 on white, five per row in this order.
 OpenAI, Claude, Gemini, GitHub, Figma,
 Google, Apple, Microsoft, Notion, Stripe,
@@ -192,7 +258,7 @@ Search brands and cloud services with `thesvg:`, 27 built-in Chinese catalog ent
 **Article illustrations**
 
 ```text
-Use $svg-picker to get SVGs for
+Use SVG Picker Skill to get SVGs for
 OpenAI, Claude, Gemini,
 Google, Apple, and Microsoft.
 Save each file in article-logos and
@@ -203,7 +269,7 @@ with the source manifest.
 **Checkout screen**
 
 ```text
-Use $svg-picker to get 微信支付, 微信小程序,
+Use SVG Picker Skill to get 微信支付, 微信小程序,
 抖音, TikTok, and Stripe.
 Choose the checkmark version of 微信支付
 and the horizontal
@@ -215,7 +281,7 @@ and a preview page.
 **Compare libraries**
 
 ```text
-Use $svg-picker to search all
+Use SVG Picker Skill to search all
 libraries for GitHub and Notion.
 Keep one candidate per term per
 library, with its source.
@@ -226,7 +292,7 @@ pick and download icons.
 **Brand wordmarks**
 
 ```text
-Use $svg-picker to list GitHub
+Use SVG Picker Skill to list GitHub
 variants. Download the wordmark
 and default symbol from theSVG as
 separate files.
@@ -237,7 +303,7 @@ available variants if missing.
 **Cloud architecture diagrams**
 
 ```text
-Use $svg-picker to get the AWS Lambda
+Use SVG Picker Skill to get the AWS Lambda
 and Amazon S3 service
 icons plus a right arrow from Lucide.
 Package the SVGs with their source
@@ -254,7 +320,7 @@ logo.
 **Transparent PNG**
 
 ```text
-Use $svg-picker to get the original 微信
+Use SVG Picker Skill to get the original 微信
 SVG and a 512×512 PNG.
 Preserve its aspect ratio and
 transparency.
@@ -264,7 +330,7 @@ Give me links to both files.
 **Website favicon**
 
 ```text
-Use $svg-picker to convert
+Use SVG Picker Skill to convert
 public/logo.svg to favicon.ico.
 Include 16, 24, 32, 48, 64, 128, and
 256 px sizes.
@@ -275,7 +341,7 @@ the original.
 **React components**
 
 ```text
-Use $svg-picker to get search,
+Use SVG Picker Skill to get search,
 settings, and download
 icons from Lucide. Make each a 24×24
 React JSX component
@@ -292,7 +358,7 @@ how to import and use one.
 **Match canvas sizes**
 
 ```text
-Use $svg-picker on every SVG in
+Use SVG Picker Skill on every SVG in
 assets/logos and its subfolders.
 Scale proportionally and center each
 on a transparent
@@ -304,7 +370,7 @@ and keep the originals.
 **Compress a directory**
 
 ```text
-Use $svg-picker to recursively
+Use SVG Picker Skill to recursively
 compress SVGs in assets/icons.
 Write copies to exports/min and keep
 the originals.
@@ -315,7 +381,7 @@ and any failures.
 **Light and dark logo grids**
 
 ```text
-Use $svg-picker to place GitHub,
+Use SVG Picker Skill to place GitHub,
 Apple, and 通义千问 in one row.
 Make two versions on #FFFFFF and
 #111827. Automatically

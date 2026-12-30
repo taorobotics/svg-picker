@@ -6,6 +6,7 @@ const messages = {
   imageAlt: ["SVG Picker 国内外图标库，支持搜索、预览与下载","SVG Picker 圖示庫，支援搜尋、預覽與下載","SVG Picker icon search, preview and download","SVG Picker のアイコン検索、プレビュー、ダウンロード"],
   language: ["切换语言","切換語言","Change language","言語を切り替え"],
   navigation: ["图标导航","圖示導覽","Library navigation","ナビゲーション"],
+  githubRepo: ["SVG Picker 的 GitHub 仓库","SVG Picker 的 GitHub 儲存庫","SVG Picker on GitHub","SVG Picker の GitHub リポジトリ"],
   home: ["SVG Picker 首页","SVG Picker 首頁","SVG Picker home","SVG Picker ホーム"],
   library: ["图标库","圖示庫","Library","一覧"],
   selected: ["已选","已選","Selected","選択中"],

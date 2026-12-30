@@ -35,11 +35,11 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=10">
-<script src="./languages.js?v=10" defer></script>
+<link rel="stylesheet" href="./picker.css?v=11">
+<script src="./languages.js?v=11" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
-<script src="./picker.js?v=10" defer></script>
+<script src="./picker.js?v=11" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -90,10 +90,11 @@ SVG Picker</a>
    <button data-text="wechat">微信</button><button>DeepSeek</button><button data-text="xiaohongshu">小红书</button><button>Cursor</button><button>GitHub</button><button>Figma</button>
   </div>
   <div class="install-actions">
-   <button type="button" id="openSkill" class="skill-tag" data-icon="terminal" data-text="skillGuide" aria-haspopup="dialog" aria-controls="skillDialog">Skill 提示词</button>
-   <button type="button" id="copyInstall" data-hint="installHint" title="复制后在 AI 助手中发送">
-    <span data-text="copyInstall">复制安装提示词</span>
+   <p id="heroInstallText"></p>
+   <button type="button" id="openSkill" class="skill-tag" data-icon="terminal" data-text="skillGuide" aria-haspopup="dialog" aria-controls="skillDialog">更多提示词</button>
+   <button type="button" id="copyInstall" aria-describedby="heroInstallText" data-hint="installHint" title="复制后在 AI 助手中发送">
     <span class="install-icon" data-icon="copy"></span>
+    <span data-text="copyInstall">复制安装提示词</span>
    </button>
   </div>
  </div>

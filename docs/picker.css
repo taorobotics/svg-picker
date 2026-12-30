@@ -160,6 +160,7 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
 .night .hero::before { opacity: .22 }
 .night .hero::after { opacity: .76 }
 .stage {
+  --search-width: min(650px, 49%);
   text-align: center;
   position: relative;
   margin-inline: auto;
@@ -171,7 +172,7 @@ nav { height: 76px; gap: clamp(20px,3.1vw,50px); white-space: nowrap }
   height: auto;
   position: absolute;
   z-index: -1;
-  top: 50%;
+  top: 182px;
   transform: translateY(-50%);
   user-select: none;
   pointer-events: none;
@@ -185,7 +186,7 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 #summary strong { color: var(--ink); font-weight: 770 }
 .search {
   margin: auto;
-  width: min(650px, 49%);
+  width: var(--search-width);
   padding: 0 16px 0 22px;
   display: flex;
   align-items: center;
@@ -211,37 +212,44 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 .popular button { min-height: 30px; font-weight: 600; color: var(--sub) }
 .popular button.on { color: var(--ink); text-decoration: underline 3px var(--accent); text-underline-offset: 5px }
 
-/* Keep the install action separate from the one-click search terms. */
+/* Keep the complete prompt readable before the copy action. */
 .install-actions {
-  display: inline-flex;
-  margin-top: 12px;
-  padding: 5px 6px;
-  min-height: 44px;
+  width: var(--search-width);
+  margin: 12px auto 0;
+  padding: 14px 17px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 6px;
   align-items: center;
-  border-radius: 24px;
-  border: 1px solid var(--stroke);
+  justify-content: space-between;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
   background: var(--paper);
-  box-shadow: 0 2px 5px #35220409;
+  box-shadow: var(--card-shadow);
   font-size: 13px;
-  font-weight: 650;
+  text-align: left;
 }
-.skill-tag {
-  display: inline-flex;
-  align-items: center;
+#heroInstallText {
+  flex-basis: 100%;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.65;
+  color: var(--sub);
+  user-select: all;
+}
+#heroInstallText strong { color: var(--ink); font-weight: 700 }
+.install-actions button {
   gap: 6px;
-  background: #1c1c1e;
-  color: #fff;
-  border-radius: 18px;
-  padding: 0 11px;
-  height: 30px;
-  font-weight: 750;
+  min-height: 34px;
+  font-weight: 700;
 }
-.skill-tag .ico { color: var(--accent); stroke-width: 2.5 }
-#copyInstall { padding: 0 7px 0 11px; min-height: 32px; font-weight: inherit }
 .install-actions .ico { width: 16px; height: 16px }
-.install-icon { color: var(--sub) }
-.night .skill-tag { background: var(--accent); color: var(--accent-ink) }
-.night .skill-tag .ico { color: inherit }
+.skill-tag { color: var(--sub) }
+.skill-tag .ico { stroke-width: 2.5 }
+#copyInstall { margin-left: auto; padding: 0 13px; background: #1c1c1e; color: white }
+.install-icon { color: var(--accent) }
+.night #copyInstall { background: var(--accent); color: var(--accent-ink) }
+.night .install-icon { color: inherit }
 
 /* Filters and preview controls */
 .bar, .filters-wrap, #filters, .modes, .tools, .switch, .swatch, .provider { display: flex; align-items: center }
@@ -536,7 +544,10 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
 @media (hover: hover) and (pointer: fine) {
   .navtabs button:hover, .popular button:hover, .ghost:hover, .name:hover strong, .foot :is(a,button):hover { color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 5px }
   .navtabs button:hover { text-decoration: none }
-  .install-actions:hover { border-color: #dfb327; box-shadow: var(--shadow) }
+  .skill-tag:hover { color: var(--ink); text-decoration: underline 2px var(--accent); text-underline-offset: 4px }
+  #copyInstall:hover { background: var(--accent); color: var(--accent-ink) }
+  #copyInstall:hover .install-icon { color: inherit }
+  .night #copyInstall:hover { background: #ffda56 }
   .btn:hover, .bar select:hover { border-color: #dfb327; background: var(--highlight) }
   .primary:not(:disabled):hover { color: var(--accent-ink); background: var(--accent) }
   .dock .primary:hover { background: #ffda56 }
@@ -583,10 +594,10 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .actions { gap: 2px }
   .actions .sep { margin: 0 6px }
   .actions .primary { padding: 0 12px; height: 39px }
-  .stage { padding-block: 36px 28px }
+  .stage { --search-width: 52%; padding-block: 36px 28px }
   h1 { font-size: 45px }
   #summary { margin: 13px 0 22px; font-size: 15px }
-  .search { height: 58px; width: 52% }
+  .search { height: 58px }
   .popular { gap: 14px }
   .bar { padding-block: 20px 17px }
   #filters button:not(.on) b { display: none }
@@ -627,9 +638,9 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   #filters button { height: 35px; padding-inline: 11px }
   #filters button:not(.on) b { display: block }
   .modes .sep { display: block }
-  .stage { padding-block: 30px 20px }
+  .stage { --search-width: 58%; padding-block: 30px 20px }
   h1 { font-size: 42px }
-  .search { width: 58%; height: 54px; padding: 0 14px 0 17px; gap: 10px; border-radius: 14px }
+  .search { height: 54px; padding: 0 14px 0 17px; gap: 10px; border-radius: 14px }
   .pen { right: 73% }
   .cursor { left: 73% }
   .popular { margin-top: 10px; font-size: 12px }
@@ -645,10 +656,10 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .owner, .offer-note { font-size: 12px }
   .wrap { width: calc(100% - 36px) }
   .grid { grid-template-columns: repeat(3,minmax(0,1fr)) }
-  .pen, .cursor { top: calc(25% - 14px); width: 27% }
+  .pen, .cursor { top: 59px; width: 27% }
   .pen { right: 72% }
   .cursor { left: 72% }
-  .search { width: 87% }
+  .stage { --search-width: 87% }
   #summary { font-size: 14px; margin: 13px 0 19px }
   #filters button:not(.on) b { display: none }
   .pager { gap: 3px }
@@ -679,20 +690,21 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .services { gap: 9px }
   .services a { height: 30px; font-size: 12px; padding-inline: 10px }
   .services a > .ico { width: 14px; height: 14px }
-  .stage { padding: 25px 0 15px }
+  .stage { --search-width: calc(100% - 36px); padding: 25px 0 15px }
   h1 { font-size: 34px }
-  .pen, .cursor { width: 28%; top: calc(22% - 11px) }
+  .pen, .cursor { width: 28%; top: 44px }
   .pen { right: 74% }
   .cursor { left: 74% }
   #summary { font-size: 13px; margin: 12px 0 19px }
-  .search { width: calc(100% - 36px); height: 52px; padding-inline: 14px }
+  .search { height: 52px; padding-inline: 14px }
   .search label .ico { width: 20px; height: 20px }
   #find::placeholder { font-size: 14px }
   #key { display: none }
   .popular { gap: 12px; margin-top: 9px }
-  .install-actions { margin-top: 8px; font-size: 12px }
-  .skill-tag { padding-inline: 9px }
-  #copyInstall { padding-inline: 8px 4px }
+  .install-actions { margin-top: 8px; padding: 11px 13px; font-size: 12px }
+  .install-actions button { min-height: 38px }
+  #heroInstallText { font-size: 13px }
+  #copyInstall { padding-inline: 10px }
   .popular button:last-child { display: none }
   #filters { justify-content: space-between; flex: 1 }
   #filters button { height: 33px; font-size: 13px; gap: 4px; padding-inline: 9px; border-radius: 9px }

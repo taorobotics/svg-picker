@@ -33,7 +33,7 @@ const messages = {
   installPrompt: ["请为当前 AI 助手安装 svg-picker Skill。\n{url}\n根据当前环境选择安装方式，保留已有的本地修改。\n安装后用一个示例验证，告诉我结果。若无法完成，请说明原因。","請為目前的 AI 助理安裝 svg-picker Skill。\n{url}\n依照目前的環境選擇安裝方式，保留既有的本機修改。\n安裝後用一個範例驗證，告訴我結果。若無法完成，請說明原因。","Install the svg-picker Skill for this AI assistant.\n{url}\nUse the method that fits this environment and preserve local edits.\nTest it with one example. Report the result or explain what prevented setup.","この AI アシスタントに svg-picker スキルをインストールしてください。\n{url}\n現在の環境に合う方法を選び、ローカルの変更は残してください。\n例を 1 つ実行して結果を教えてください。できない場合は理由を説明してください。"],
   installCopied: ["已复制，请在 AI 助手中发送。","已複製，請在 AI 助理中傳送。","Prompt copied. Send it to your AI assistant.","コピーしました。AI アシスタントに送信してください。"],
   manualInstall: ["请手动复制下方已选中的提示词，再到 AI 助手中发送。","請手動複製下方已選取的提示詞，再到 AI 助手中傳送。","Copy the selected prompt below and send it to your AI agent.","下の選択されたプロンプトをコピーして、AI アシスタントに送信してください。"],
-  skillGuide: ["Skill 提示词","Skill 提示詞","Skill prompts","スキルのプロンプト"],
+  skillGuide: ["更多提示词","更多提示詞","More prompts","ほかの例"],
   skillIntro: ["将第 01 段发给能访问 GitHub、安装 Skill 并运行 Python 的 AI 助手。已安装可直接任选一项任务。","將第 01 段傳給能存取 GitHub、安裝 Skill 並執行 Python 的 AI 助理。已安裝可直接任選一項任務。","Send prompt 01 to an AI assistant that can access GitHub, install skills and run Python. Already installed? Pick any task below.","GitHub にアクセスでき、スキルの導入と Python の実行ができる AI アシスタントに 01 を送ってください。導入済みなら、以下のタスクを自由に選べます。"],
   installStep: ["01　安装 Skill","01　安裝 Skill","01　Install the skill","01　スキルをインストール"],
   kitStep: ["02　打包品牌图标","02　打包品牌圖示","02　Bundle brand icons","02　ロゴをまとめる"],

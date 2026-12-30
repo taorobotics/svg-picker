@@ -20,6 +20,9 @@ class Guide(HTMLParser):
             self.actions.append(values["data-copy"])
         if tag == "p" and "id" in values:
             self.bodies[values["id"]] = values.get("data-text")
+        if values.get("id") == "copyInstall":
+            self.hero_prompt = values.get("aria-describedby")
+            self.prompt_before_copy = self.hero_prompt in self.bodies
         if values.get("id") == "skillSource":
             self.url = values["href"]
 
@@ -28,6 +31,8 @@ class SkillGuideTests(unittest.TestCase):
     def test_localized_prompts(self):
         guide = Guide()
         guide.feed((ROOT / "docs/index.html").read_text("utf-8"))
+        self.assertEqual(guide.hero_prompt, "heroInstallText")
+        self.assertTrue(guide.prompt_before_copy)
         self.assertEqual(guide.url, "https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker")
         self.assertEqual(guide.actions, ["installText", "kitText", "pngText", "jsxText"])
         self.assertEqual([guide.bodies[key] for key in guide.actions[1:]],

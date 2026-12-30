@@ -361,7 +361,7 @@ function resetInstall(){
 }
 $("copyInstall").onclick=async()=>{
  resetInstall();
- if(!await copyText($("installText").textContent,"copyInstall","manualInstall"))return;
+ if(!await copyText($("heroInstallText").textContent,"copyInstall","manualInstall"))return;
  $("copyInstall").querySelector(".install-icon").replaceChildren(icon("check"));
  installTimer=setTimeout(resetInstall,2500);
  toast(t("installCopied"),4500);
@@ -554,7 +554,10 @@ function translatePage(){
  const repoPage=project+(readme?"/blob/main/i18n/README."+readme+".md":"");
  $("guideLink").href=repoPage+"#"+section;
  $("morePrompts").href=$("skillPrompts").href=repoPage+"#"+prompts;
- $("installText").textContent=t("installPrompt",{url:$("skillSource").href});
+ const installPrompt=t("installPrompt",{url:$("skillSource").href});
+ const [intro,...lines]=installPrompt.split("\n");
+ $("heroInstallText").replaceChildren(node("strong",intro),"\n"+lines.join("\n"));
+ $("installText").textContent=installPrompt;
  // Update text nodes in place so that service links, counters and SVG icons survive.
  for(const el of document.querySelectorAll("[data-text]")){
   const text=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);

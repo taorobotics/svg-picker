@@ -35,7 +35,7 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=12">
+<link rel="stylesheet" href="./picker.css?v=13">
 <script src="./languages.js?v=12" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
@@ -73,8 +73,14 @@ SVG Picker</a>
 <main>
 <section class="hero" aria-labelledby="headline">
  <div class="stage">
-  <img class="pen" width="400" height="300" src="./pen.svg" alt="">
-  <img class="cursor" width="400" height="300" src="./cursor.svg" alt="">
+  <picture>
+   <source media="(prefers-reduced-motion: reduce)" srcset="./pen.svg?v=2#still">
+   <img class="pen" width="400" height="300" src="./pen.svg?v=2" alt="">
+  </picture>
+  <picture>
+   <source media="(prefers-reduced-motion: reduce)" srcset="./cursor.svg?v=2#still">
+   <img class="cursor" width="400" height="300" src="./cursor.svg?v=2" alt="">
+  </picture>
   <h1 id="headline"><span>SVG<svg aria-hidden="true" viewBox="0 0 140 20" fill="none">
    <path d="M4 15Q49-2 130 4Q137 4 139 10Q139 13 133 12Q79 7 7 19Q0 20 4 15Z" fill="currentColor"/>
   </svg></span> <b data-text="heading">图标库</b></h1>

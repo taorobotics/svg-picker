@@ -30,16 +30,16 @@ if(location.protocol==="file:"){
 }else{
  for(const name of ["manrope","noto-sans-sc"]){
   const link=document.createElement("link");
-  Object.assign(link,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"./fonts/"+name+".woff2"+(name==="manrope"?"":"?v=3")});
+  Object.assign(link,{rel:"preload",as:"font",type:"font/woff2",crossOrigin:"anonymous",href:"./fonts/"+name+".woff2"+(name==="manrope"?"":"?v=4")});
   document.head.append(link);
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=15">
+<link rel="stylesheet" href="./picker.css?v=16">
 <script src="./languages.js?v=12" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
-<script src="./picker.js?v=14" defer></script>
+<script src="./picker.js?v=15" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">

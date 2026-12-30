@@ -104,7 +104,7 @@ function buildCollections(){
   const button=node("button"),logos=node("span","","samples"),label=node("strong",t(key));
   button.type="button";button.dataset.group=key;label.dataset.text=key;
   logos.setAttribute("aria-hidden","true");
-  for(const i of items.slice(0,4)){
+  for(const i of items.slice(0,5)){
    const r=icons[i],sample=node("span");
    sample.style.backgroundColor=r.backing?.[""]||"#fff";
    logos.append(sample);

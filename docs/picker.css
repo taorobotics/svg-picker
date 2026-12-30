@@ -6,7 +6,7 @@
 }
 @font-face {
   font-family: "Noto Sans SC";
-  src: url("./fonts/noto-sans-sc.woff2?v=3") format("woff2");
+  src: url("./fonts/noto-sans-sc.woff2?v=4") format("woff2");
   font-weight: 100 900;
   font-display: swap;
 }
@@ -277,6 +277,7 @@ h1 svg { width: 108%; position: absolute; top: 81%; left: -4%; color: var(--acce
 .install-sources label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px }
 #heroInstallText {
   flex-basis: 100%;
+  font-size: 14px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.65;
@@ -637,7 +638,7 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
 .skill-step > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 .skill-step .install-sources { margin-block: 9px }
 .skill-step .install-sources label:not(:has(:checked,:hover)) { background: var(--paper) }
-#skillDialog .skill-step p { margin-bottom: 4px; white-space: pre-line; user-select: all; color: var(--ink) }
+#skillDialog .skill-step p { font-size: 14px; margin-bottom: 4px; white-space: pre-line; user-select: all; color: var(--ink) }
 .skill-step button { flex-shrink: 0; color: var(--ink); background: var(--paper); min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 650 }
 .skill-step button .ico { width: 14px }
 #skillDialog [data-text=runSkill] { margin-top: 14px }
@@ -810,7 +811,7 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
   .install-actions { margin-top: 8px; padding: 11px 13px; font-size: 12px }
   .install-actions button { min-height: 38px }
   .install-sources label { padding-inline: 9px; min-height: 34px }
-  #heroInstallText { font-size: 13px }
+  #heroInstallText, #skillDialog .skill-step p { font-size: 13px }
   #copyInstall { padding-inline: 10px }
   .popular button:last-child { display: none }
   #filters { justify-content: space-between; flex: 1 }
@@ -1184,11 +1185,18 @@ html:lang(ja) h1 { font-size: 42px }
 }
 #collections button.on small { background: var(--accent); color: var(--accent-ink) }
 #collections .ico { grid-area: 1 / 3; stroke-width: 2.2 }
-.samples { grid-column: 1 / -1; display: flex; gap: clamp(7px, .52vw, 14px) }
+.samples {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0,1fr));
+  gap: clamp(6px, .52vw, 14px);
+  min-width: 0;
+}
 .samples > span {
   display: grid;
   place-items: center;
-  width: clamp(36px,1.9vw,46px);
+  min-width: 0;
+  width: 100%;
   aspect-ratio: 1;
   border-radius: 11px;
   box-shadow: inset 0 0 0 1px #17171916;
@@ -1242,7 +1250,8 @@ html:lang(ja) h1 { font-size: 42px }
   #collections button { padding: 11px; gap: 6px; font-size: 13px; grid-template-columns: minmax(0,1fr) auto }
   #collections .ico { display: none }
   #collections .samples { gap: 4px }
-  .samples > span { width: min(23%,36px); border-radius: 7px }
+  .samples > span { border-radius: 7px }
+  .samples img { width: 66%; height: 66% }
   #collections small { padding: 1px 5px; font-size: 11px }
   .shortcuts { gap: 6px; padding-top: 12px }
   .shortcuts button { font-size: 12px; padding: 6px 10px; gap: 5px }

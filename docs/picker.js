@@ -366,31 +366,6 @@ $("copyInstall").onclick=async()=>{
  installTimer=setTimeout(resetInstall,2500);
  toast(t("installCopied"),4500);
 };
-const platforms=[
- ["Codex","codexSteps","https://developers.openai.com/codex/skills/"],
- ["Claude Code","claudeSteps","https://code.claude.com/docs/en/skills"],
- ["Cursor","cursorSteps","https://cursor.com/docs/context/skills"],
- ["ChatGPT","chatgptSteps","https://help.openai.com/en/articles/20001066-skills-in-chatgpt"],
- ["Google Antigravity","antigravitySteps","https://antigravity.google/docs/skills/"],
- ["tencentBuddy","buddySteps","https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market"],
- ["doubaoWork","doubaoSteps","https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh"],
- ["Claude.ai","claudeWebSteps","https://support.claude.com/en/articles/12512180-use-skills-in-claude"],
- ["Gemini Apps","geminiSteps","https://support.google.com/gemini/answer/18977944?hl=en"],
-];
-function skillGuide(){
- $("installText").textContent=t("installPrompt")+"\n"+$("skillSource").href;
- const release=project+"/releases/download/v2.2.0/";
- const link=(label,href)=>Object.assign(node("a",label),{href,target:"_blank",rel:"noopener noreferrer"});
- $("platformGuides").replaceChildren(...platforms.map(([name,steps,url])=>{
-  const panel=node("details"),links=node("div");
-  const doubao=steps==="doubaoSteps";
-  links.append(link(t(doubao?"doubaoZip":"standardZip"),release+(doubao?"svg-picker-skill-root-v2.2.0.zip":"svg-picker-skill.zip")));
-  if(steps==="buddySteps")links.append(link("SkillHub","https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker"));
-  links.append(link(t("officialGuide"),url));
-  panel.append(node("summary",messages[name]?t(name):name),node("p",t(steps)),links);
-  return panel;
- }));
-}
 const skillDialog=$("skillDialog");
 $("openSkill").onclick=()=>skillDialog.showModal();
 for(const button of skillDialog.querySelectorAll("[data-copy]")){
@@ -578,8 +553,8 @@ function translatePage(){
  }
  const repoPage=project+(readme?"/blob/main/i18n/README."+readme+".md":"");
  $("guideLink").href=repoPage+"#"+section;
- $("morePrompts").href=repoPage+"#"+prompts;
- skillGuide();
+ $("morePrompts").href=$("skillPrompts").href=repoPage+"#"+prompts;
+ $("installText").textContent=t("installPrompt",{url:$("skillSource").href});
  // Update text nodes in place so that service links, counters and SVG icons survive.
  for(const el of document.querySelectorAll("[data-text]")){
   const text=[...el.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);

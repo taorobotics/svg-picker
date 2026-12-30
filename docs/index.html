@@ -35,11 +35,11 @@ if(location.protocol==="file:"){
  }
 }
 </script>
-<link rel="stylesheet" href="./picker.css?v=9">
-<script src="./languages.js?v=9" defer></script>
+<link rel="stylesheet" href="./picker.css?v=10">
+<script src="./languages.js?v=10" defer></script>
 <script src="./brand-names.js" defer></script>
 <script src="./qrcodes/links.js" defer></script>
-<script src="./picker.js?v=8" defer></script>
+<script src="./picker.js?v=10" defer></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="图标导航" data-label="navigation">
@@ -90,7 +90,7 @@ SVG Picker</a>
    <button data-text="wechat">微信</button><button>DeepSeek</button><button data-text="xiaohongshu">小红书</button><button>Cursor</button><button>GitHub</button><button>Figma</button>
   </div>
   <div class="install-actions">
-   <button type="button" id="openSkill" class="skill-tag" data-icon="terminal" data-text="skillGuide" aria-haspopup="dialog" aria-controls="skillDialog">Skill 安装与使用</button>
+   <button type="button" id="openSkill" class="skill-tag" data-icon="terminal" data-text="skillGuide" aria-haspopup="dialog" aria-controls="skillDialog">Skill 提示词</button>
    <button type="button" id="copyInstall" data-hint="installHint" title="复制后在 AI 助手中发送">
     <span data-text="copyInstall">复制安装提示词</span>
     <span class="install-icon" data-icon="copy"></span>
@@ -178,12 +178,12 @@ SVG Picker</a>
 <li data-text="guideBackground">智能衬底只改变预览。选择网格底色即可检查透明边缘。</li>
 <li data-text="guideZip">单张下载得到 SVG 文件。批量下载得到 ZIP，内含图标、来源清单和适用的许可文件。</li></ul>
 <p data-text="guideSkill">网页可直接下载 SVG。需要 PNG、ICO 或 React 组件时，可在能运行 Python 的 AI 助手中使用 SVG Picker 技能。在线取图需要联网权限。</p>
-<a class="btn" href="https://github.com/taorobotics/svg-picker" rel="noopener noreferrer" target="_blank" data-icon="book" id="guideLink" data-text="guideLink">查看安装方式与提示词</a>
+<a class="btn" href="https://github.com/taorobotics/svg-picker" rel="noopener noreferrer" target="_blank" data-icon="book" id="guideLink" data-text="guideLink">查看 Skill 提示词</a>
 </dialog>
 <dialog id="skillDialog" aria-labelledby="skillTitle">
  <button class="tool close" aria-label="关闭" data-label="close" data-icon="x"></button>
  <h2 id="skillTitle">SVG Picker Skill</h2>
- <p data-text="skillIntro">请将提示词发给能访问 GitHub、安装 Skill 并运行 Python 的 AI 助手。如果无法直接安装，请展开下方对应平台的教程。</p>
+ <p data-text="skillIntro">将第 01 段发给能访问 GitHub、安装 Skill 并运行 Python 的 AI 助手。已安装可直接任选一项任务。</p>
  <section class="skill-step">
   <div><strong data-text="installStep">01　安装 Skill</strong>
    <button data-copy="installText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
@@ -191,14 +191,25 @@ SVG Picker</a>
   <p id="installText"></p>
  </section>
  <section class="skill-step">
-  <div><strong data-text="tryStep">02　试用 Skill</strong>
-   <button data-copy="tryText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
+  <div><strong data-text="kitStep">02　打包品牌图标</strong>
+   <button data-copy="kitText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
   </div>
-  <p id="tryText" data-text="kitExample">请用 SVG Picker Skill 查找 GitHub、Figma 和 Notion 的 SVG 图标，附上来源清单并打包成 ZIP。</p>
+  <p id="kitText" data-text="kitExample">请用 SVG Picker Skill 查找 GitHub、Figma 和 Notion 的 SVG 图标，附上来源清单并打包成 ZIP。</p>
  </section>
- <h3 data-text="platformTitle">按平台安装</h3>
- <div id="platformGuides"></div>
- <p data-text="runSkill">查询与下载需要 Python 3.9+，在线取图需要网络权限。导出 PNG 或 ICO 还需要 Python 3.10+ 和 resvg-py。</p>
+ <section class="skill-step">
+  <div><strong data-text="pngStep">03　导出透明 PNG</strong>
+   <button data-copy="pngText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
+  </div>
+  <p id="pngText" data-text="pngExample">请用 SVG Picker Skill 将我上传的 SVG 等比缩放，居中导出为 512×512 的透明 PNG，保留原文件。</p>
+ </section>
+ <section class="skill-step">
+  <div><strong data-text="jsxStep">04　生成 React 组件</strong>
+   <button data-copy="jsxText" data-icon="copy" aria-live="polite" data-text="skillCopy">复制</button>
+  </div>
+  <p id="jsxText" data-text="jsxExample">请用 SVG Picker Skill 找到 Lucide 的搜索图标，转成名为 SearchIcon 的 React JSX 组件，附上调用示例。</p>
+ </section>
+ <p data-text="runSkill">基础功能需要 Python 3.9+，在线取图需要网络权限。PNG、ICO 导出需要 Python 3.10+ 和 resvg-py。原图中的实色背景会保留。</p>
+ <a id="skillPrompts" href="https://github.com/taorobotics/svg-picker#提示词" target="_blank" rel="noopener noreferrer" data-text="morePrompts">查看全部提示词</a>
  <a id="skillSource" href="https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker" target="_blank" rel="noopener noreferrer" data-icon="branch">GitHub</a>
 </dialog>
 <dialog id="manual" aria-labelledby="manualTitle">

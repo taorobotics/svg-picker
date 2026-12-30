@@ -1,4 +1,4 @@
-"""Keep the four public install and trial prompts consistent with the website."""
+"""Check that all four READMEs match the independent copy actions on the site."""
 import json
 from pathlib import Path
 import re
@@ -9,8 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class Guide(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.actions = []
+        self.bodies = {}
+
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if tag == "button" and "data-copy" in values:
+            self.actions.append(values["data-copy"])
+        if tag == "p" and "id" in values:
+            self.bodies[values["id"]] = values.get("data-text")
         if values.get("id") == "skillSource":
             self.url = values["href"]
 
@@ -20,6 +29,9 @@ class SkillGuideTests(unittest.TestCase):
         guide = Guide()
         guide.feed((ROOT / "docs/index.html").read_text("utf-8"))
         self.assertEqual(guide.url, "https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker")
+        self.assertEqual(guide.actions, ["installText", "kitText", "pngText", "jsxText"])
+        self.assertEqual([guide.bodies[key] for key in guide.actions[1:]],
+                         ["kitExample", "pngExample", "jsxExample"])
         data = (ROOT / "docs/languages.js").read_text("utf-8")
 
         def translations(key):
@@ -30,15 +42,16 @@ class SkillGuideTests(unittest.TestCase):
         for index, lang in enumerate(translations("locales")):
             with self.subTest(lang=lang):
                 markdown = (ROOT / readmes[lang]).read_text("utf-8")
-                visible = re.sub(r"<details>.*?</details>", "", markdown, flags=re.S)
-                install = translations("installPrompt")[index] + "\n" + guide.url
-                trial = translations("kitExample")[index]
-                prompts = re.findall(r"```text\n(.*?)\n```", visible, re.S)
-                self.assertEqual(prompts[:2], [install, trial])
-                self.assertNotIn("$svg-picker", visible)
-                self.assertNotIn("$skill-installer", visible)
-                self.assertNotIn("`/svg-picker`", visible)
-                self.assertNotIn("$svg-picker", "\n".join(prompts))
-                for platform in ("Codex", "Claude Code", "Cursor", "ChatGPT", "Google Antigravity",
-                                 "WorkBuddy", "Claude.ai", "Gemini Apps", translations("doubaoWork")[index]):
-                    self.assertRegex(markdown, rf"<details>\s*<summary>[^\n]*{re.escape(platform)}.*</summary>")
+                section = markdown.split('<a name="install-prompt"></a>')[1].split("\n## ")[1]
+                self.assertNotRegex(section, r"<details|\$svg-picker|\$skill-installer|/releases/|\.zip\b")
+                install = translations("installPrompt")[index].replace("{url}", guide.url)
+                self.assertEqual(len(install.splitlines()), 4)
+                self.assertEqual(install.splitlines()[1], guide.url)
+                tasks = [translations(guide.bodies[key])[index] for key in guide.actions[1:]]
+                prompts = re.findall(r"``text\n(.*?)\n``", section, re.S)
+                self.assertEqual(prompts, [install, *tasks])
+                for label in ["installStep", "kitStep", "pngStep", "jsxStep"]:
+                    self.assertIn("**" + translations(label)[index] + "**", section)
+                self.assertNotIn("$svg-picker", markdown)
+                self.assertNotIn("$skill-installer", markdown)
+                self.assertNotIn("`/svg-picker`", markdown)

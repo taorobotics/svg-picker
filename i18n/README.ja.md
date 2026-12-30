@@ -17,8 +17,6 @@
   <a href="https://svg.quizwink.com/?lang=ja"><img src="../.github/readme/library-ja.svg" width="132" alt="ライブラリ"></a>
   &nbsp;
   <a href="#install-prompt"><img src="../.github/readme/install-ja.svg" width="132" alt="Skill を導入"></a>
-  &nbsp;
-  <a href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker"><img src="../.github/readme/skillhub.svg" width="132" alt="Tencent SkillHub で SVG Picker を開く"></a>
 </p>
 
 <p align="center">
@@ -33,130 +31,38 @@
 
 ## <a name="インストール" href="#インストール"><img src="../.github/readme/headings/ja/install-skill.svg" alt="SVG Picker Skill の導入"></a>
 
-GitHub にアクセスでき、スキルの導入と Python の実行が可能な AI アシスタントに送ってください。直接導入できない場合は、下の各環境の手順をご覧ください。
+GitHub にアクセスでき、スキルの導入と Python の実行ができる AI アシスタントに 01 を送ってください。導入済みなら、以下のタスクを自由に選べます。
 
-**01　Skill をインストール**
+**01　スキルをインストール**
 
 ```text
-以下のリンクから svg-picker Skill を、この AI アシスタントに対応した方法でインストールしてください。必要な依存パッケージは専用の環境にインストールし、動作を確認してください。同名のスキルがある場合は上書きせず、先に知らせてください。
+この AI アシスタントに svg-picker スキルをインストールしてください。
 https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker
+現在の環境に合う方法を選び、ローカルの変更は残してください。
+例を 1 つ実行して結果を教えてください。できない場合は理由を説明してください。
 ```
 
-**02　Skill を試す**
+**02　ロゴをまとめる**
 
 ```text
 SVG Picker Skill で GitHub、Figma、Notion の SVG ロゴを探し、出典一覧と一緒に ZIP にまとめてください。
 ```
 
-[その他のプロンプト](#プロンプト集)　·　[公式サイトのガイド](https://svg.quizwink.com/?lang=ja#skill)
-
-### 環境別のインストール手順
-
-手順は各社の公式ドキュメントに基づいています。各クライアントでの実機検証は完了していません。スクリプトの実行には Python、オンラインでの取得にはネットワーク接続、PNG・ICO の出力には下記の追加パッケージが必要です。
-
-<details>
-<summary><strong>Codex</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://developers.openai.com/codex/skills/)
-
-標準 ZIP を展開し、`svg-picker` フォルダを `~/.agents/skills/` に置きます。新しいチャットで試してください。Codex CLI と IDE 拡張機能では `$svg-picker` で指定できます。
-
-Windows では次の場所にファイルがあることを確認してください。`%USERPROFILE%\.agents\skills\svg-picker\SKILL.md`
-
-</details>
-
-<details>
-<summary><strong>Claude Code</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://code.claude.com/docs/en/skills)
-
-標準 ZIP を展開し、`svg-picker` フォルダを `~/.claude/skills/` に置きます。新しいセッションで `/svg-picker` に続けて依頼内容を入力します。
-
-</details>
-
-<details>
-<summary><strong>Cursor</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://cursor.com/docs/context/skills)
-
-標準 ZIP を展開し、`svg-picker` フォルダをプロジェクトの `.cursor/skills/` に置きます。プロジェクトを開き直し、Agent のチャットでスキルを選ぶか、サンプルを送信してください。
-
-</details>
-
-<details>
-<summary><strong>ChatGPT</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://help.openai.com/en/articles/20001066-skills-in-chatgpt)
-
-アップロードが許可されたワークスペースで Skills を開き、Add、Upload from your computer の順に選び、案内に従って標準版をアップロードします。Python が必要です。オンライン検索にはネットワーク接続も必要です。
-
-</details>
-
-<details>
-<summary><strong>Google Antigravity</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://antigravity.google/docs/skills/)
-
-標準 ZIP を展開し、`svg-picker` フォルダをプロジェクトの `.agents/skills/` に置きます。そのプロジェクトの新しいチャットでサンプルを試してください。
-
-</details>
-
-<details>
-<summary><strong>Tencent WorkBuddy</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://www.codebuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market)
-
-Tencent SkillHub で SVG Picker を開き、案内に従ってローカルに導入します。WorkBuddy の「技能」で「添加技能」「上传技能」を選び、標準版を読み込んで有効化することもできます。
-
-[SkillHub](https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker)　·　以下のプロンプトでも導入できます。
+**03　透過 PNG を書き出す**
 
 ```text
-https://skillhub.cn/install/skillhub.md に従って @user_38743366/taorobotics-svg-picker をインストールしてください。
+SVG Picker Skill で添付の SVG を縦横比を保って中央に配置し、512×512 の透過 PNG に書き出してください。元のファイルは残してください。
 ```
 
-</details>
+**04　React コンポーネントを作る**
 
-<details>
-<summary><strong>豆包工作</strong></summary>
-
-[豆包用 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill-root-v2.2.0.zip)　·　[公式ガイド](https://docs.volcengine.com/docs/veknow-private/knowledge-compilation-skill-guide?lang=zh)
-
-豆包工作のデスクトップ版で「插件·技能」を開き、「添加」「上传技能」を選びます。豆包用 ZIP を展開せずにアップロードし、管理画面で `svg-picker` を確認します。
-
-どちらの ZIP にも同じファイルが入っています。標準版は `svg-picker/` フォルダにまとめてあり、豆包版は `SKILL.md` と `scripts/` を [ZIP のルート](https://open.doubao.com/document/doubao-developer-guide/skill-integration-guide)に配置しています。
-
-</details>
-
-<details>
-<summary><strong>Claude.ai</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://support.claude.com/en/articles/12512180-use-skills-in-claude)
-
-コードの実行とファイル作成を有効にします。Claude のスキル一覧でアップロードを選び、標準 ZIP を読み込んで SVG Picker が有効か確認します。
-
-</details>
-
-<details>
-<summary><strong>Gemini Apps</strong></summary>
-
-[標準 ZIP](https://github.com/taorobotics/svg-picker/releases/download/v2.2.0/svg-picker-skill.zip)　·　[公式ガイド](https://support.google.com/gemini/answer/18977944?hl=en)
-
-標準 ZIP を展開し、`LICENSE` を `LICENSE.txt` に変更します。Skills で Create、Upload を選び、`SKILL.md` がある `svg-picker` フォルダをアップロードして作成します。ネットワークを使えない環境では手元の SVG をご利用ください。
-
-</details>
-
-<details>
-<summary><strong>Python 環境と追加の依存パッケージ</strong></summary>
-
-検索、ダウンロード、サイズ変更、圧縮、JSX・SVG ロゴ一覧の生成、オフラインプレビューには Python 3.9 以上が必要です。PNG、ICO、PNG 形式のロゴ一覧には Python 3.10 以上と [resvg-py](https://pypi.org/project/resvg-py/0.6.0/) が必要です。アイコン用 API キー、Node.js、ブラウザ拡張、自前のサーバーは不要です。
-
-すべての機能を有効にするには、インストール先の `svg-picker` フォルダで次のコマンドを 1 回実行します。環境に応じて `python` を `python3` または `py -3` に置き換えてください。`.runtime` はそのマシン専用です。
-
-```sh
-python -m pip install --only-binary=:all: --target .runtime -r requirements.txt
+```text
+SVG Picker Skill で Lucide の検索アイコンを探し、SearchIcon という名前の React JSX コンポーネントに変換してください。使用例も付けてください。
 ```
 
-</details>
+基本機能には Python 3.9 以上、オンラインでのアイコン取得にはネットワーク接続が必要です。PNG・ICO の出力には Python 3.10 以上と resvg-py が必要です。元画像の単色の背景は残ります。
+
+[その他のプロンプト](#プロンプト集)　·　[公式サイトのプロンプト](https://svg.quizwink.com/?lang=ja#skill)　·　[スキルのソース](https://github.com/taorobotics/svg-picker/tree/main/skills/svg-picker)
 
 SVG の検索とダウンロードだけなら[オンラインライブラリ](https://svg.quizwink.com/?lang=ja)をインストールなしで使えます。
 
@@ -447,7 +353,7 @@ ID を含むアイコンには [React 18 以降の useId](https://react.dev/refe
 
 ## <a name="出力とトラブルシューティング" href="#出力とトラブルシューティング"><img src="../.github/readme/headings/ja/help.svg" alt="出力とトラブルシューティング"></a>
 
-- 標準出力は JSON です。成功した項目には `file` と `exports` が含まれます。終了コードは 0 が成功、1 が一部の未取得または変換失敗、2 が引数または処理全体のエラーです。指定した版がなくても、成功した項目は出力します。レンダリングライブラリがない場合は、上の手順で導入してから再度書き出してください。
+- 標準出力は JSON です。成功した項目には `file` と `exports` が含まれます。終了コードは 0 が成功、1 が一部の未取得または変換失敗、2 が引数または処理全体のエラーです。指定した版がなくても、成功した項目は出力します。
 - PNG は既定で 512×512 です。プレビュー、変換、ZIP 作成時には `sources.json` に出典、ファイル名、ライセンス情報、入手可能なブランドガイドラインが記録されます。ZIP にはこの一覧が含まれ、中国ブランドカタログのアイコンでは個別ファイルとしても保存されます。圧縮でパス座標の精度を落とさないため、削減量が 0 バイトの場合もあります。
 - オンラインカタログのキャッシュは 6 時間有効です。`--refresh` で直ちに更新できます。スクリプトがリクエストするのは公開アイコンとカタログのみです。提供元には取得先のパスが伝わります。ローカル入力だけの場合は通信しません。
 - リポジトリのルートで `python -B -m unittest discover -s tests -v` を実行すると、オフラインテストが走ります。オプションのレンダリングライブラリがない場合は、バイナリ形式のテストをスキップします。
@@ -520,5 +426,5 @@ UI の文言を変更したり、中国ブランドを追加したりした場�
 ---
 
 <p align="center">
-  <a href="https://svg.quizwink.com/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
+  <a href="https://svg.quizwink.com/?lang=ja"><strong>オンラインライブラリ</strong></a> &nbsp;·&nbsp; <a href="#インストール">Skill の導入</a> &nbsp;·&nbsp; <a href="#プロンプト集">プロンプトをコピー</a> &nbsp;·&nbsp; <a href="https://skillhub.cn/skills/@user_38743366/taorobotics-svg-picker">SkillHub</a> &nbsp;·&nbsp; <a href="https://github.com/taorobotics/svg-picker/releases">リリース</a> &nbsp;·&nbsp; <a href="../LICENSE">MIT</a>
 </p>

@@ -518,24 +518,17 @@ dialog p, dialog ul { color: var(--sub); line-height: 1.8; margin: 12px 0 18px }
 #guideDialog ul { padding-left: 1.4em }
 #guideDialog li { margin: 9px 0 }
 #guideDialog li::marker { color: #eab307 }
-#skillDialog { width: min(580px,92%); max-height: 86dvh; overscroll-behavior: contain }
+#skillDialog { width: min(640px,92%); max-height: 86dvh; overscroll-behavior: contain }
 #skillDialog h2 { margin-bottom: 6px }
-#skillDialog h3 { margin: 22px 0 10px; font-size: 15px }
-#skillDialog p { margin: 6px 0 14px; font-size: 13px; overflow-wrap: anywhere }
+#skillDialog p { margin: 6px 0 14px; font-size: 13px; overflow-wrap: anywhere; text-wrap: pretty }
 .skill-step { padding: 12px 16px; background: var(--soft); margin-top: 10px; border-radius: 14px }
-.skill-step div, #skillDialog summary { display: flex; align-items: center; justify-content: space-between; gap: 8px }
+.skill-step div { display: flex; align-items: center; justify-content: space-between; gap: 8px }
 #skillDialog .skill-step p { margin-bottom: 4px; white-space: pre-line; user-select: all; color: var(--ink) }
-.skill-step button { color: var(--ink); background: var(--paper); min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 650 }
+.skill-step button { flex-shrink: 0; color: var(--ink); background: var(--paper); min-height: 32px; padding: 0 10px; font-size: 12px; font-weight: 650 }
 .skill-step button .ico { width: 14px }
-#skillDialog summary { cursor: pointer; list-style: none; font-weight: 700; padding: 12px 0 }
-#skillDialog summary::-webkit-details-marker { display: none }
-#skillDialog summary::after { content: "+"; color: var(--sub); font: 500 18px/1 Manrope,sans-serif }
-#skillDialog details[open] summary::after { content: "−" }
-#skillDialog details { border-top: 1px solid var(--line) }
-#skillDialog details:last-child { border-bottom: 1px solid var(--line); margin-bottom: 14px }
-#skillDialog details div { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px }
-#skillDialog a { background: var(--soft); padding: 6px 11px; font-weight: 650; font-size: 13px }
-#skillDialog details a:first-child, #skillDialog .skill-step button:hover { background: var(--accent); color: var(--accent-ink) }
+#skillDialog [data-text=runSkill] { margin-top: 14px }
+#skillDialog a { vertical-align: middle; background: var(--soft); padding: 6px 11px; font-weight: 650; font-size: 13px }
+#skillDialog .skill-step button:hover { background: var(--accent); color: var(--accent-ink) }
 #skillDialog a:hover { text-decoration: underline }
 #manual textarea { display: block; width: 100%; background: var(--soft); border-radius: 12px; margin-bottom: 15px; height: 180px; padding: 12px; font: 13px/1.5 monospace }
 
